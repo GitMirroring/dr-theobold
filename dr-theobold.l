@@ -650,5 +650,33 @@
              air is very moist and warm, though it is not obvious to you how this is \
              being contrived. You feel as though you could rest here for many hours. \
              A sturdy ladder stretches down a hole in the floor.")
+         (let FloorCommand
+            '(() (if (inventory-contains? "equations")
+                    (prinll "You find nothing of interest.")
+                    (prog
+                       (prinll "You find a sheet of paper filled with complex equations, which simplify \
+                                to several numbers at the bottom of the page.")   
+                       (add-to-inventory "equations")
+                       (prinll "You have added a sheet of equations to your inventory.") ) ) )
+            (room-command '("search" "floor") FloorCommand)
+            (room-command '("search" "ground") FloorCommand)
+            (room-command '("search" "dirt") FloorCommand) )
+         (room-command '("search" "flowers")
+            '(() (prinll "You find a tracked robot hidden behind some flowers.")) )
+         (room-command '("look" "at" "robot")
+            '(() (prinll "The robot appears to be in some kind of sleep mode.")) )
+         (room-command '("use" "robot")
+            '(() (prinll "You touch the robot and it suddenly awakes from its dormant state. It \
+                          drives over to a well-hidden water spigot, fills up a watering can, \
+                          drives back, and proceeds to pour water down your legs. After you are \
+                          thoroughly soaked, it returns to sleep mode.") ) )
+         (let TreeCommand
+            '(() (prinll "The tree is filled with pomegranate fruit."))
+            (room-command '("look" "at" "tree") TreeCommand)
+            (room-command '("look" "at" "pomegranate" "tree") TreeCommand) )
+         (let FruitCommand
+            '(() (prinll "You enjoy a tasty, juicy fruit snack."))
+            (room-command '("eat" "fruit") FruitCommand)
+            (room-command '("eat" "pomegranate") FruitCommand) )
          (room-exit "down" '(() (enter-room "ladder-cavern"))) )
  ) )
