@@ -639,6 +639,16 @@
                    narrows some more and you see a bubble of air, large enough that you can open \
                    the hatch into it. A sturdy ladder hangs down out of a hole in the ceiling." ))
             (room-exit "south" '(() (enter-room "water-passage-5")))
-            (room-exit "up" '(() (prinll "You wish to climb the ladder, but sense that the room \
-                                          above has not yet been coded." )))))
+            (room-exit "up" '(() (enter-room "garden-sanctuary")))))
+      (room "garden-sanctuary"
+         (room-long-description
+            "This small, but tall, domed room, which has been somehow carven out of \
+             the rock, contains a little garden. The floor is soft dirt, very \
+             comfortable. The circle of the wall is lined with flowers and other \
+             colorful plants. In the center grows a beautiful pomegranate tree. \
+             Somehow, natural light shines through some shafts in the ceiling. The \
+             air is very moist and warm, though it is not obvious to you how this is \
+             being contrived. You feel as though you could rest here for many hours. \
+             A sturdy ladder stretches down a hole in the floor.")
+         (room-exit "down" '(() (enter-room "ladder-cavern"))) )
  ) )
