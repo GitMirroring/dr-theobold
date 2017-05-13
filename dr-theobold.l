@@ -94,8 +94,11 @@
          (prinll "Exits: " Exit-Str))))
 
 (de look-at-room (RoomID)
-   (prinll (aa-search-val (get-room RoomID) "long-description"))
-   (print-exits RoomID))
+   (let D (aa-search-val (get-room RoomID) "long-description")
+      (if (fun? D)
+         (D)
+         (prinll D) ) )
+   (print-exits RoomID) )
 
 (de enter-room (RoomID)
    (location RoomID)
@@ -514,7 +517,18 @@
             (room-command '("look" "at" "monitor") display-monitor)
             (room-command '("look" "at" "monitors") display-monitor) )
          (room-exit "up" '(() (enter-room "living-room")))
+         (room-exit "east" '(() (enter-room "laser-room")))
          (room-exit "west" '(() (enter-room "water-entry"))) )
+      (room "laser-room"
+         (room-long-description
+            '(() (if (read-world-var "sphere-broken")
+                    (prinll "The bulk of the room is filled with a metal gun-shaped device, covered \
+                             in complex wiring and electronics. The gun is pointed at the remnants \
+                             of a transparent glass sphere.")
+                    (prinll "The bulk of the room is filled with a metal gun-shaped device, covered \
+                             in complex wiring and electronics. The gun is pointed at a transparent \
+                             glass sphere."))))
+         (room-exit "west" '(() (enter-room "programming-room"))) )
       (room "water-entry"
          (room-long-description "You are in a cavern with a tile floor and a small but deep pool of water \
                                  at one end. Metal pipes cover the walls. A small submarine, the right \
