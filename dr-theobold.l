@@ -615,7 +615,8 @@
          (room "water-passage-4"
             (room-long-description
                (prefix-sub-description
-                  "You are in an area that has not yet been coded. Digital oblivion!" ) )
+                  "Outside the viewports you see you are in a water filled cavern which ends at \
+                   a rock wall." ) )
             (room-exit "west" '(() (enter-room "mud-trap"))) )
          (room "water-passage-5"
             (room-long-description
