@@ -94,8 +94,11 @@
          (prinll "Exits: " Exit-Str))))
 
 (de look-at-room (RoomID)
-   (prinll (aa-search-val (get-room RoomID) "long-description"))
-   (print-exits RoomID))
+   (let RD (aa-search-val (get-room RoomID) "long-description")
+      (if (str? RD)
+         (prinll RD)
+         (RD) ) )
+   (print-exits RoomID) )
 
 (de enter-room (RoomID)
    (location RoomID)
@@ -614,8 +617,19 @@
             (room-exit "east" '(() (enter-room "mud-trap"))) )
          (room "water-passage-4"
             (room-long-description
-               (prefix-sub-description
-                  "You are in an area that has not yet been coded. Digital oblivion!" ) )
+               (let @PSD prefix-sub-description
+                  (fill @PSD
+                  '(() (prinll
+                          (@PSD
+                             "Out of the viewports, you see a hot water bubbling out of a fissure \
+                              in the wall of the cavern. Attached to this fissure is some \
+                              equipment made up of several pipes, wires, and a metal case." ) ))
+                  (if (read-world-var "generator-plugged-in")
+                     (prog
+                        (prinll "The room is lit by several white lights along the wall of the \
+                                 cavern.")
+                        (unless (inventory-contains? "screwdriver")
+                           (prinll "You see a screwdriver embedded on the floor of the cavern.") ) ) ) ) ) )
             (room-exit "west" '(() (enter-room "mud-trap"))) )
          (room "water-passage-5"
             (room-long-description
@@ -639,7 +653,7 @@
                    narrows some more and you see a bubble of air, large enough that you can open \
                    the hatch into it. A sturdy ladder hangs down out of a hole in the ceiling." ))
             (room-exit "south" '(() (enter-room "water-passage-5")))
-            (room-exit "up" '(() (enter-room "garden-sanctuary")))))
+            (room-exit "up" '(() (enter-room "garden-sanctuary"))) ) )
       (room "garden-sanctuary"
          (room-long-description
             "This small, but tall, domed room, which has been somehow carven out of \
