@@ -528,6 +528,11 @@
                     (prinll "The bulk of the room is filled with a metal gun-shaped device, covered \
                              in complex wiring and electronics. The gun is pointed at a transparent \
                              glass sphere."))))
+         (let describe-laser '(() (prinll "The device is covered is with several placards regarding the dangers of \
+                                           high-powered laser energy. The activation mechanism seems fairly simply \
+                                           to operate."))
+            (room-command '("look" "at" "gun") describe-laser)
+            (room-command '("look" "at" "laser") describe-laser) )
          (room-exit "west" '(() (enter-room "programming-room"))) )
       (room "water-entry"
          (room-long-description "You are in a cavern with a tile floor and a small but deep pool of water \
