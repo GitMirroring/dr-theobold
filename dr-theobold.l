@@ -528,11 +528,27 @@
                     (prinll "The bulk of the room is filled with a metal gun-shaped device, covered \
                              in complex wiring and electronics. The gun is pointed at a transparent \
                              glass sphere."))))
-         (let describe-laser '(() (prinll "The device is covered is with several placards regarding the dangers of \
+         (let describe-laser '(() (prinll "The device is covered is with several placards relating the dangers of \
                                            high-powered laser energy. The activation mechanism seems fairly simply \
                                            to operate."))
             (room-command '("look" "at" "gun") describe-laser)
             (room-command '("look" "at" "laser") describe-laser) )
+         (let describe-sphere
+            '(()
+              (let (SF (read-world-var "sphere-frequency")
+                    D "It is a glass or crystal sphere partially filled with some kind of strange \
+                       metal dust. Attached to the outside of the sphere are several electronic \
+                       devices connected to cabling and wire coils." )
+                 (cond
+                    ((read-world-var "sphere-broken")
+                     (prinll "Bits of the sphere and associated electronics are strewn about the floor.") )
+                    ((or (not SF) (= SF 0))
+                     (prinll D "\n\n" "The dust rests motionless on the bottom of the sphere.") ) ) ) )
+            (room-command '("look" "at" "sphere") describe-sphere)
+            (room-command '("look" "at" "glass" "sphere") describe-sphere)
+            (room-command '("look" "at" "crystal" "sphere") describe-sphere)
+            (room-command '("look" "at" "crystal") describe-sphere)
+            (room-command '("look" "at" "glass") describe-sphere) )
          (room-exit "west" '(() (enter-room "programming-room"))) )
       (room "water-entry"
          (room-long-description "You are in a cavern with a tile floor and a small but deep pool of water \
