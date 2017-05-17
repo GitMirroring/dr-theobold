@@ -143,7 +143,7 @@
          (prinll "You are not carrying anything.")
          (prog
             (prinll "Your are carrying the following items:")
-            (prinll (glue " " inventory-lst)) ) ) ) )
+            (prinll (glue "\n" inventory-lst)) ) ) ) )
 
 (de handle-unhandled-cmd (Cmd)
    (cond
