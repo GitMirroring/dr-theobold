@@ -373,6 +373,26 @@
             (prinll "You adjust the dial to a value of " INP ".") )
          (prinll "It is not possible to set that value on the dial.") ) ) )
 
+(de use-laser ()
+   (let (SB (read-world-var "sphere-broken")
+         FC (= (read-world-var "sphere-frequency") 72))
+      (cond
+         (SB
+            (prinll "The device fires a powerful but focused blast of energy, scorching the \
+                     wall." ) )
+         ((not (or SB FC))
+          (prinll "The device fires a powerful but focused blast of energy, which passes \
+                   through the glass sphere and scorches the wall."))
+         (T (prog
+               (prinll "The device fires a powerful but focused blast of energy, which \
+                        strikes the ball of metal hovering in the center of the \
+                        glass sphere. The brilliant light engulfs the room, and then the \
+                        sphere explodes. After the smoke clears, you find a glowing, green \
+                        rock amidst the broken remains of the sphere apparatus.")
+               (set-world-var "sphere-broken" T)
+               (add-to-inventory "glowing rock")
+               (prinll "A glowing rock has been added to your inventory.") ) ) ) ) )
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -566,6 +586,8 @@
                                          center of the glass.")) ) ) )
             (room-command '("use" "dial") set-sphere-dial)
             (room-command '("set" "dial") set-sphere-dial)
+            (room-command '("use" "gun") use-laser)
+            (room-command '("use" "laser") use-laser)
             (room-command '("look" "at" "sphere") describe-sphere)
             (room-command '("look" "at" "glass" "sphere") describe-sphere)
             (room-command '("look" "at" "glass") describe-sphere) )
