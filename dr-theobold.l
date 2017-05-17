@@ -188,11 +188,11 @@
          (when (or (= Cmd '("inventory")) (= Cmd '("show" "inventory")))
             (prog (print-inventory) (continue)) )
 
-         (when (= Cmd '("save"))
+         (when (or (= Cmd '("save")) (= Cmd '("save" "game")))
             (save-world "theobold.sav")
             (continue) )
          
-         (when (= Cmd '("load"))
+         (when (or (= Cmd '("load")) (= Cmd '("load" "game")))
             (load-world "theobold.sav")
             (continue) )
          
