@@ -364,6 +364,15 @@
       (set-world-var "sub-unstuck" T)
       (prinll "With an effort, the submarine pulls itself free of the mud.") ) )
 
+(de set-sphere-dial ()
+   (prin "Input a value between 0 and 100: ")
+   (let INP (read)
+      (if (and (num? INP) (>= INP 0) (<= INP 100))
+         (prog
+            (set-world-var "sphere-frequency" INP)
+            (prinll "You adjust the dial to a value of " INP ".") )
+         (prinll "It is not possible to set that value on the dial.") ) ) )
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -536,18 +545,29 @@
          (let describe-sphere
             '(()
               (let (SF (read-world-var "sphere-frequency")
-                    D "It is a glass or crystal sphere partially filled with some kind of strange \
+                    D "It is a glass sphere partially filled with some kind of strange \
                        metal dust. Attached to the outside of the sphere are several electronic \
-                       devices connected to cabling and wire coils." )
+                       devices connected to cabling and wire coils. You see a dial with settings \
+                       between 0 and 100." )
                  (cond
                     ((read-world-var "sphere-broken")
                      (prinll "Bits of the sphere and associated electronics are strewn about the floor.") )
                     ((or (not SF) (= SF 0))
-                     (prinll D "\n\n" "The dust rests motionless on the bottom of the sphere.") ) ) ) )
+                     (prinll D "\n\n" "The dust rests motionless on the bottom of the sphere.") )
+                    ((or (< SF 40) (>= SF 90))
+                     (prinll D "\n\n" "The dust in the sphere is vibrating.") )
+                    ((or (< SF 60) (>= SF 80))
+                     (prinll D "\n\n" "The dust in the sphere is flying about chaotically, filling the entire \
+                                       sphere."))
+                    ((or (<> SF 72))
+                     (prinll D "\n\n" "The dust swirls about fluidly, and has contracted to its own smaller \
+                                       spherical shape in the center of the glass."))
+                    (T (prinll D "\n\n" "The dust has concentrated itself into a single point which hovers in the \
+                                         center of the glass.")) ) ) )
+            (room-command '("use" "dial") set-sphere-dial)
+            (room-command '("set" "dial") set-sphere-dial)
             (room-command '("look" "at" "sphere") describe-sphere)
             (room-command '("look" "at" "glass" "sphere") describe-sphere)
-            (room-command '("look" "at" "crystal" "sphere") describe-sphere)
-            (room-command '("look" "at" "crystal") describe-sphere)
             (room-command '("look" "at" "glass") describe-sphere) )
          (room-exit "west" '(() (enter-room "programming-room"))) )
       (room "water-entry"
