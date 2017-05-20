@@ -530,7 +530,7 @@
                                  of keyboards and control panels, and surrounded above by a half dozen \
                                  huge flatscreen computer monitors.")
          (let force-field-block '(() (prinll "As you try to move closer, you hear a humming noise and feel yourself \
-                                              pushed away by some kind of force field.") )
+                                              pushed away by some kind of invisible force.") )
             (room-command '("use" "chair") force-field-block)
             (room-command '("sit" "in" "chair") force-field-block)
             (room-command '("use" "keyboard") force-field-block)
@@ -547,7 +547,20 @@
             (room-command '("look" "at" "monitors") display-monitor) )
          (room-exit "up" '(() (enter-room "living-room")))
          (room-exit "east" '(() (enter-room "laser-room")))
-         (room-exit "west" '(() (enter-room "water-entry"))) )
+         (room-exit "west" '(() (enter-room "water-entry")))
+         (room-exit "north" '(() (enter-room "binary-hallway"))) )
+      (room "binary-hallway"
+         (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
+                                 to the north. The north door has some lights above it.")
+         (room-command '("look" "at" "door")
+            (prinll "This door is set into the wall a little, but has no hinges, knobs, or handles.") )
+         (room-command '("break" "door")
+            (prinll "The door is clearly too strong for that to be effective.") )
+         (room-command '("look" "at" "lights") binary-lights)
+         (room-exit "south" '(() (enter-room "programming-room")))
+         ## (room-exit "north"
+         ##    '(() (if (= (read-world-var
+         )
       (room "laser-room"
          (room-long-description
             '(() (if (read-world-var "sphere-broken")
