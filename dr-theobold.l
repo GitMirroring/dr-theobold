@@ -393,6 +393,36 @@
                (add-to-inventory "glowing rock")
                (prinll "A glowing rock has been added to your inventory.") ) ) ) ) )
 
+(de mod-minute (mod-value)
+   (let time-seconds (+ (* (date) 86400) (time))
+      (% (/ time-seconds 60) mod-value) ) )
+
+(de desc-binary-lights (X)
+   (prin "You see four lights. ")
+   (if (=0 X)
+      (prinll "They are all dim.")
+      (if (= 15 X)
+         (prinll "They are all lit.")
+         (let
+            (S1 (filter '((A) A)
+                   (list
+                      (when (bit? 8 X) "first")
+                      (when (bit? 4 X) "second")
+                      (when (bit? 2 X) "third")
+                      (when (bit? 1 X) "fourth") ) )
+             S2 (cond
+                   ((= (length S1) 2)
+                    (list "The " (car S1) " and " (cadr S1) " lights are lit.") )
+                   ((= (length S1) 3)
+                    (list
+                       "The " (car S1) ", " (cadr S1) ", and " (caddr S1) " lights are lit." ) )
+                   ((= (length S1) 3)
+                    (list
+                       "The " (car S1) ", " (cadr S1) ", " (caddr S1) ", and " (cadddr S1) "lights are lit." ) )
+                   (T (list "The " (car S1) " light is lit.")) ) )
+            (prinll S2) ) ) ) )
+
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
