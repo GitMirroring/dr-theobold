@@ -397,19 +397,19 @@
    (let time-seconds (+ (* (date) 86400) (time))
       (% (/ time-seconds 60) mod-value) ) )
 
-(de desc-binary-lights (X)
+(de desc-binary-lights (N)
    (prin "You see four lights. ")
-   (if (=0 X)
+   (if (=0 N)
       (prinll "They are all dim.")
-      (if (= 15 X)
+      (if (= 15 N)
          (prinll "They are all lit.")
          (let
             (S1 (filter '((A) A)
                    (list
-                      (when (bit? 8 X) "first")
-                      (when (bit? 4 X) "second")
-                      (when (bit? 2 X) "third")
-                      (when (bit? 1 X) "fourth") ) )
+                      (when (bit? 8 N) "first")
+                      (when (bit? 4 N) "second")
+                      (when (bit? 2 N) "third")
+                      (when (bit? 1 N) "fourth") ) )
              S2 (cond
                    ((= (length S1) 2)
                     (list "The " (car S1) " and " (cadr S1) " lights are lit.") )
@@ -583,14 +583,20 @@
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
                                  to the north. The north door has some lights above it.")
          (room-command '("look" "at" "door")
-            (prinll "This door is set into the wall a little, but has no hinges, knobs, or handles.") )
+            '(() (prinll "This door is set into the wall a little, but has no hinges, knobs, or handles.")))
          (room-command '("break" "door")
-            (prinll "The door is clearly too strong for that to be effective.") )
-         (room-command '("look" "at" "lights") binary-lights)
+            '(() (prinll "The door is clearly too strong for that to be effective.")) )
+         (room-command '("look" "at" "lights") '(() (desc-binary-lights (mod-minute 16))))
          (room-exit "south" '(() (enter-room "programming-room")))
-         ## (room-exit "north"
-         ##    '(() (if (= (read-world-var
-         )
+         (room-exit "north"
+            '(() (if (= (mod-minute 16) 15)
+                    (prog
+                       (prinll "As you approach the door, it slides open.")
+                       (enter-room "uncoded-room") )
+                    (prinll "You try pushing and sliding the door, but to no effect.") ) ) ) )
+      (room "uncoded-room"
+         (room-long-description "You are in a room that has not yet been coded! Digital oblivion!")
+         (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "laser-room"
          (room-long-description
             '(() (if (read-world-var "sphere-broken")
