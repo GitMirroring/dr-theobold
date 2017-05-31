@@ -393,9 +393,9 @@
                (add-to-inventory "glowing rock")
                (prinll "A glowing rock has been added to your inventory.") ) ) ) ) )
 
-(de mod-minute (mod-value)
+(de mod-quarter-minute (mod-value)
    (let time-seconds (+ (* (date) 86400) (time))
-      (% (/ time-seconds 60) mod-value) ) )
+      (% (/ time-seconds 15) mod-value) ) )
 
 (de desc-binary-lights (N)
    (prin "You see four lights. ")
@@ -586,10 +586,10 @@
             '(() (prinll "This door is set into the wall a little, but has no hinges, knobs, or handles.")))
          (room-command '("break" "door")
             '(() (prinll "The door is clearly too strong for that to be effective.")) )
-         (room-command '("look" "at" "lights") '(() (desc-binary-lights (mod-minute 16))))
+         (room-command '("look" "at" "lights") '(() (desc-binary-lights (mod-quarter-minute 16))))
          (room-exit "south" '(() (enter-room "programming-room")))
          (room-exit "north"
-            '(() (if (= (mod-minute 16) 15)
+            '(() (if (= (mod-quarter-minute 16) 15)
                     (prog
                        (prinll "As you approach the door, it slides open.")
                        (enter-room "uncoded-room") )
