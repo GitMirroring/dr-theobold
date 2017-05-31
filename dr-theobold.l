@@ -592,10 +592,12 @@
             '(() (if (= (mod-quarter-minute 16) 15)
                     (prog
                        (prinll "As you approach the door, it slides open.")
-                       (enter-room "uncoded-room") )
+                       (enter-room "transporter-room") )
                     (prinll "You try pushing and sliding the door, but to no effect.") ) ) ) )
-      (room "uncoded-room"
-         (room-long-description "You are in a room that has not yet been coded! Digital oblivion!")
+      (room "transporter-room"
+         (room-long-description "The bulk of this room is taken up by a large, upright circle, crafted \
+                                 of an incredible array of mechanical and electrical components. In \
+                                 front of this apparatus is a sleek, desk-shaped control panel.")
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "laser-room"
          (room-long-description
