@@ -422,6 +422,15 @@
                    (T (list "The " (car S1) " light is lit.")) ) )
             (prinll S2) ) ) ) )
 
+(de desc-transporter
+   (cond
+      ((and
+          (read-world-var "transporter-energized")
+          (not (read-world-var "transporter-destination")) )
+       (prinll "A faint energy shimmers inside the circle.") )
+      (T (prinll "The symmetry and complexity of this device is awe-inspiring. The \
+                  electronics, coils, and rods are pointed towards the empty center of \
+                  the circle.")) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
@@ -598,6 +607,11 @@
          (room-long-description "The bulk of this room is taken up by a large, upright circle, crafted \
                                  of an incredible array of mechanical and electrical components. In \
                                  front of this apparatus is a sleek, desk-shaped control panel.")
+         (room-command '("look" "at" "control" "panel")
+            (prinll "A set of nobs and keys allows you to enter several number parameters \
+                     into the machine.") )
+         (room-command '("look" "at" "circle") desc-transporter)
+         (room-command '("look" "at" "apparatus") desc-transporter)
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "laser-room"
          (room-long-description
