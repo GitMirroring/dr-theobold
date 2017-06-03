@@ -430,8 +430,14 @@
        (prinll "A faint energy shimmers inside the circle.") )
       (T (prinll "The symmetry and complexity of this device is awe-inspiring. The \
                   electronics, coils, and rods are pointed towards the empty center of \
-                  the circle.")) ) )
+                  the circle. You notice an empty chamber near the base of the \
+                  structure.")) ) )
 
+(de desc-transporter-energy-chamber
+   (if (read-world-var "transporter-energized")
+      (prinll "A brilliant green light pulsates within the chamber.")
+      (prinll "Inside, the chamber looks like a pouch, made of a mesh of coils and strips of metal.") ) )
+   
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -610,8 +616,9 @@
          (room-command '("look" "at" "control" "panel")
             (prinll "A set of nobs and keys allows you to enter several number parameters \
                      into the machine.") )
-         (room-command '("look" "at" "circle") desc-transporter)
-         (room-command '("look" "at" "apparatus") desc-transporter)
+         (room-command '("look" "at" "circle") '(() (desc-transporter)))
+         (room-command '("look" "at" "apparatus") '(() (desc-transporter)))
+         (room-command '("look" "at" "chamber") '(() (desc-transporter-energy-chamber)))
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "laser-room"
          (room-long-description
