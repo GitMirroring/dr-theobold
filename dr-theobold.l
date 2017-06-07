@@ -444,7 +444,21 @@
          (remove-from-inventory "glowing rock")
          (set-world-var "transporter-energized" T)
          (prinll "As you push the rock inside, the chamber begins to throb with light and energy.") )
-      (prinll "You cannot do this.") ) )
+      (prinll "The chamber is already filled.") ) )
+
+(de load-transporter-parameters ()
+   (if (not (inventory-contains? "equations"))
+      (prinll "You do not have equations with you.")
+      (if (or (< (read-world-var "physics-understanding") 3)
+             (< (read-world-var "math-understanding") 3) )
+         (prinll "You try to enter the parameters into the control panel, but you do not \
+                  understand enough physics and mathematics to understand what you are doing.")
+         (prog
+            (prinll "You enter a set of parameters into the control panel, representing \
+                     coordinates and frequencies and motions. You hear, emenating from \
+                     the main apparatus, the sounds of crystal-like vibrations and electrical \
+                     discharges.")
+            (set-world-var "transporter-destination" "mars") ) ) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
@@ -630,6 +644,11 @@
          (room-command '("look" "at" "chamber") '(() (desc-transporter-energy-chamber)))
          (room-command '("put" "glowing" "rock" "in" "chamber") '(() (put-rock-in-chamber)))
          (room-command '("put" "rock" "in" "chamber") '(() (put-rock-in-chamber)))
+         (room-command '("put" "glowing" "rock" "into" "chamber") '(() (put-rock-in-chamber)))
+         (room-command '("put" "rock" "into" "chamber") '(() (put-rock-in-chamber)))
+         (room-command '("use" "equations") '(() (load-transporter-parameters)))
+         (room-command '("use" "equations" "on" "panel") '(() (load-transporter-parameters)))
+         (room-command '("use" "equations" "on" "control" "panel") '(() (load-transporter-parameters)))
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "laser-room"
          (room-long-description
