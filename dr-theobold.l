@@ -619,8 +619,15 @@
          (room-exit "north" '(() (enter-room "binary-hallway"))) )
       (room "weapons-room"
          (room-long-description "This area is sparsely furnished, with only a chair and a small table. \
-                                 Nevertheless, someone has decorated the walls with an rich assortment \
-                                 of ancient medieval weaponry."))
+                                 Nevertheless, someone has decorated the walls with a rich assortment \
+                                 of ancient medieval weaponry.")
+         (let desc-weapons '(() (prinll "Some of the weapons mounted include: a mace, a morning star, a flail, a \
+                                         longsword, a claymore, a scimitar, a lance, a pike, a pollaxe, a \
+                                         longbow, and a crossbow."))
+            (room-command '("look" "at" "wall") desc-weapons)
+            (room-command '("look" "at" "walls") desc-weapons)
+            (room-command '("look" "at" "weaponry") desc-weapons)
+            (room-command '("look" "at" "weapons") desc-weapons) ) )
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
                                  to the north. The north door has some lights above it.")
