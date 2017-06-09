@@ -460,6 +460,10 @@
                      discharges.")
             (set-world-var "transporter-destination" "mars") ) ) ) )
 
+(de desc-weapon (weapon)
+   # Replace with description for each weapon
+   (prinll "A description of a " weapon " will go here.") )
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -621,6 +625,12 @@
          (room-long-description "This area is sparsely furnished, with only a chair and a small table. \
                                  Nevertheless, someone has decorated the walls with a rich assortment \
                                  of ancient medieval weaponry.")
+         (run
+            (let Fgen
+               '((@weapon)
+                 (macro '(room-command '("look" "at" @weapon) '(() (desc-weapon @weapon)))) )
+               (mapcar 'Fgen '("mace" "morning star" "flail" "longsword" "claymore" "scimitar"
+                                 "lance" "pike" "pollaxe" "longbow" "crossbow" ) ) ) )
          (let desc-weapons '(() (prinll "Some of the weapons mounted include: a mace, a morning star, a flail, a \
                                          longsword, a claymore, a scimitar, a lance, a pike, a pollaxe, a \
                                          longbow, and a crossbow."))
