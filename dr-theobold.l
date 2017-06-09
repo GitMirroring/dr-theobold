@@ -455,7 +455,7 @@
                   understand enough physics and mathematics to understand what you are doing.")
          (prog
             (prinll "You enter a set of parameters into the control panel, representing \
-                     coordinates and frequencies and motions. You hear, emenating from \
+                     coordinates and frequencies and motions. You hear, emanating from \
                      the main apparatus, the sounds of crystal-like vibrations and electrical \
                      discharges.")
             (set-world-var "transporter-destination" "mars") ) ) ) )
