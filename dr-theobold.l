@@ -615,7 +615,12 @@
          (room-exit "up" '(() (enter-room "living-room")))
          (room-exit "east" '(() (enter-room "laser-room")))
          (room-exit "west" '(() (enter-room "water-entry")))
+         (room-exit "south" '(() (enter-room "weapons-room")))
          (room-exit "north" '(() (enter-room "binary-hallway"))) )
+      (room "weapons-room"
+         (room-long-description "This area is sparsely furnished, with only a chair and a small table. \
+                                 Nevertheless, someone has decorated the walls with an rich assortment \
+                                 of ancient medieval weaponry."))
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
                                  to the north. The north door has some lights above it.")
