@@ -465,17 +465,23 @@
       (prinll
          (cdr
             (assoc weapon
-               '(("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
+               '(("longsword" . "This longsword is an enormous five feet long from bottom of the handle \
+                                 to tip of the double-edged blade. It has a long handle allowing it to be \
+                                 held double-handed. This allowed for powerful, vicious slicing, which \
+                                 could amputate in a single stroke.")
+                 ("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
                             The weight is flanged, or ridged, so as to more effectively concentrate \
-                            the swinging force. Maces were quite popular weapons as they wear cheap \
+                            the swinging force. Maces were quite popular weapons as they were cheap \
                             to make, easy to use, and effective against heavily armoured foes. \
                             Basically, you bludgeon your opponent, and the impact force travels \
-                            well even through mail or plate armour.")))))
+                            well even through mail or plate armour." ) ) ) ) )
       (prinll
          (cdr
             (assoc weapon
-               '(("mace" . "It looks like a stick with a heavy metal weight at the top. You'd hate \
-                            to get clobbered with one of these!")) ) ) ) ) )
+               '(("longsword" . "This is a really long sword, nearly as tall as a person. It is hard to \
+                                 imagine anyone holding it.")
+                 ("mace" . "It looks like a stick with a heavy metal weight at the top. You'd hate \
+                            to get clobbered with one of these!" ) ) ) ) ) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
