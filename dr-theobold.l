@@ -461,8 +461,21 @@
             (set-world-var "transporter-destination" "mars") ) ) ) )
 
 (de desc-weapon (weapon)
-   # Replace with description for each weapon
-   (prinll "A description of a " weapon " will go here.") )
+   (if (read-world-var "studied-weapons")
+      (prinll
+         (cdr
+            (assoc weapon
+               '(("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
+                            The weight is flanged, or ridged, so as to more effectively concentrate \
+                            the swinging force. Maces were quite popular weapons as they wear cheap \
+                            to make, easy to use, and effective against heavily armoured foes. \
+                            Basically, you bludgeon your opponent, and the impact force travels \
+                            well even through mail or plate armour.")))))
+      (prinll
+         (cdr
+            (assoc weapon
+               '(("mace" . "It looks like a stick with a heavy metal weight at the top. You'd hate \
+                            to get clobbered with one of these!")) ) ) ) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
