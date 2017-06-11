@@ -465,8 +465,8 @@
       (prinll
          (cdr
             (assoc weapon
-               '(("longsword" . "This longsword is an enormous five feet long from bottom of the handle \
-                                 to tip of the double-edged blade. It has a long handle allowing it to be \
+               '(("longsword" . "This longsword is about five feet long from bottom of the handle \
+                                 to tip of the double-edged blade. Its long handle allows it to be \
                                  held double-handed. This allowed for powerful, vicious slicing, which \
                                  could amputate in a single stroke.")
                  ("pollaxe" . "This pollaxe is a part warhammer and part axe blade, with a \
@@ -483,7 +483,7 @@
                                 longbow (which required years to master) the crossbow was easy to use \
                                 and only required about a week of training, and therefore could quickly \
                                 turn any peasant into an effective ranged soldier. Unfortunately \
-                                crossbows were much slower and more complicated to reload.")
+                                crossbows were much slower and more complicated to reload than crossbows.")
                  ("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
                             The weight is flanged, or ridged, so as to more effectively concentrate \
                             the swinging force. Maces were quite popular weapons as they were cheap \
@@ -495,7 +495,7 @@
             (assoc weapon
                '(("longsword" . "This is a really long sword, nearly as tall as a person. It is hard to \
                                  imagine anyone holding it.")
-                 ("poleaxe" . "This weapon appears to be some combination of axe, hammer, and spear.")
+                 ("pollaxe" . "This weapon appears to be some combination of axe, hammer, and spear.")
                  ("longbow" . "A very tall bow, made of some kind of flexible wood.")
                  ("crossbow" . "It looks like a metal bow and a trigger mechanism attached to a block \
                                 of wood.")
@@ -667,11 +667,9 @@
             (let Fgen
                '((@weapon)
                  (macro '(room-command '("look" "at" @weapon) '(() (desc-weapon @weapon)))) )
-               (mapcar 'Fgen '("mace" "morning star" "flail" "longsword" "claymore" "scimitar"
-                                 "lance" "pike" "pollaxe" "longbow" "crossbow" ) ) ) )
-         (let desc-weapons '(() (prinll "Some of the weapons mounted include: a mace, a morning star, a flail, a \
-                                         longsword, a claymore, a scimitar, a lance, a pike, a pollaxe, a \
-                                         longbow, and a crossbow."))
+               (mapcar 'Fgen '("mace" "longsword" "pollaxe" "longbow" "crossbow" ) ) ) )
+         (let desc-weapons '(() (prinll "Some of the weapons mounted include: a longsword, a mace, a pollaxe, \
+                                         a longbow, and a crossbow.") )
             (room-command '("look" "at" "wall") desc-weapons)
             (room-command '("look" "at" "walls") desc-weapons)
             (room-command '("look" "at" "weaponry") desc-weapons)
