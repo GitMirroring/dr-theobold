@@ -476,6 +476,14 @@
                                Longbows were famous for their power and distance — with the proper \
                                arrow, they could pierce plate armor within a range of several hundred \
                                feet. More narrow arrow-heads were used to pierce chain mail.")
+                 ("crossbow" . "This simpler crossbow design was essentially a piece of wood attached \
+                                to a metal bow and bowstring, with a latch and trigger mechanism for \
+                                holding and releasing the bowstring. The bowstring is pulled back with \
+                                the help of a separate lever known as a \"goat's foot\". Unlike a \
+                                longbow (which required years to master) the crossbow was easy to use \
+                                and only required about a week of training, and therefore could quickly \
+                                turn any peasant into an effective ranged soldier. Unfortunately \
+                                crossbows were much slower and more complicated to reload.")
                  ("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
                             The weight is flanged, or ridged, so as to more effectively concentrate \
                             the swinging force. Maces were quite popular weapons as they were cheap \
@@ -489,6 +497,8 @@
                                  imagine anyone holding it.")
                  ("poleaxe" . "This weapon appears to be some combination of axe, hammer, and spear.")
                  ("longbow" . "A very tall bow, made of some kind of flexible wood.")
+                 ("crossbow" . "It looks like a metal bow and a trigger mechanism attached to a block \
+                                of wood.")
                  ("mace" . "It looks like a stick with a heavy metal weight at the top. You'd hate \
                             to get clobbered with one of these!" ) ) ) ) ) ) )
 
