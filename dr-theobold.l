@@ -469,6 +469,9 @@
                                  to tip of the double-edged blade. It has a long handle allowing it to be \
                                  held double-handed. This allowed for powerful, vicious slicing, which \
                                  could amputate in a single stroke.")
+                 ("pollaxe" . "This pollaxe is a part warhammer and part axe blade, with a \
+                               spike at the top. This combination would have made it a versatile weapon, \
+                               useful for impact, cutting, and stabbing damage.")
                  ("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
                             The weight is flanged, or ridged, so as to more effectively concentrate \
                             the swinging force. Maces were quite popular weapons as they were cheap \
@@ -480,6 +483,7 @@
             (assoc weapon
                '(("longsword" . "This is a really long sword, nearly as tall as a person. It is hard to \
                                  imagine anyone holding it.")
+                 ("poleaxe" . "This weapon appears to be some combination of axe, hammer, and spear.")
                  ("mace" . "It looks like a stick with a heavy metal weight at the top. You'd hate \
                             to get clobbered with one of these!" ) ) ) ) ) ) )
 
