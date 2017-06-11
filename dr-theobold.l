@@ -466,24 +466,25 @@
          (cdr
             (assoc weapon
                '(("longsword" . "This longsword is about five feet long from bottom of the handle \
-                                 to tip of the double-edged blade. Its long handle allows it to be \
-                                 held double-handed. This allowed for powerful, vicious slicing, which \
-                                 could amputate in a single stroke.")
-                 ("pollaxe" . "This pollaxe is a part warhammer and part axe blade, with a \
-                               spike at the top. This combination would have made it a versatile weapon, \
+                                 to tip of the double-edged blade. Its long handle is to be \
+                                 held double-handed. This allows it to be used for powerful, vicious \
+                                 slicing, which could amputate in a single stroke.")
+                 ("pollaxe" . "This pollaxe is part warhammer and part axe blade, with a \
+                               spike at the top. This combination makes it a versatile weapon, \
                                useful for impact, cutting, and stabbing damage.")
                  ("longbow" . "This large bow, over six feet in length, is cut from a yew branch. \
-                               Longbows were famous for their power and distance — with the proper \
-                               arrow, they could pierce plate armor within a range of several hundred \
-                               feet. More narrow arrow-heads were used to pierce chain mail.")
-                 ("crossbow" . "This simpler crossbow design was essentially a piece of wood attached \
+                               Longbows were famous for their power and distance. With the proper \
+                               arrow, they can pierce even plate armor, and that up to a range of \
+                               several hundred feet.")
+                 ("crossbow" . "This simpler crossbow design is essentially a piece of wood attached \
                                 to a metal bow and bowstring, with a latch and trigger mechanism for \
                                 holding and releasing the bowstring. The bowstring is pulled back with \
-                                the help of a separate lever known as a \"goat's foot\". Unlike a \
-                                longbow (which required years to master) the crossbow was easy to use \
+                                the help of a separate lever also carried by the crossbowman. Unlike a \
+                                longbow (which requires years to master) the crossbow was easy to use \
                                 and only required about a week of training, and therefore could quickly \
                                 turn any peasant into an effective ranged soldier. Unfortunately \
-                                crossbows were much slower and more complicated to reload than crossbows.")
+                                crossbows were much slower to reload than longbows, owing to the \
+                                difficulty of \"cocking\", or pulling back, the bowstring.")
                  ("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
                             The weight is flanged, or ridged, so as to more effectively concentrate \
                             the swinging force. Maces were quite popular weapons as they were cheap \
@@ -495,7 +496,7 @@
             (assoc weapon
                '(("longsword" . "This is a really long sword, nearly as tall as a person. It is hard to \
                                  imagine anyone holding it.")
-                 ("pollaxe" . "This weapon appears to be some combination of axe, hammer, and spear.")
+                 ("pollaxe" . "This weapon appears to be a combination of axe, hammer, and spear.")
                  ("longbow" . "A very tall bow, made of some kind of flexible wood.")
                  ("crossbow" . "It looks like a metal bow and a trigger mechanism attached to a block \
                                 of wood.")
@@ -667,7 +668,18 @@
             (let Fgen
                '((@weapon)
                  (macro '(room-command '("look" "at" @weapon) '(() (desc-weapon @weapon)))) )
-               (mapcar 'Fgen '("mace" "longsword" "pollaxe" "longbow" "crossbow" ) ) ) )
+               (mapcar 'Fgen '("mace" "longsword" "pollaxe" "longbow" "crossbow")) ) )
+         (let desc-table '(() (prinll "There is a book on the table."))
+            (room-command '("look" "at" "table") desc-table)
+            (room-command '("search" "table") desc-table) )
+         (room-command '("look" "at" "book")
+            '(() (prinll "It is short book about medieval weaponry.")) )
+         (room-command '("read" "book")
+            '(()
+              (set-world-var "studied-weapons" T)
+              (prinll "It is a very interesting book about weaponry used in the Middle Ages. \
+                       After perusing the material for a few minutes, you feel more \
+                       knowledgeable on the subject.") ) )
          (let desc-weapons '(() (prinll "Some of the weapons mounted include: a longsword, a mace, a pollaxe, \
                                          a longbow, and a crossbow.") )
             (room-command '("look" "at" "wall") desc-weapons)
