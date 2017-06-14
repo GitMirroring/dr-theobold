@@ -669,6 +669,18 @@
                '((@weapon)
                  (macro '(room-command '("look" "at" @weapon) '(() (desc-weapon @weapon)))) )
                (mapcar 'Fgen '("mace" "longsword" "pollaxe" "longbow" "crossbow")) ) )
+         (run
+            (let Fgen
+               '((@weapon)
+                 (macro '(room-command '("take" @weapon) '(() (prinll "It is firmly attached to the wall.")))) )
+               (mapcar 'Fgen '("mace" "longsword" "pollaxe" "longbow" "crossbow")) ) )
+         (let turn-mace
+            '(() (prinll "The mace rotates several degrees. Immediately, a panel in the wall opens \
+                          just long enough for you to jump in.")
+              (enter-room "lounge") )
+            (room-command '("pull" "mace") turn-mace)
+            (room-command '("turn" "mace") turn-mace)
+            (room-command '("rotate" "mace") turn-mace) )
          (let desc-table '(() (prinll "There is a book on the table."))
             (room-command '("look" "at" "table") desc-table)
             (room-command '("search" "table") desc-table) )
@@ -686,6 +698,11 @@
             (room-command '("look" "at" "walls") desc-weapons)
             (room-command '("look" "at" "weaponry") desc-weapons)
             (room-command '("look" "at" "weapons") desc-weapons) ) )
+      (room "lounge"
+         (room-long-description "You are in a comfortable private lounge. There are several comfortable \
+                                 couches and chairs, books scattered about, and a drink machine of some \
+                                 kind.")
+         (room-exit "out" '(() (enter-room "weapons-room"))) )
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
                                  to the north. The north door has some lights above it.")
