@@ -167,7 +167,7 @@
    (c-loop
       (prin "> ")
       (flush)
-      (let (Cmd (str (line T)))
+      (let (Cmd (str (lowc (line T))))
          (prinl "")
 
          (when (= Cmd '("help"))
@@ -449,10 +449,9 @@
 (de load-transporter-parameters ()
    (if (not (inventory-contains? "equations"))
       (prinll "You do not have equations with you.")
-      (if (or (< (read-world-var "physics-understanding") 3)
-             (< (read-world-var "math-understanding") 3) )
-         (prinll "You try to enter the parameters into the control panel, but you do not \
-                  understand enough physics and mathematics to understand what you are doing.")
+      (if (< (read-world-var "physics-understanding") 3)
+         (prinll "You try to enter parameters into the control panel, but you do not \
+                  understand enough physics to know what you are doing.")
          (prog
             (prinll "You enter a set of parameters into the control panel, representing \
                      coordinates and frequencies and motions. You hear, emanating from \
@@ -511,12 +510,27 @@
              imagine yourself drinking this regularly.")
          (2 "mango juice with a little lime and orange juice added. You wish you were \
              on a tropical beach!")
-         (3 "a mix of blueberry and blackberry. Really quite good, though you find the \
+         (3 "a mix of blueberry and blackberry. Not bad, though you find the \
              blueberry taste a bit overpowering.")
          (4 "lemonade, but with a minty taste to it. An interesting idea.")
          (5 "some kind of strawberry drink with some other fruits. Very tasty, though \
              you can't quite tell what the other flavors are.") ) ) )
-   
+
+(de read-physics-book ()
+   (case (read-world-var "physics-understanding")
+      (NIL (prog
+              (set-world-var "physics-understanding" 1)
+              (prinll "You skim through the book, but the concepts are very technical.") ) )
+      (1 (prog
+            (set-world-var "physics-understanding" 2)
+            (prinll "You spend a few hours carefully studying the book. You begin to \
+                     see some core concepts, but you understanding of them is rather \
+                     fuzzy.")))
+      (2 (prog
+            (set-world-var "physics-understanding" 3)
+            (prinll "After studying the book again, you start to truly grasp the material.") ) )
+      (3 (prinll "You contemplate the material and are struck by many fascinating ideas.")) ) )
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -711,18 +725,31 @@
             (room-command '("look" "at" "wall") desc-weapons)
             (room-command '("look" "at" "walls") desc-weapons)
             (room-command '("look" "at" "weaponry") desc-weapons)
-            (room-command '("look" "at" "weapons") desc-weapons) ) )
+            (room-command '("look" "at" "weapons") desc-weapons) )
+         (room-exit "north" '(() (enter-room "programming-room"))) )
       (room "lounge"
          (room-long-description "You are in a private lounge. There are several comfortable \
                                  couches and chairs, books scattered about, and a drink machine of some \
                                  kind.")
          (let desc-drink-machine '(() (prinll "The machine dispenses fruit juice!"))
             (room-command '("look" "at" "drink" "machine") desc-drink-machine)
-            (room-command '("look" "at" "machine") desc-drink-machine)
+            (room-command '("look" "at" "machine") desc-drink-machine) )
          (room-command '("use" "drink" "machine") use-drink-machine)
          (room-command '("use" "machine") use-drink-machine)
          (room-command '("drink" "juice") use-drink-machine)
          (room-command '("drink" "fruit" "juice") use-drink-machine)
+         (room-command '("look" "at" "books")
+            '(() (prinll "There is quite an assortment of books scattered about. Most are on \
+                          technical subjects.")))
+         (room-command '("look" "at" "book") '(() (prinll "Which book?")))
+         (room-command '("look" "at" "physics" "book")
+            '(() (prinll "It is entitled \"Discussions in Classical and Quantum Physics\"")) )
+         (room-command '("search" "books")
+            '(() (prinll "You find an interesting title. It appears to be a physics book.")) )
+         (room-command '("read" "book") '(() (prinll "Which book?")))
+         (room-command '("read" "physics" "book") read-physics-book)
+         (room-command '("read" "discussions in classical and quantum physics") read-physics-book)
+         (room-command '("read" "discussions" "in" "classical" "and" "quantum" "physics") read-physics-book)
          (room-exit "out" '(() (enter-room "weapons-room"))) )
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
