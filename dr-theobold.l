@@ -503,6 +503,20 @@
                  ("mace" . "It looks like a stick with a heavy metal weight at the top. You'd hate \
                             to get clobbered with one of these!" ) ) ) ) ) ) )
 
+(de use-drink-machine ()
+   (prinll "The machine is apparently programmed to mix you a random fruit juice drink.")
+   (prinll "This time it dispenses "
+      (case (rand 1 5)
+         (1 "an apple juice base with a touch of raspberry and cranberry. You could \
+             imagine yourself drinking this regularly.")
+         (2 "mango juice with a little lime and orange juice added. You wish you were \
+             on a tropical beach!")
+         (3 "a mix of blueberry and blackberry. Really quite good, though you find the \
+             blueberry taste a bit overpowering.")
+         (4 "lemonade, but with a minty taste to it. An interesting idea.")
+         (5 "some kind of strawberry drink with some other fruits. Very tasty, though \
+             you can't quite tell what the other flavors are.") ) ) )
+   
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -699,9 +713,16 @@
             (room-command '("look" "at" "weaponry") desc-weapons)
             (room-command '("look" "at" "weapons") desc-weapons) ) )
       (room "lounge"
-         (room-long-description "You are in a comfortable private lounge. There are several comfortable \
+         (room-long-description "You are in a private lounge. There are several comfortable \
                                  couches and chairs, books scattered about, and a drink machine of some \
                                  kind.")
+         (let desc-drink-machine '(() (prinll "The machine dispenses fruit juice!"))
+            (room-command '("look" "at" "drink" "machine") desc-drink-machine)
+            (room-command '("look" "at" "machine") desc-drink-machine)
+         (room-command '("use" "drink" "machine") use-drink-machine)
+         (room-command '("use" "machine") use-drink-machine)
+         (room-command '("drink" "juice") use-drink-machine)
+         (room-command '("drink" "fruit" "juice") use-drink-machine)
          (room-exit "out" '(() (enter-room "weapons-room"))) )
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
