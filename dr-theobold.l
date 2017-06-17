@@ -251,13 +251,21 @@
                (set-world-var "threshold-door-unlocked" T))
             (prinll "\nYou input the code but nothing happens.") ) ) ) )
 
-(de letter? (C) (and (str? C)
-                   (or (and (>= C "A") (<= C "Z"))
-                      (and (>= C "a") (<= C "z")) ) ) )
+# Thanks Mike Pechkin!
+(de az-AZ (N)
+   (or
+      (<= `(char "a") N `(char "z"))
+      (<= `(char "A") N `(char "Z")) ) )
+
+(de alpha? (S)
+   (let S (chop S)
+      (and
+         (not (cdr S))
+         (az-AZ (char (car S))) ) ) )
 
 (de cryptogram-encrypt (Message SubsTree)
    (let (SubFn
-         '((C) (if (not (letter? C))
+         '((C) (if (not (alpha? C))
                   C
                   (let (UC (uppc C))
                      (if (aa-search-val SubsTree UC)
@@ -305,8 +313,8 @@
                (prinll "You set the tablet back on the table.")
                (break) )
             (when (and
-                   (letter? (car Cmd))
-                   (letter? (cadr Cmd)) )
+                   (alpha? (car Cmd))
+                   (alpha? (cadr Cmd)) )
                (let (L1 (uppc (car Cmd))
                      L2 (uppc (cadr Cmd)) )
                   (when (rassoc
