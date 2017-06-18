@@ -32,18 +32,25 @@ might not cover every possible command that can be used.
 The game begins outside the front door of Dr. Theobold's house. The
 door is locked, so you must figure out how to get in.
 
-Depending on your PicoLisp installation settings, you may have access
-to command history with either vi-like or emacs-like keyboard
-shortcuts.
-
 DEPENDENCIES
 
-Developed with PicoLisp interpreter version 16.12. Available under the
-MIT/X11 License from <http://software-lab.de/down.html>.
+This game requires the PicoLisp interpreter, which is available under
+the MIT/X11 License from <http://software-lab.de/down.html>.
+Development with PicoLisp version 16.12, which is available as a
+Debian package in the `Stretch' repository (Debian 9.*).
 
 STARTING THE GAME
 
-After installing the picolisp interpreter, CD into the program
-directory and run
+After installing the picolisp interpreter, enter the program directory
+and run the command
 
-$ pil dr-theobold.l -start-game +
+ $ pil dr-theobold.l -start-game
+
+Those comfortable with the PicoLisp interpreter may wish to run the
+command
+
+ $ pil dr-theobold.l -start-game +
+
+to get access to features like command-line history and keyboard
+shortcuts.
+
