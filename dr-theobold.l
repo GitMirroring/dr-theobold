@@ -163,11 +163,14 @@
       (T
          (prinll "Nothing happens.") ) ) )
 
+(de read-to-lst ()
+   (mapcar '((X) (lowc (pack X))) (split (chop (line T)) " ")) )
+
 (de read-loop ()
    (c-loop
       (prin "> ")
       (flush)
-      (let (Cmd (str (lowc (line T))))
+      (let (Cmd (read-to-lst))
          (prinl "")
 
          (when (= Cmd '("help"))
@@ -242,7 +245,7 @@
 
 (de use-threshold-keypad ()
    (prin "Enter a five digit code: ") (flush)
-   (let (Input (car (str (line T))))
+   (let (Input (format (car (read-to-lst))))
       (if (or (not (num? Input))
              (< Input 0) (> Input 99999) )
          (prinll "Five digits, please.")
@@ -307,7 +310,7 @@
                (break) ) )
          (prin "> ")
          (flush)
-         (let (Cmd (mapcar 'text (str (line T))))
+         (let (Cmd (read-to-lst))
             (prinl)
             (when (= Cmd '("done"))
                (prinll "You set the tablet back on the table.")
