@@ -17,8 +17,11 @@
 (load "tree.l")
 
 (de prinll @ (prog
-                (apply 'prinl (rest))
-                (prinl)))
+                (apply
+                   '((S)
+                     (prinl (wrap 72 (chop S))) )
+                   (rest))
+                (prinl) ) )
 
 (de world ARGLST
    (setq World (aa-insert "rooms" NIL NIL))
@@ -1022,3 +1025,5 @@
             (room-command '("eat" "pomegranate") FruitCommand) )
          (room-exit "down" '(() (enter-room "ladder-cavern"))) )
  ) )
+
+(0)
