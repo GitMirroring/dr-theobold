@@ -439,10 +439,18 @@
           (read-world-var "transporter-energized")
           (not (read-world-var "transporter-destination")) )
        (prinll "A faint energy shimmers inside the circle.") )
+      ((and
+          (read-world-var "transporter-energized")
+          (read-world-var "transporter-destination") )
+       (prinll "To your amazement, through the formerly empty circle you can see into \
+                another room in some distant place. Unlike a camera or video display, \
+                you see depth and it seems as though you could simply step inside. \
+                Nevertheless, it is difficult to make out what is on the other side, as \
+                the lighting there seems to be pale and dim."))
       (T (prinll "The symmetry and complexity of this device is awe-inspiring. The \
                   electronics, coils, and rods are pointed towards the inside of \
                   the circle. You notice an empty chamber near the base of the \
-                  structure.")) ) )
+                  structure." ) ) ) )
 
 (de desc-transporter-energy-chamber ()
    (if (read-world-var "transporter-energized")
@@ -795,6 +803,14 @@
          (room-command '("use" "equations") '(() (load-transporter-parameters)))
          (room-command '("use" "equations" "on" "panel") '(() (load-transporter-parameters)))
          (room-command '("use" "equations" "on" "control" "panel") '(() (load-transporter-parameters)))
+         (room-exit "in"
+            '(() (if (nand
+                        (read-world-var "transporter-energized")
+                        (read-world-var "transporter-destination") )
+                    (prinll "You step through the circle, but nothing happens.")
+                    (prinll "You would like to step through the portal, but the creator of this game \
+                             has not finished the programming for it, and you are not quite sure \
+                             what would happen."))))
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "laser-room"
          (room-long-description
