@@ -164,7 +164,7 @@
          (prinll "Nothing happens.") ) ) )
 
 (de read-to-lst ()
-   (mapcar '((X) (lowc (pack X))) (split (chop (line T)) " ")) )
+   (mapcar '((X) (lowc (pack X))) (split (line) " ")) )
 
 (de read-loop ()
    (c-loop
