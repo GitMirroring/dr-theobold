@@ -808,10 +808,23 @@
                         (read-world-var "transporter-energized")
                         (read-world-var "transporter-destination") )
                     (prinll "You step through the circle, but nothing happens.")
-                    (prinll "You would like to step through the portal, but the creator of this game \
-                             has not finished the programming for it, and you are not quite sure \
-                             what would happen."))))
+                    (prog
+                       (prinll "As you step through the portal, your sight becomes dim and the air \
+                                becomes stale and thin. You feel some blood rush to your head, and a \
+                                lightness in your body, and become disoriented. You trip and flail \
+                                around for a while before regaining your composure and taking in your \
+                                surroundings.")
+                       (enter-room "moon-living-room") ) ) ) )
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
+      (room "moon-living-room"
+         (room-long-description "You see you are a in a small, dimly-lit room. \
+                                 There is very little free space as there are several austere bunks \
+                                 attached to the walls, and various devices and equipment \
+                                 everywhere else. You notice on the wall, floor, and ceiling panels, \
+                                 some Soviet symbols and Russian characters. A ladder \
+                                 ascends into a chamber above. A disc-shaped portal hovers in the air on \
+                                 one side of the room, shimmering occasionally.")
+         (room-exit "out" '(() (enter-room "transporter-room"))) )
       (room "laser-room"
          (room-long-description
             '(() (if (read-world-var "sphere-broken")
