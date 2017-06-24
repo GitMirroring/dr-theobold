@@ -824,7 +824,12 @@
                                  some Soviet symbols and Russian characters. A ladder \
                                  ascends into a chamber above. A disc-shaped portal hovers in the air on \
                                  one side of the room, shimmering occasionally.")
+         (room-exit "up" '(() (prog
+                                 (prinll "You climb the ladder quiet easily, almost floating up.")
+                                 (enter-room "moon-viewing-bubble") ) ) )
          (room-exit "out" '(() (enter-room "transporter-room"))) )
+      (room "moon-viewing-bubble"
+         (room-long-description "description goes here"))
       (room "laser-room"
          (room-long-description
             '(() (if (read-world-var "sphere-broken")
