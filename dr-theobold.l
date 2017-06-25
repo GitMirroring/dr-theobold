@@ -817,7 +817,8 @@
                        (enter-room "moon-living-room") ) ) ) )
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "moon-living-room"
-         (room-long-description "You see you are a in a small, dimly-lit room. \
+         (room-long-description "You see you are a in a small, stuffy room. The lighting is dim and \
+                                 flickers continually. \
                                  There is very little free space as there are several austere bunks \
                                  attached to the walls, and various devices and equipment \
                                  everywhere else. You notice on the wall, floor, and ceiling panels, \
@@ -825,11 +826,29 @@
                                  ascends into a chamber above. A disc-shaped portal hovers in the air on \
                                  one side of the room, shimmering occasionally.")
          (room-exit "up" '(() (prog
-                                 (prinll "You climb the ladder quiet easily, almost floating up.")
+                                 (prinll "You climb the ladder quite easily, almost floating up.")
                                  (enter-room "moon-viewing-bubble") ) ) )
          (room-exit "out" '(() (enter-room "transporter-room"))) )
       (room "moon-viewing-bubble"
-         (room-long-description "description goes here"))
+         (room-long-description "This small chamber is encased in a thick glass or glass-like material, \
+                                 allowing for a breathtaking view of the surrounding landscape. A ladder \
+                                 leads back down to the lower level.")
+         (let look-at-landscape
+            '(() (prog
+                    (prinll "For a great distance, you can see a gray, sandy landscape. Its surface \
+                             is pocked with small holes and larger craters, as well as the occasional \
+                             rolling hill. The sky above gives a crisp view of an awesome starry sky \
+                             which includes, to your amazement, a globe that you recognize as the planet \
+                             earth.")
+                    (prinll "Nearby, you see some equipment, such as a small vehicle, and some \
+                             construction materials. A section of dirt bears scorch marks like that \
+                             of a landing or takeoff pad. Nevertheless, there are no signs of current \
+                             activity.")))
+            (room-command '("look" "at" "landscape") look-at-landscape)
+            (room-command '("look" "at" "view") look-at-landscape)
+            (room-command '("look" "at" "surrounding" "landscape") look-at-landscape)
+            (room-command '("look" "out" "glass") look-at-landscape)
+            (room-command '("look" "outside") look-at-landscape) ) )
       (room "laser-room"
          (room-long-description
             '(() (if (read-world-var "sphere-broken")
