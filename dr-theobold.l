@@ -820,11 +820,20 @@
          (room-long-description "You see you are in a small, stuffy room. The lighting is dim and \
                                  flickers continually. \
                                  There is very little free space as there are several austere bunks \
-                                 attached to the walls, and various pieces equipment \
+                                 attached to the walls, and various other items \
                                  scattered about. You notice some Soviet symbols and Russian characters \
                                  on the wall, floor, and ceiling panels. A ladder \
                                  ascends into a chamber above. A disc-shaped portal hovers in the air on \
                                  one side of the room, shimmering occasionally.")
+         (room-command '("search" "floor")
+            '(() (prinll "You find some exercise machines, pieces of clothing, and packages of \
+                          freeze-dried food")))
+         (let desc-wall
+            '(() (prinll "Labeling on the panels includes Soviet symbols and Russian characters. \
+                          Perhaps these materials where manufactured in Russia before the \
+                          dissolution of the U.S.S.R."))
+            (room-command '("look" "at" "wall") desc-wall)
+            (room-command '("look" "at" "ceiling") desc-wall))
          (room-exit "up" '(() (prog
                                  (prinll "You climb the ladder quite easily, almost floating up.")
                                  (enter-room "moon-viewing-bubble") ) ) )
