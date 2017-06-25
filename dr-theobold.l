@@ -817,12 +817,12 @@
                        (enter-room "moon-living-room") ) ) ) )
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "moon-living-room"
-         (room-long-description "You see you are a in a small, stuffy room. The lighting is dim and \
+         (room-long-description "You see you are in a small, stuffy room. The lighting is dim and \
                                  flickers continually. \
                                  There is very little free space as there are several austere bunks \
-                                 attached to the walls, and various devices and equipment \
-                                 everywhere else. You notice on the wall, floor, and ceiling panels, \
-                                 some Soviet symbols and Russian characters. A ladder \
+                                 attached to the walls, and various pieces equipment \
+                                 scattered about. You notice some Soviet symbols and Russian characters \
+                                 on the wall, floor, and ceiling panels. A ladder \
                                  ascends into a chamber above. A disc-shaped portal hovers in the air on \
                                  one side of the room, shimmering occasionally.")
          (room-exit "up" '(() (prog
@@ -840,14 +840,14 @@
                              rolling hill. The sky above gives a crisp view of an awesome starry sky \
                              which includes, to your amazement, a globe that you recognize as the planet \
                              earth.")
-                    (prinll "Nearby, you see some equipment, such as a small vehicle, and some \
+                    (prinll "Nearby, you see some equipment, such as a small vehicle and some \
                              construction materials. A section of dirt bears scorch marks like that \
-                             of a landing or takeoff pad. Nevertheless, there are no signs of current \
-                             activity.")))
+                             of a landing or takeoff pad. Nevertheless, all is still and lifeless.")))
             (room-command '("look" "at" "landscape") look-at-landscape)
             (room-command '("look" "at" "view") look-at-landscape)
             (room-command '("look" "at" "surrounding" "landscape") look-at-landscape)
             (room-command '("look" "out" "glass") look-at-landscape)
+            (room-command '("view" "landscape") look-at-landscape)
             (room-command '("look" "outside") look-at-landscape) ) )
       (room "laser-room"
          (room-long-description
