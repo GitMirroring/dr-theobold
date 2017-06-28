@@ -827,13 +827,18 @@
                                  one side of the room, shimmering occasionally.")
          (room-command '("search" "floor")
             '(() (prinll "You find some exercise machines, pieces of clothing, and packages of \
-                          freeze-dried food")))
+                          freeze-dried food. There is also a bin containing mechanical parts.")))
          (let desc-wall
-            '(() (prinll "Labeling on the panels includes Soviet symbols and Russian characters. \
-                          Perhaps these materials where manufactured in Russia before the \
-                          dissolution of the U.S.S.R."))
+            '(() (prinll "Labeling on the panels includes Soviet symbols and Russian characters."))
             (room-command '("look" "at" "wall") desc-wall)
-            (room-command '("look" "at" "ceiling") desc-wall))
+            (room-command '("look" "at" "ceiling") desc-wall) )
+         (let search-bin
+            '(() (prinll "Most of the parts are common and of little interest... bolts, latches, wire, and such like. One item does catch your attention: a curious composite gear assembly. As you play with it, it seems to rotate easily in any direction, without feeling rough or weak.")
+              (add-to-inventory "gear") )
+            (room-command '("search" "bin") search-bin)
+            (room-command '("search" "parts") search-bin)
+            (room-command '("search" "mechanical" "parts") search-bin)
+            (room-command '("search" "bin" "containing" "mechanical" "parts") search-bin) )
          (room-exit "up" '(() (prog
                                  (prinll "You climb the ladder quite easily, almost floating up.")
                                  (enter-room "moon-viewing-bubble") ) ) )
