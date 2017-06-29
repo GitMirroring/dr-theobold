@@ -834,7 +834,8 @@
             (room-command '("look" "at" "ceiling") desc-wall) )
          (let search-bin
             '(() (prinll "Most of the parts are common and of little interest... bolts, latches, wire, and such like. One item does catch your attention: a curious composite gear assembly. As you play with it, it seems to rotate easily in any direction, without feeling rough or weak.")
-              (add-to-inventory "gear") )
+              (add-to-inventory "gear")
+              (prinll "A gear has been added to your inventory.") )
             (room-command '("search" "bin") search-bin)
             (room-command '("search" "parts") search-bin)
             (room-command '("search" "mechanical" "parts") search-bin)
