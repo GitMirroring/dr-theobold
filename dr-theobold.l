@@ -69,9 +69,10 @@
 (de room-long-description (Description)
    (setq Room (aa-insert "long-description" Description Room)) )
 
-(de room-command (Lst Fn)
+(de room-command (Cmd Fn)
+   (when (str? Cmd) (setq Cmd (str-to-lst Cmd)))
    (setq Room (aa-insert "room-commands"
-                 (aa-insert Lst Fn
+                 (aa-insert Cmd Fn
                     (aa-search-val Room "room-commands") )
                  Room ) ) )
    
@@ -163,8 +164,11 @@
       (T
          (prinll "Nothing happens.") ) ) )
 
+(de str-to-lst (Str)
+   (mapcar '((X) (lowc (pack X))) (split (chop Str) " ")) )
+
 (de read-to-lst ()
-   (mapcar '((X) (lowc (pack X))) (split (line) " ")) )
+   (str-to-lst (line T)) )
 
 (de read-loop ()
    (c-loop
@@ -397,7 +401,7 @@
          (T (prog
                (prinll "The device fires a powerful but focused blast of energy, which \
                         strikes the ball of metal hovering in the center of the \
-                        glass sphere. The brilliant light engulfs the room, and then the \
+                        glass sphere. A brilliant light engulfs the room, and then the \
                         sphere explodes. After the smoke clears, you find a glowing, green \
                         rock amidst the broken remains of the sphere apparatus.")
                (set-world-var "sphere-broken" T)
@@ -574,7 +578,7 @@
          (room-command '("search" "mat")
             '(() (prinll "You found a small note. It is a picture of a \
                           cherry pie." ) ) )
-         (room-command '("use" "keypad") 'use-threshold-keypad)
+         (room-command "use keypad" 'use-threshold-keypad)
          (room-exit "north" '(() (if (read-world-var "threshold-door-unlocked")
                                     (enter-room "atrium")
                                     (prinll "The door is locked") ) ) ) )
