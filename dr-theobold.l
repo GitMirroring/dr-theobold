@@ -177,6 +177,16 @@
       (let (Cmd (read-to-lst))
          (prinl "")
 
+         (cond
+            ((= Cmd '("n")) (setq Cmd '("go" "north")))
+            ((= Cmd '("w")) (setq Cmd '("go" "west")))
+            ((= Cmd '("s")) (setq Cmd '("go" "south")))
+            ((= Cmd '("e")) (setq Cmd '("go" "east")))
+            ((= Cmd '("in")) (setq Cmd '("go" "in")))
+            ((= Cmd '("out")) (setq Cmd '("go" "out")))
+            ((= Cmd '("up")) (setq Cmd '("go" "up")))
+            ((= Cmd '("down")) (setq Cmd '("go" "down"))) )
+         
          (when (= Cmd '("help"))
             (prog (print-help) (continue)))
 
@@ -188,7 +198,7 @@
          
          (when (= Cmd '("look"))
             (prog (look-at-room (location)) (continue)) )
-         
+
          (when (or (= Cmd '("quit")) (= Cmd '("bye")))
             (prog (prinll "Goodbye!") (bye)) )
 
