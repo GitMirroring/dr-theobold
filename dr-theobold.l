@@ -837,7 +837,7 @@
                                  attached to the walls, and various other items \
                                  scattered about. You notice some Soviet symbols and Russian characters \
                                  on the wall, floor, and ceiling panels. A ladder \
-                                 ascends into a chamber above. A disc-shaped portal hovers in the air on \
+                                 ascends into a chamber above. One wall has a hatch. A disc-shaped portal hovers in the air on \
                                  one side of the room, shimmering occasionally.")
          (room-command '("search" "floor")
             '(() (prinll "You find some exercise machines, pieces of clothing, and packages of \
@@ -857,6 +857,7 @@
          (room-exit "up" '(() (prog
                                  (prinll "You climb the ladder quite easily, almost floating up.")
                                  (enter-room "moon-viewing-bubble") ) ) )
+         (room-exit "south" '(() (prinll "You attempt to open the hatch. The handle turns a little, but the hatch will not budge. Whether locked or otherwise blocked, you cannot tell.")))
          (room-exit "out" '(() (enter-room "transporter-room"))) )
       (room "moon-viewing-bubble"
          (room-long-description "This small chamber is encased in a thick glass or glass-like material, \
