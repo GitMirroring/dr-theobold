@@ -105,6 +105,9 @@
    (location RoomID)
    (look-at-room RoomID) )
 
+(de enter-room-quietly (RoomID)
+   (location RoomID) )
+
 (de c-loop X
    (let (continue '(() (throw 'CONTINUE NIL))
          break '(() (throw 'BREAK NIL)))
@@ -748,7 +751,8 @@
             (room-command '("look" "at" "walls") desc-weapons)
             (room-command '("look" "at" "weaponry") desc-weapons)
             (room-command '("look" "at" "weapons") desc-weapons) )
-         (room-exit "north" '(() (enter-room "programming-room"))) )
+         (room-exit "north" '(() (enter-room "programming-room")))
+         (room-exit "south" '(() (enter-room "mirror-hall-1"))) )
       (room "lounge"
          (room-long-description "You are in a private lounge. There are several comfortable \
                                  couches and chairs, books scattered about, and a drink machine of some \
@@ -773,6 +777,50 @@
          (room-command '("read" "discussions in classical and quantum physics") read-physics-book)
          (room-command '("read" "discussions" "in" "classical" "and" "quantum" "physics") read-physics-book)
          (room-exit "out" '(() (enter-room "weapons-room"))) )
+      (let (look-at-mirror 
+            '(() (prinll "It is a tall, skinny mirror, about right for your size."))
+            break-mirror
+            '(() (prinll "Why does everybody always want to break the mirror!?")) )
+         (room "mirror-hall-1"
+            (room-long-description "This room has nothing in it except a mirror on one wall. There is an exit \
+                                 to the north.")
+            (room-exit "north" '(() (enter-room "weapons-room")))
+            (room-command "look at mirror" look-at-mirror)
+            (room-command "break mirror" break-mirror)
+            (room-command "look in mirror"
+               '(() (prinll "A handsome fellow looks back at you.")
+                 (enter-room-quietly "mirror-hall-2") ) ) )
+         (room "mirror-hall-2"
+            (room-long-description "This room has nothing in it except a mirror on one wall. There is an exit \
+                                 to the south.")
+            (room-exit "south" '(() (enter-room "mirror-hall-3")))
+            (room-command "look at mirror" look-at-mirror)
+            (room-command "break mirror" break-mirror)
+            (room-command "look in mirror"
+               '(() (prinll "A handsome fellow looks back at you.")
+                 (enter-room-quietly "mirror-hall-1") ) ) )
+         (room "mirror-hall-3"
+            (room-long-description "This room has nothing in it except a mirror on one wall. There is an exit \
+                                 to the north.")
+            (room-exit "north" '(() (enter-room "mirror-hall-2")))
+            (room-command "look at mirror" look-at-mirror)
+            (room-command "break mirror" break-mirror)
+            (room-command "look in mirror"
+               '(() (prinll "A handsome fellow looks back at you.")
+                 (enter-room-quietly "mirror-hall-4") ) ) )
+         (room "mirror-hall-4"
+            (room-long-description "This room has nothing in it except a mirror on one wall. There is an exit \
+                                 to the south.")
+            (room-exit "south" '(() (enter-room "uncoded-room")))
+            (room-command "look at mirror" look-at-mirror)
+            (room-command "break mirror" break-mirror)
+            (room-command "look in mirror"
+               '(() (prinll "A handsome fellow looks back at you.")
+                 (enter-room-quietly "mirror-hall-3") ) ) ) )
+      (room "uncoded-room"
+         (room-long-description "This room is empty. You sense that there should be something here, but \
+                                 that the programmer has not yet coded it.")
+         (room-exit "north" '(() (enter-room "mirror-hall-4"))))
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
                                  to the north. The north door has some lights above it.")
