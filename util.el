@@ -29,3 +29,12 @@ point just after the first quotation mark and call this function."
      (insert-char ?\s orig-col))))
 
 ;; Need a function for putting the lines back together
+(defun undiv ()
+  (interactive
+   (let ((orig-col (current-column)))
+     (while (not (char-equal (char-after) ?\"))
+       (if (and
+            (char-equal (char-after) ?\\)
+            (char-equal (char-after (+ (point) 1)) ?\n))
+           (delete-char (+ 2 orig-col))
+       (forward-char))))))

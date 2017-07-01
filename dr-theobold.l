@@ -833,12 +833,10 @@
       (room "moon-living-room"
          (room-long-description "You see you are in a small, stuffy room. The lighting is dim and \
                                  flickers continually. There is very little free space as there are \
-                                 several austere bunks \
-                                 attached to the walls, and various other items \
+                                 several austere bunks attached to the walls, and various other items \
                                  scattered about. You notice some Soviet symbols and Russian characters \
-                                 on the wall, floor, and ceiling panels. A ladder \
-                                 ascends into a chamber above. One wall has a hatch. A disc-shaped portal \
-                                 hovers in the air on \
+                                 on the wall, floor, and ceiling panels. A ladder ascends into a chamber \
+                                 above. One wall has a hatch. A disc-shaped portal hovers in the air on \
                                  one side of the room, shimmering occasionally.")
          (room-command '("search" "floor")
             '(() (prinll "You find some exercise machines, pieces of clothing, and packages of \
