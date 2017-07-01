@@ -28,8 +28,9 @@ point just after the first quotation mark and call this function."
      (insert-char ?\n)
      (insert-char ?\s orig-col))))
 
-;; Need a function for putting the lines back together
 (defun undiv ()
+  "Puts a string back together that was split with idiv. Position point
+just after the first quotation mark and call this function."
   (interactive
    (let ((orig-col (current-column)))
      (while (not (char-equal (char-after) ?\"))
