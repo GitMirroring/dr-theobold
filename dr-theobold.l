@@ -832,12 +832,13 @@
          (room-exit "south" '(() (enter-room "binary-hallway"))) )
       (room "moon-living-room"
          (room-long-description "You see you are in a small, stuffy room. The lighting is dim and \
-                                 flickers continually. \
-                                 There is very little free space as there are several austere bunks \
+                                 flickers continually. There is very little free space as there are \
+                                 several austere bunks \
                                  attached to the walls, and various other items \
                                  scattered about. You notice some Soviet symbols and Russian characters \
                                  on the wall, floor, and ceiling panels. A ladder \
-                                 ascends into a chamber above. One wall has a hatch. A disc-shaped portal hovers in the air on \
+                                 ascends into a chamber above. One wall has a hatch. A disc-shaped portal \
+                                 hovers in the air on \
                                  one side of the room, shimmering occasionally.")
          (room-command '("search" "floor")
             '(() (prinll "You find some exercise machines, pieces of clothing, and packages of \
@@ -847,7 +848,10 @@
             (room-command '("look" "at" "wall") desc-wall)
             (room-command '("look" "at" "ceiling") desc-wall) )
          (let search-bin
-            '(() (prinll "Most of the parts are common and of little interest... bolts, latches, wire, and such like. One item does catch your attention: a curious composite gear assembly. As you play with it, it seems to rotate easily in any direction, without feeling rough or weak.")
+            '(() (prinll "Most of the parts are common and of little interest... bolts, latches, \
+                          wire, and such like. One item does catch your attention: a curious \
+                          composite gear assembly. As you play with it, it seems to rotate easily \
+                          in any direction, without feeling rough or weak.")
               (add-to-inventory "gear")
               (prinll "A gear has been added to your inventory.") )
             (room-command '("search" "bin") search-bin)
@@ -857,7 +861,8 @@
          (room-exit "up" '(() (prog
                                  (prinll "You climb the ladder quite easily, almost floating up.")
                                  (enter-room "moon-viewing-bubble") ) ) )
-         (room-exit "south" '(() (prinll "You attempt to open the hatch. The handle turns a little, but the hatch will not budge. Whether locked or otherwise blocked, you cannot tell.")))
+         (room-exit "south" '(() (prinll "You attempt to open the hatch. The handle turns a little, but the hatch \
+                                          will not budge. Whether locked or otherwise blocked, you cannot tell.")))
          (room-exit "out" '(() (enter-room "transporter-room"))) )
       (room "moon-viewing-bubble"
          (room-long-description "This small chamber is encased in a thick glass or glass-like material, \
