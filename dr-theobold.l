@@ -409,11 +409,11 @@
           (prinll "The device fires a powerful but focused blast of energy, which passes \
                    through the glass sphere and scorches the wall."))
          (T (prog
-               (prinll "The device fires a powerful but focused blast of energy, which \
-                        strikes the ball of metal hovering in the center of the \
-                        glass sphere. A brilliant light engulfs the room, and then the \
-                        sphere explodes. After the smoke clears, you find a glowing, green \
-                        rock amidst the broken remains of the sphere apparatus.")
+               (prinll "The device fires a powerful but focused blast of energy, which strikes \
+                        the ball of metal hovering in the center of the glass sphere. A \
+                        brilliant light engulfs the room, and then the sphere explodes. After \
+                        the smoke clears, you find a glowing, green rock amidst the broken \
+                        remains of the sphere apparatus.")
                (set-world-var "sphere-broken" T)
                (add-to-inventory "glowing rock")
                (prinll "A glowing rock has been added to your inventory.") ) ) ) ) )
