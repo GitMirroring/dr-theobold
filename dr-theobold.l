@@ -579,12 +579,9 @@
    (world
       (location "threshold")
       (room "threshold"
-         (room-long-description "You are standing at the entrance to a \
-                                 building, reputed to be the home of one \
-                                 Dr. Theobold. The entrance is barred by \
-                                 a steel door. There is a five digit \
-                                 numeric keypad on the door. A rubber \
-                                 mat lines the threshold.")
+         (room-long-description "You are standing at the entrance to a building, reputed to be the home \
+                                 of one Dr. Theobold. The entrance is barred by a steel door. There is a \
+                                 five digit numeric keypad on the door. A rubber mat lines the threshold.")
          (room-command '("search" "mat")
             '(() (prinll "You found a small note. It is a picture of a \
                           cherry pie." ) ) )
@@ -593,25 +590,19 @@
                                     (enter-room "atrium")
                                     (prinll "The door is locked") ) ) ) )
       (room "atrium"
-         (room-long-description "You are in a large atrium. The walls are \
-                                 covered in ornate carvings. The room is \
-                                 mostly open and empty except a few chairs \
-                                 and couches in the middle, centered \
-                                 around a small table. A small computer \
-                                 tablet is laying on the table. There is \
-                                 a door heading back out to the front \
-                                 entrance, and another door into a living room.")
+         (room-long-description "You are in a large atrium. The walls are covered in ornate carvings. The \
+                                 room is mostly open and empty except a few chairs and couches in the \
+                                 middle, centered around a small table. A small computer tablet is laying \
+                                 on the table. There is a door heading back out to the front entrance, \
+                                 and another door into a living room.")
          (room-exit "south" '(() (enter-room "threshold")))
          (room-exit "east" '(() (enter-room "living-room")))
          (room-command '("use" "tablet") '(() (use-crypto-tablet)))
          (room-command '("use" "computer" "tablet") '(() (use-crypto-tablet))) )
       (room "living-room"
-         (room-long-description "You are in a cozy living room with a \
-                                 fuzzy carpet and plush furniture. An \
-                                 old-fashioned radio leans against the \
-                                 wall. You also see an small elevator. \
-                                 There are doors on the west, east, and \
-                                 north walls.")
+         (room-long-description "You are in a cozy living room with a fuzzy carpet and plush furniture. \
+                                 An old-fashioned radio leans against the wall. You also see an small \
+                                 elevator. There are doors on the west, east, and north walls.")
          (room-exit "west" '(() (enter-room "atrium")))
          (room-exit "north" '(() (prinll "The door is locked")))
          (room-exit "east" '(() (enter-room "kitchen")))
@@ -638,10 +629,8 @@
          (room-command '("look" "at" "microwave")
             '(() (prog
                     (prinll "You see a label:")
-                    (prinll "WARNING: POWERED BY FUSION. TEST \
-                             CONTAINMENT COILS REGULARLY. COOKING \
-                             TEMPERATURES MAY NOT MATCH CONVENTIONAL \
-                             MICROWAVES." ) ) ) )
+                    (prinll "WARNING: POWERED BY FUSION. TEST CONTAINMENT COILS REGULARLY. COOKING \
+                             TEMPERATURES MAY NOT MATCH CONVENTIONAL MICROWAVES." ) ) ) )
          (room-command '("search" "refrigerator")
             '(() (prog
                     (prinll "You found some eggs.")
