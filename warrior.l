@@ -14,14 +14,38 @@
 ## You should have received a copy of the GNU General Public License
 ## along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-## (def weapons
-##    '((longsword
-##         (attacks
-##            (
+(de select-opponent ()
+   (setq opponent 'maceman) )
+
+(de select-weapons ()
+   (setq weapon1 'shortsword)
+   (setq weapon2 'crossbow) )
+
+(de still-alive? () alive)
+
+(de opponent-alive () opponent-alive)
+
+(de spawn-opponent ()
+   (setq alive T)
+   (setq damage-level 'none) )
+   
+(de spawn-player ()
+   (setq opponent-alive T)
+   (setq opponent-damage-level 'none) )
 
 (de start-warrior ()
-   (battle-loop) )
-
-(de battle-loop ()
-   NIL)
-   
+   (select-opponent)
+   (select-weapons)
+   (spawn-opponent)
+   (spawn-player)
+   (while (and (still-alive?) (opponent-alive?))
+      (choose-attack)
+      (if (player-initative?)
+         (prog
+            (attack)
+            (if (opponent-alive?)
+               (opponent-attacks) NIL ) )
+         (prog
+            (opponent-attacks)
+            (if (still-alive?)
+               (attack) NIL ) ) ) ) )
