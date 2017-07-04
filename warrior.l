@@ -44,19 +44,65 @@
          (prinll "4. crossbow head shot.") )
       (let (Choice (read-to-lst))
          (setq Attack
-            (assoc (car Choice)
-               '(("1" 'shortsword-swing)
-                 ("2" 'shortsword-stab)
-                 ("3" 'crossbow-chest-shot)
-                 ("4" 'crossbow-head-shot) ) ) ) ) ) )
+            (cadr (assoc (car Choice)
+                    '(("1" shortsword-swing)
+                      ("2" shortsword-stab)
+                      ("3" crossbow-chest-shot)
+                      ("4" crossbow-head-shot) ) ) ) ) ) ) )
 
 (de player-initiative? () T)
 
 (de opponent-attacks ()
    (prinl "opponent attacks!"))
 
+(de increase-opponent-damage ()
+   (cond
+      ((= Opponent-damage-level 'none)
+       (setq Opponent-damage-level 'light) )
+      ((= Opponent-damage-level 'light)
+       (setq Opponent-damage-level 'moderate) )
+      ((= Opponent-damage-level 'moderate)
+       (setq Opponent-damage-level 'heavy) )
+      ((= Opponent-damage-level 'heavy)
+       (prog
+          (setq Opponent-damage-level 'dead)
+          (setq Opponent-alive NIL) ) ) ) )
+
+(de damage-opponent (Level)
+   (cond
+      ((= Level 'light)
+       (increase-opponent-damage) )
+      ((= Level 'moderate)
+       (prog
+          (increase-opponent-damage)
+          (increase-opponent-damage) ) )
+      ((= Level 'heavy)
+       (prog
+          (increase-opponent-damage)
+          (increase-opponent-damage)
+          (increase-opponent-damage) ) ) ) )
+
+(def 'ATTACKS
+   ## '((shortsword-swing
+   ##      (prinll "You swing your sword in a slicing attack.")
+   ##      ) ) )
+   '((shortsword-swing
+        (prinll "You swing your sword in a slicing attack.")
+        (if (< AttackRand 50)
+           (prog
+              (prinll "You connect. You see your opponent cringe with pain.")
+              (damage-opponent 'light) )
+           (prog
+              (prinll "Your slice misses by a few inches.") ) ) ) ) )
+
+## (def 'ATTACKS
+##    '((shortsword-swing lala)) )
+
 (de attack ()
-   (prinl "you attack!"))
+   (view Attack)
+   (let (AttackRand (rand 0 99))
+      (run
+         (cdr (assoc Attack ATTACKS)) ) ) )
 
 (de start-warrior ()
    (select-opponent)
