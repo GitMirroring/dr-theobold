@@ -25,13 +25,32 @@
 
 (de opponent-alive () opponent-alive)
 
-(de spawn-opponent ()
+(de spawn-player ()
    (setq alive T)
    (setq damage-level 'none) )
    
-(de spawn-player ()
+(de spawn-opponent ()
    (setq opponent-alive T)
    (setq opponent-damage-level 'none) )
+
+(de choose-attack ()
+   (setq attack NIL)
+   (while (not attack)
+      (prinll "Choose an attack (by number):")
+      (prinll "1. Shortsword swing.")
+      (prinll "2. Shortsword stab.")
+      (when 'crossbow-loaded
+         (prinll "3. crossbow chest shot.")
+         (prinll "4. crossbow head shot.") )
+      (let (Choice (read-to-list))
+         (setq attack
+            (assoc
+               '((1 shortsword-swing)
+                 (2 shortsword-stab)
+                 (3 crossbow-chest-shot)
+                 (4 crossbow-head-shot) ) ) ) ) ) )
+
+(de player-initiative? () T)
 
 (de start-warrior ()
    (select-opponent)
