@@ -83,9 +83,6 @@
           (increase-opponent-damage) ) ) ) )
 
 (def 'ATTACKS
-   ## '((shortsword-swing
-   ##      (prinll "You swing your sword in a slicing attack.")
-   ##      ) ) )
    '((shortsword-swing
         (prinll "You swing your sword in a slicing attack.")
         (if (< AttackRand 50)
@@ -95,14 +92,19 @@
            (prog
               (prinll "Your slice misses by a few inches.") ) ) ) ) )
 
-## (def 'ATTACKS
-##    '((shortsword-swing lala)) )
-
 (de attack ()
    (view Attack)
    (let (AttackRand (rand 0 99))
       (run
          (cdr (assoc Attack ATTACKS)) ) ) )
+
+(de desc-opponents-health ()
+   (run
+      (cdr
+         (assoc Opponent-damage-level
+            '((light (prinll "Your opponent is scratched up."))
+              (moderate (prinll "Your opponent appears to be wounded."))
+              (heavy (prinll "Your opponent is gravely injured.")) ) ) ) ) )
 
 (de start-warrior ()
    (select-opponent)
@@ -119,4 +121,5 @@
          (prog
             (opponent-attacks)
             (if (still-alive?)
-               (attack) NIL ) ) ) ) )
+               (attack) NIL ) ) )
+      (desc-opponents-health) ) )
