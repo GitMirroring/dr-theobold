@@ -18,39 +18,45 @@
    (setq opponent 'maceman) )
 
 (de select-weapons ()
-   (setq weapon1 'shortsword)
-   (setq weapon2 'crossbow) )
+   (setq Weapon1 'shortsword)
+   (setq Weapon2 'crossbow) )
 
-(de still-alive? () alive)
+(de still-alive? () Alive)
 
-(de opponent-alive () opponent-alive)
+(de opponent-alive? () Opponent-alive)
 
 (de spawn-player ()
-   (setq alive T)
-   (setq damage-level 'none) )
+   (setq Alive T)
+   (setq Damage-level 'none) )
    
 (de spawn-opponent ()
-   (setq opponent-alive T)
-   (setq opponent-damage-level 'none) )
+   (setq Opponent-alive T)
+   (setq Opponent-damage-level 'none) )
 
 (de choose-attack ()
-   (setq attack NIL)
-   (while (not attack)
+   (setq Attack NIL)
+   (while (not Attack)
       (prinll "Choose an attack (by number):")
       (prinll "1. Shortsword swing.")
       (prinll "2. Shortsword stab.")
       (when 'crossbow-loaded
          (prinll "3. crossbow chest shot.")
          (prinll "4. crossbow head shot.") )
-      (let (Choice (read-to-list))
-         (setq attack
-            (assoc
-               '((1 shortsword-swing)
-                 (2 shortsword-stab)
-                 (3 crossbow-chest-shot)
-                 (4 crossbow-head-shot) ) ) ) ) ) )
+      (let (Choice (read-to-lst))
+         (setq Attack
+            (assoc (car Choice)
+               '(("1" 'shortsword-swing)
+                 ("2" 'shortsword-stab)
+                 ("3" 'crossbow-chest-shot)
+                 ("4" 'crossbow-head-shot) ) ) ) ) ) )
 
 (de player-initiative? () T)
+
+(de opponent-attacks ()
+   (prinl "opponent attacks!"))
+
+(de attack ()
+   (prinl "you attack!"))
 
 (de start-warrior ()
    (select-opponent)
@@ -59,7 +65,7 @@
    (spawn-player)
    (while (and (still-alive?) (opponent-alive?))
       (choose-attack)
-      (if (player-initative?)
+      (if (player-initiative?)
          (prog
             (attack)
             (if (opponent-alive?)
