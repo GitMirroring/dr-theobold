@@ -822,10 +822,16 @@
          (room-exit "east" '(() (enter-room "hologram-generator")))
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
       (room "hologram-generator"
-         (room-long-description "The walls and ceiling of this room are covered in curious \
-                                 semi-transparent plates and small, black pyramids set at varying \
-                                 angles. Near the entrance, a small pad juts out of the wall, laying flat \
-                                 and round like a drink coaster. The pad glows orange.")
+         (room-long-description
+            '(() (if (read-world-var "hologram-active")
+                    (prinll "You are in a large city park, with benches, and large trees, and \
+                             footpaths. The light is dim as dusk approaches, and a gentle wind pushes \
+                             autumn leaves across the grass. But you see no animals or people, except \
+                             one young lady, who sits contemplatively on a bench but a few feet away.")
+                    (prinll "The walls and ceiling of this room are covered in curious \
+                             semi-transparent plates and small, black pyramids set at varying \
+                             angles. Near the entrance, a small pad juts out of the wall, laying flat \
+                             and round like a drink coaster. The pad glows orange."))))
          (room-exit "west" '(() (enter-room "empty-hall"))) )
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
