@@ -828,7 +828,7 @@
                              footpaths. The light is dim as dusk approaches, and a gentle wind pushes \
                              autumn leaves across the grass. But you see no animals or people, except \
                              one young lady, who sits contemplatively on a bench but a few feet away. \
-                             Yet, behind you, and exit is visible, and a small crystal glitters on a \
+                             Yet, behind you, an exit is visible, and a small crystal glitters on a \
                              pad.")
                     (prinll "The walls and ceiling of this room are covered in curious \
                              semi-transparent plates and small, black pyramids set at varying \
