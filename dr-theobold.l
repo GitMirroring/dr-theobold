@@ -811,16 +811,22 @@
          (room "mirror-hall-4"
             (room-long-description "This room has nothing in it except a mirror on one wall. There is an exit \
                                  to the south.")
-            (room-exit "south" '(() (enter-room "uncoded-room")))
+            (room-exit "south" '(() (enter-room "empty-hall")))
             (room-command "look at mirror" look-at-mirror)
             (room-command "break mirror" break-mirror)
             (room-command "look in mirror"
                '(() (prinll "A handsome fellow looks back at you.")
                  (enter-room-quietly "mirror-hall-3") ) ) ) )
-      (room "uncoded-room"
-         (room-long-description "This room is empty. You sense that there should be something here, but \
-                                 that the programmer has not yet coded it.")
-         (room-exit "north" '(() (enter-room "mirror-hall-4"))))
+      (room "empty-hall"
+         (room-long-description "This room is empty, but there are exits to the north and to the east.")
+         (room-exit "east" '(() (enter-room "hologram-generator")))
+         (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
+      (room "hologram-generator"
+         (room-long-description "The walls and ceiling of this room are covered in curious \
+                                 semi-transparent plates and small, black pyramids set at varying \
+                                 angles. Near the entrance, a small pad juts out of the wall, laying flat \
+                                 and round like a drink coaster. The pad glows orange.")
+         (room-exit "west" '(() (enter-room "empty-hall"))) )
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
                                  to the north. The north door has some lights above it.")
