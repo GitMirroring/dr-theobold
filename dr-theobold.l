@@ -828,12 +828,55 @@
                              footpaths. The light is dim as dusk approaches, and a gentle wind pushes \
                              autumn leaves across the grass. But you see no animals or people, except \
                              one young lady, who sits contemplatively on a bench but a few feet away. \
-                             Yet, behind you, an exit is visible, and a small crystal glitters on a \
+                             Yet, behind you, an exit is visible, and a small crystal sparkles on a \
                              pad.")
                     (prinll "The walls and ceiling of this room are covered in curious \
                              semi-transparent plates and small, black pyramids set at varying \
                              angles. Near the entrance, a small pad juts out of the wall, laying flat \
                              and round like a drink coaster. The pad glows orange."))))
+         (let (put-crystal
+               '(() (if (not (inventory-contains? "crystal"))
+                       (prinll "You do not have a crystal.")
+                       (prog
+                          (set-world-var "hologram-active" T)
+                          (prinll "The pad flickers, and the crystal begins to sparkle energetically. \
+                                   Streams of light and color pulsate throughout the room, until they \
+                                   coalesce and the room vanishes, and you find yourself in the middle \
+                                   of a city park, or seemingly so. Occasional flickers in shape and hue \
+                                   suggest that this is some kind of illusion." ) ) ) ))
+            (room-command "use crystal on pad" put-crystal)
+            (room-command "put crystal on pad" put-crystal)
+            (room-command "place crystal on pad" put-crystal) )
+         (let (look-at-girl
+               '(() (prinll "She is young — 19 or 20 years old, you would guess — and small in \
+                             figure. She is beautiful with dark brown hair. Her eyes are hazel with \
+                             flecks of green.")))
+            (room-command "look at girl" look-at-girl)
+            (room-command "look at woman" look-at-girl)
+            (room-command "look at lady" look-at-girl))
+         (let (talk-to-girl
+               '(() (if (read-world-var "talked-to-girl")
+                       (prinll "You try to ask the girl some questions. She looks at you but does not \
+                                seem to be listening.")
+                       (prog
+                          (prinll "You begin to speak, but she interrupts you. \"How long will you cling to \
+                                   this memory, John?\"")
+                          (set-world-var "talked-to-girl" T) ) ) ) )
+            (room-command "talk to girl" talk-to-girl)
+            (room-command "talk to lady" talk-to-girl)
+            (room-command "talk to woman" talk-to-girl) )
+         (let (touch-girl
+               '(() (prinll "You attempt to touch her, but your hand moves through her, as through a \
+                             ghost.")))
+            (room-command "touch girl" touch-girl)
+            (room-command "kiss girl" touch-girl)
+            (room-command "touch woman" touch-girl)
+            (room-command "kiss woman" touch-girl)
+            (room-command "touch lady" touch-girl)
+            (room-command "kiss lady" touch-girl)
+            )
+         (room-command "look at park"
+            '(() (prinll "There is something sad about this place. It is nothing obvious, only a feeling.")) )
          (room-exit "west" '(() (enter-room "empty-hall"))) )
       (room "binary-hallway"
          (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
