@@ -791,7 +791,15 @@
       (room "empty-hall"
          (room-long-description "This room is empty, but there are exits to the north and to the east.")
          (room-exit "east" '(() (enter-room "hologram-generator")))
+         (room-exit "west" '(() (enter-room "aviary")))
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
+      (room "aviary"
+         (room-long-description "You are in a large space that appears to be part aviary and part \
+                                 workshop. One one side of the room you see a birdcage. On the other \
+                                 there are some toolboxes and drawers. In the center is a work bench and \
+                                 table. The walls are covered in a steel lattice, and go straight \
+                                 up into a high ceiling.")
+         (room-exit "east" '(() (enter-room "empty-hall"))) )
       (room "hologram-generator"
          (room-long-description
             '(() (if (read-world-var "hologram-active")
