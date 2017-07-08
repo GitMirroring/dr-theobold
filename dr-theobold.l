@@ -827,7 +827,7 @@
                     (prinll "You are in a large city park, with benches, and large trees, and \
                              footpaths. The light is dim as dusk approaches, and a gentle wind pushes \
                              autumn leaves across the grass. But you see no animals or people, except \
-                             one young lady, who sits contemplatively on a bench but a few feet away. \
+                             one young lady, who sits contemplatively on a bench only a few feet away. \
                              Yet, behind you, an exit is visible, and a small crystal sparkles on a \
                              pad.")
                     (prinll "The walls and ceiling of this room are covered in curious \
@@ -838,12 +838,13 @@
                '(() (if (not (inventory-contains? "crystal"))
                        (prinll "You do not have a crystal.")
                        (prog
+                          (remove-from-inventory "crystal")
                           (set-world-var "hologram-active" T)
                           (prinll "The pad flickers, and the crystal begins to sparkle energetically. \
                                    Streams of light and color pulsate throughout the room, until they \
                                    coalesce and the room vanishes, and you find yourself in the middle \
                                    of a city park, or seemingly so. Occasional flickers in shape and hue \
-                                   suggest that this is some kind of illusion." ) ) ) ))
+                                   suggest that this is some kind of illusion." ) ) ) ) )
             (room-command "use crystal on pad" put-crystal)
             (room-command "put crystal on pad" put-crystal)
             (room-command "place crystal on pad" put-crystal) )
