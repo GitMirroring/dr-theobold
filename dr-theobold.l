@@ -421,35 +421,6 @@
                (add-to-inventory "glowing rock")
                (prinll "A glowing rock has been added to your inventory.") ) ) ) ) )
 
-(de mod-time (mod-value)
-   (let time-seconds (+ (* (date) 86400) (time))
-      (% (/ time-seconds 5) mod-value) ) )
-
-(de desc-binary-lights (N)
-   (prin "You see four lights. ")
-   (if (=0 N)
-      (prinll "They are all dim.")
-      (if (= 15 N)
-         (prinll "They are all lit.")
-         (let
-            (S1 (filter '((A) A)
-                   (list
-                      (when (bit? 8 N) "first")
-                      (when (bit? 4 N) "second")
-                      (when (bit? 2 N) "third")
-                      (when (bit? 1 N) "fourth") ) )
-             S2 (cond
-                   ((= (length S1) 2)
-                    (list "The " (car S1) " and " (cadr S1) " lights are lit.") )
-                   ((= (length S1) 3)
-                    (list
-                       "The " (car S1) ", " (cadr S1) ", and " (caddr S1) " lights are lit." ) )
-                   ((= (length S1) 3)
-                    (list
-                       "The " (car S1) ", " (cadr S1) ", " (caddr S1) ", and " (cadddr S1) "lights are lit." ) )
-                   (T (list "The " (car S1) " light is lit.")) ) )
-            (prinll S2) ) ) ) )
-
 (de desc-transporter ()
    (cond
       ((and
@@ -712,7 +683,7 @@
          (room-exit "east" '(() (enter-room "laser-room")))
          (room-exit "west" '(() (enter-room "water-entry")))
          (room-exit "south" '(() (enter-room "weapons-room")))
-         (room-exit "north" '(() (enter-room "binary-hallway"))) )
+         (room-exit "north" '(() (enter-room "transporter-room"))) )
       (room "weapons-room"
          (room-long-description "This area is sparsely furnished, with only a chair and a small table. \
                                  Nevertheless, someone has decorated the walls with a rich assortment \
@@ -879,21 +850,6 @@
          (room-command "look at park"
             '(() (prinll "There is something sad about this place. It is nothing obvious, only a feeling.")) )
          (room-exit "west" '(() (enter-room "empty-hall"))) )
-      (room "binary-hallway"
-         (room-long-description "You are in a narrow passageway, with an opening to the south and a door \
-                                 to the north. The north door has some lights above it.")
-         (room-command '("look" "at" "door")
-            '(() (prinll "This door is set into the wall a little, but has no hinges, knobs, or handles.")))
-         (room-command '("break" "door")
-            '(() (prinll "The door is clearly too strong for that to be effective.")) )
-         (room-command '("look" "at" "lights") '(() (desc-binary-lights (mod-time 16))))
-         (room-exit "south" '(() (enter-room "programming-room")))
-         (room-exit "north"
-            '(() (if (= (mod-time 16) 15)
-                    (prog
-                       (prinll "As you approach the door, it slides open.")
-                       (enter-room "transporter-room") )
-                    (prinll "You try pushing and sliding the door, but to no effect.") ) ) ) )
       (room "transporter-room"
          (room-long-description "The bulk of this room is taken up by a large, upright circle, crafted \
                                  of an incredible array of mechanical and electrical components. In \
@@ -924,7 +880,7 @@
                                 around for a while before regaining your composure and taking in your \
                                 surroundings.")
                        (enter-room "moon-living-room") ) ) ) )
-         (room-exit "south" '(() (enter-room "binary-hallway"))) )
+         (room-exit "south" '(() (enter-room "programming-room"))) )
       (room "moon-living-room"
          (room-long-description "You see you are in a small, stuffy room. The lighting is dim and \
                                  flickers continually. There is very little free space as there are \
