@@ -69,7 +69,13 @@
 (de room-long-description (Description)
    (setq Room (aa-insert "long-description" Description Room)) )
 
-(de room-command (Cmd Fn)
+(de room-command @
+   (let (ArgLst (rest)
+         Cmds (head -1 ArgLst)
+         @Fn (car (tail 1 ArgLst)))
+      (mapc (fill '((Cmd) (room-command-core Cmd (car (quote @Fn))))) Cmds) ) )
+
+(de room-command-core (Cmd Fn)
    (when (str? Cmd) (setq Cmd (str-to-lst Cmd)))
    (setq Room (aa-insert "room-commands"
                  (aa-insert Cmd Fn
@@ -675,10 +681,9 @@
             (room-command '("use" "panels") force-field-block)
             (room-command '("use" "monitor") force-field-block)
             (room-command '("use" "monitors") force-field-block) )
-         (let display-monitor '(() (prinll "The monitors are filled with mysterious computer codes embedded in \
-                                            nested parentheses.") )
-            (room-command '("look" "at" "monitor") display-monitor)
-            (room-command '("look" "at" "monitors") display-monitor) )
+         (room-command "look at monitor" "look at monitors"
+            '(() (prinll "The monitors are filled with mysterious computer codes embedded in \
+                          nested parentheses.")))
          (room-exit "up" '(() (enter-room "living-room")))
          (room-exit "east" '(() (enter-room "laser-room")))
          (room-exit "west" '(() (enter-room "water-entry")))
