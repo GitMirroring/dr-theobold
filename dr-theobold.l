@@ -794,11 +794,14 @@
          (room-exit "west" '(() (enter-room "aviary")))
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
       (room "aviary"
-         (room-long-description "You are in a large space that appears to be part aviary and part \
-                                 workshop. One one side of the room you see a birdcage. On the other \
-                                 there are some toolboxes and drawers. In the center is a work bench and \
-                                 table. The walls are covered in a steel lattice, and go straight \
-                                 up into a high ceiling.")
+         (room-long-description "You are inside a large chamber, with cylinder shaped walls, covered in a \
+                                 steel lattice, stretching upwards toward a high ceiling. This space \
+                                 appears to be part workshop and part aviary. On one side is a workbench \
+                                 with tools, shelves, and drawers. On the other side is an elaborate \
+                                 bird cage.")
+         (room-command "look at bird cage"
+            '(() (prinll "A sophisticated bird cage houses two pidgins. Various mechanical devices \
+                          provide food and liquids, while removing waste automatically.")))
          (room-exit "east" '(() (enter-room "empty-hall"))) )
       (room "hologram-generator"
          (room-long-description
