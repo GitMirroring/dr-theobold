@@ -805,8 +805,18 @@
                                  with tools, shelves, and drawers. On the other side is an elaborate \
                                  bird cage.")
          (room-command "look at bird cage"
-            '(() (prinll "A sophisticated bird cage houses two pidgins. Various mechanical devices \
+            '(() (prinll "A sophisticated bird cage houses two pidgeons. Various mechanical devices \
                           provide food and liquids, while removing waste automatically.")))
+         (room-command "look at bird" "look at birds"
+            '(() (prinll "They look to be a common variety of pidgeon — mostly gray in color. They \
+                         do not seem to be frightened by you." ) ) )
+         (room-command "take bird" "pet bird" "take birds" "pet birds" "open cage" "release birds"
+            '(() (prinll "You open the cage and play with the birds a little, but then put them \
+                          back in the cage. It seems like the safest place for them.")))
+         (room-command "look at wall" "look at walls" "look at lattice" "look at steel lattice"
+            '(() (prinll "The lattice along the wall is occasionally dotted by cameras and other \
+                          sensory equipment, as well as some perches and stands. It looks as \
+                          though you could climb the lattice, though it would not be very easy.")))
          (room-exit "east" '(() (enter-room "empty-hall"))) )
       (room "hologram-generator"
          (room-long-description
