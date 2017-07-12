@@ -799,11 +799,25 @@
          (room-exit "west" '(() (enter-room "aviary")))
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
       (room "aviary"
-         (room-long-description "You are inside a large chamber, with cylinder shaped walls, covered in a \
-                                 steel lattice, stretching upwards toward a high ceiling. This space \
-                                 appears to be part workshop and part aviary. On one side is a workbench \
-                                 with tools, shelves, and drawers. On the other side is an elaborate \
-                                 bird cage.")
+         (room-long-description "You are inside a large chamber. Cylinder shaped walls, covered in a \
+                                 steel lattice, stretch upwards toward a high ceiling. This space appears \
+                                 to be part workshop and part aviary. On one side is a workbench with \
+                                 tools, shelves, and drawers. On the other side is an elaborate bird \
+                                 cage.")
+         (room-command "look at workbench"
+            '(() (if (read-world-var "bird-complete")
+                    (prinll "The workbench is largely empty, except for a few scattered tools.")
+                    (prinll "On the workbench you find the hardware for a bird-like robot.") ) ) )
+         (room-command "look at robot bird" "look at robot" "look at hardware"
+            '(() (if (read-world-var "bird-complete")
+                    (prinll "The robot bird is perched on a ledge near the ceiling.")
+                    (if (read-world-var "bird-gear-installed")
+                       (prinll "The robot appears to be mostly complete, except for a missing wing, \
+                                which you find detached on the workbench.")
+                       (prinll "The robot appears to be mostly complete, except for a missing wing, \
+                                which you find detached on the workbench. This allows you to see also an \
+                                empty spot in the housing which appears to be meant for some kind of \
+                                shaft or gear.") ) ) ) )
          (room-command "look at bird cage"
             '(() (prinll "A sophisticated bird cage houses two pidgeons. Various mechanical devices \
                           provide food and liquids, while removing waste automatically.")))
@@ -817,6 +831,8 @@
             '(() (prinll "The lattice along the wall is occasionally dotted by cameras and other \
                           sensory equipment, as well as some perches and stands. It looks as \
                           though you could climb the lattice, though it would not be very easy.")))
+         (room-command "look at tools" "look at shelves" "look at drawers"
+            '(() (prinll "You see common items you would expect to find in a workshop.")) )
          (room-exit "east" '(() (enter-room "empty-hall"))) )
       (room "hologram-generator"
          (room-long-description
