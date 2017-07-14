@@ -804,6 +804,15 @@
                                  to be part workshop and part aviary. On one side is a workbench with \
                                  tools, shelves, and drawers. On the other side is an elaborate bird \
                                  cage.")
+         (room-command
+            "put gear in bird" "put gear in robot"
+            "put gear in housing" "put gear in empty spot"
+            '(() (if (not (inventory-contains? "gear"))
+                    (prinll "You do not have a gear")
+                    (prog
+                       (set-world-var "bird-gear-installed" T)
+                       (prinll "With a few adjustments, you are able to install the gear in the housing \
+                                of the robot.")))))
          (room-command "look at workbench"
             '(() (if (read-world-var "bird-complete")
                     (prinll "The workbench is largely empty, except for a few scattered tools.")
