@@ -811,8 +811,40 @@
                     (prinll "You do not have a gear")
                     (prog
                        (set-world-var "bird-gear-installed" T)
+                       (remove-from-inventory "gear")
                        (prinll "With a few adjustments, you are able to install the gear in the housing \
-                                of the robot.")))))
+                                of the robot." ) ) ) ) )
+         (room-command
+            "attach wing" "attach wing to robot" "attach wing to bird"
+            "put wing on bird" "put wing on robot" "fix bird" "fix robot"
+            "reattach wing"
+            '(() (if (read-world-var "bird-complete")
+                    (prinll "You did that earlier!")
+                    (if (not (read-world-var "bird-gear-installed"))
+                       (prinll "It looks as though there is something else that needs to be installed \
+                                first.")
+                       (if (not (inventory-contains? "screws"))
+                          (prinll "It is missing some screws of a particular size.")
+                          (prog
+                             (remove-from-inventory "screws")
+                             (set-world-var "bird-complete")
+                             (prinll "Suddenly, the robot comes to life and springs out of your hands. It \
+                                      whirls up through the air in larger circles for a while, and finally \
+                                      perches on a small ledge near the ceiling." ) ) ) ) ) ) )
+         (room-command "search drawers" "search drawers for screws"
+            '(() (if (or (read-world-var "bird-complete")
+                        (not (read-world-var "bird-gear-installed")) )
+                    (prinll "You find many small parts, but you are not sure what it is you are \
+                             looking for.")
+                    (prog
+                       (prinll "You find some screws of the correct size.")
+                       (add-to-inventory "screws") ) ) ) )
+         (room-command "search tools" "search shelves"
+            '(() (prinll "You find a number of tools and parts, but nothing of interest.")) )
+         (room-command "look at tools" "look at shelves"
+            '(() (prinll "An assortment of tools and parts.")) )
+         (room-command "look at drawers"
+            '(() (prinll "The drawers are filled with many small parts, both electronic and mechanical.")) )
          (room-command "look at workbench"
             '(() (if (read-world-var "bird-complete")
                     (prinll "The workbench is largely empty, except for a few scattered tools.")
