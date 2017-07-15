@@ -874,7 +874,36 @@
                           though you could climb the lattice, though it would not be very easy.")))
          (room-command "look at tools" "look at shelves" "look at drawers"
             '(() (prinll "You see common items you would expect to find in a workshop.")) )
+         (room-exit "up"
+            '(() (if (not (read-world-var "bird-complete"))
+                    (prinll "Climbing up the lattice looks a somewhat challenging, and you can't \
+                             think of a good reason to go up there.")
+                    (prog
+                       (prinll "You carefully climb up the lattice toward the robot.")
+                       (enter-room "bird-ledge") ) ) ) )
          (room-exit "east" '(() (enter-room "empty-hall"))) )
+      (room "bird-ledge"
+         (room-long-description
+            "You are hanging onto the lattice near the ceiling, next to the ledge \
+             where the bird robot is resting.")
+         (room-command "touch bird" "pet bird" "take bird" "grab bird" "hit bird"
+            "touch robot" "pet robot" "take robot" "grab robot" "hit robot"
+            "touch robot bird" "pet robot bird" "take robot bird" "grab robot bird" "hit robot bird"
+            '(() (prinll "As you try to touch the robot, it simply hops away from your hand.")) )
+         (room-command "search ledge"
+            '(() (prinll "You find a small card-shaped piece of plastic. It appears to have \
+                          circuitry embedded in it.")
+              (add-to-inventory "card")
+              (prinll "A card has been added to your inventory.") ) )
+         (room-command "look at bird" "look at robot" "look at robot bird"
+            '(() (prinll "The robot is perched calmly on the ledge. It does not seem to have any \
+                          intention of going anywhere, and does not seem to be interested in you. \
+                          Its beady mechanical eyes reveal little.")))
+         (room-command "look at ledge"
+            '(() (prinll "There seems to be something left on the ledge, near the robot.")) )
+         (room-exit "down"
+            '(() (prinll "You climb carefully back down the lattice.")
+              (enter-room "aviary") ) ) )
       (room "hologram-generator"
          (room-long-description
             '(() (if (read-world-var "hologram-active")
