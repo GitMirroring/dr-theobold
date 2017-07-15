@@ -827,7 +827,7 @@
                           (prinll "It is missing some screws of a particular size.")
                           (prog
                              (remove-from-inventory "screws")
-                             (set-world-var "bird-complete")
+                             (set-world-var "bird-complete" T)
                              (prinll "Suddenly, the robot comes to life and springs out of your hands. It \
                                       whirls up through the air in larger circles for a while, and finally \
                                       perches on a small ledge near the ceiling." ) ) ) ) ) ) )
@@ -847,18 +847,17 @@
             '(() (prinll "The drawers are filled with many small parts, both electronic and mechanical.")) )
          (room-command "look at workbench"
             '(() (if (read-world-var "bird-complete")
-                    (prinll "The workbench is largely empty, except for a few scattered tools.")
+                    (prinll "The workbench is empty except for a few scattered tools.")
                     (prinll "On the workbench you find the hardware for a bird-like robot.") ) ) )
          (room-command "look at robot bird" "look at robot" "look at hardware"
             '(() (if (read-world-var "bird-complete")
                     (prinll "The robot bird is perched on a ledge near the ceiling.")
                     (if (read-world-var "bird-gear-installed")
-                       (prinll "The robot appears to be mostly complete, except for a missing wing, \
+                       (prinll "The robot appears to be mostly complete except for a missing wing, \
                                 which you find detached on the workbench.")
-                       (prinll "The robot appears to be mostly complete, except for a missing wing, \
-                                which you find detached on the workbench. This allows you to see also an \
-                                empty spot in the housing which appears to be meant for some kind of \
-                                shaft or gear.") ) ) ) )
+                       (prinll "The robot appears to be mostly complete except for a missing wing, which \
+                                you find detached on the workbench. There is an empty spot in the \
+                                robot's housing.")))))
          (room-command "look at bird cage"
             '(() (prinll "A sophisticated bird cage houses two pidgeons. Various mechanical devices \
                           provide food and liquids, while removing waste automatically.")))
@@ -876,7 +875,7 @@
             '(() (prinll "You see common items you would expect to find in a workshop.")) )
          (room-exit "up"
             '(() (if (not (read-world-var "bird-complete"))
-                    (prinll "Climbing up the lattice looks a somewhat challenging, and you can't \
+                    (prinll "Climbing up the lattice looks somewhat challenging, and you can't \
                              think of a good reason to go up there.")
                     (prog
                        (prinll "You carefully climb up the lattice toward the robot.")
@@ -891,10 +890,13 @@
             "touch robot bird" "pet robot bird" "take robot bird" "grab robot bird" "hit robot bird"
             '(() (prinll "As you try to touch the robot, it simply hops away from your hand.")) )
          (room-command "search ledge"
-            '(() (prinll "You find a small card-shaped piece of plastic. It appears to have \
-                          circuitry embedded in it.")
-              (add-to-inventory "card")
-              (prinll "A card has been added to your inventory.") ) )
+            '(() (if (inventory-contains? "card")
+                    (prinll "You find nothing of interest.")
+                    (prog
+                       (prinll "You find a small card-shaped piece of plastic. It appears to have \
+                                circuitry embedded in it.")
+                       (add-to-inventory "card")
+                       (prinll "A card has been added to your inventory.") ) ) ) )
          (room-command "look at bird" "look at robot" "look at robot bird"
             '(() (prinll "The robot is perched calmly on the ledge. It does not seem to have any \
                           intention of going anywhere, and does not seem to be interested in you. \
