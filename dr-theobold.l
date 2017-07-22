@@ -787,17 +787,26 @@
          (room "mirror-hall-4"
             (room-long-description "This room has nothing in it except a mirror on one wall. There is an exit \
                                  to the south.")
-            (room-exit "south" '(() (enter-room "empty-hall")))
+            (room-exit "south" '(() (enter-room "stairs-1")))
             (room-command "look at mirror" look-at-mirror)
             (room-command "break mirror" break-mirror)
             (room-command "look in mirror"
                '(() (prinll "A handsome fellow looks back at you.")
                  (enter-room-quietly "mirror-hall-3") ) ) ) )
-      (room "empty-hall"
-         (room-long-description "This room is empty, but there are exits to the north and to the east.")
+      (room "stairs-1"
+         (room-long-description "This room is empty, but there are several exits, including some stairs \
+                                 leading downwards.")
          (room-exit "east" '(() (enter-room "hologram-generator")))
          (room-exit "west" '(() (enter-room "aviary")))
+         (room-exit "down" '(() (enter-room "stairs-2")))
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
+      (room "stairs-2"
+         (room-long-description "This room is empty, but there is an exit to the west")
+         (room-exit "west" '(() (enter-room "rc"))) )
+      (room "rc"
+         (room-long-description
+            '(() (prinll "This area appears to be a minature racetrack of some kind, with a curved \
+                          track following the walls. There is a minature car on the track.")) ) )
       (room "aviary"
          (room-long-description "You are inside a large chamber. Cylinder shaped walls, covered in a \
                                  steel lattice, stretch upwards toward a high ceiling. This space appears \
@@ -880,7 +889,7 @@
                     (prog
                        (prinll "You carefully climb up the lattice toward the robot.")
                        (enter-room "bird-ledge") ) ) ) )
-         (room-exit "east" '(() (enter-room "empty-hall"))) )
+         (room-exit "east" '(() (enter-room "stairs-1"))) )
       (room "bird-ledge"
          (room-long-description
             "You are hanging onto the lattice near the ceiling, next to the ledge \
@@ -963,7 +972,7 @@
             )
          (room-command "look at park"
             '(() (prinll "There is something sad about this place. It is nothing obvious, only a feeling.")) )
-         (room-exit "west" '(() (enter-room "empty-hall"))) )
+         (room-exit "west" '(() (enter-room "stairs-1"))) )
       (room "transporter-room"
          (room-long-description "The bulk of this room is taken up by a large, upright circle, crafted \
                                  of an incredible array of mechanical and electrical components. In \
