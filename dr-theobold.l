@@ -801,12 +801,24 @@
          (room-exit "down" '(() (enter-room "stairs-2")))
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
       (room "stairs-2"
-         (room-long-description "This room is empty, but there is an exit to the west")
-         (room-exit "west" '(() (enter-room "rc"))) )
-      (room "rc"
+         (room-long-description "This room is empty, but there is an exit to the east")
+         (room-exit "east" '(() (enter-room "track"))) )
+      (room "track"
          (room-long-description
-            '(() (prinll "This area appears to be a minature racetrack of some kind, with a curved \
-                          track following the walls. There is a minature car on the track.")) ) )
+            '(() (prinll "To your lasting wonder, you find yourself in an enormous underground \
+                          cavern, which is somewhat narrow in width, but seems to stretch for at \
+                          least a mile to the east. Whether this cavern is natural or constructed, \
+                          you are not certain, but the found seems to have been leveled more or \
+                          less into a crude road, and you see shafts for ventilation, and many \
+                          bright lamps for lighting.")
+              (if (not (read-world-var "track-car-destroyed")
+                     (prinll "At the beginning of the track you see a large vehicle.") ) ) ) )
+         (room-command "look at car" "look at vehicle"
+            '(() (if (read-world-var "track-car-destroyed")
+                    (prinll "The car is no longer here.")
+                    (prinll "This car is yellow and has a similar shape and form to a lamborghini, \
+                             except it is larger. Also, you see the ends of a pair of turbines \
+                             jutting a little from the rear surface of the vehicle.") ) ) )
       (room "aviary"
          (room-long-description "You are inside a large chamber. Cylinder shaped walls, covered in a \
                                  steel lattice, stretch upwards toward a high ceiling. This space appears \
