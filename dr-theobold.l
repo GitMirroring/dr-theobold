@@ -816,6 +816,7 @@
          (room-command "look at turbine" "look at turbines" "look at turbine components"
             '(() (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
                           engine must be hidden in the vehicle.")))
+         (room-exit "in" '(() (enter-room "car")))
          (room-command "look at car" "look at vehicle"
             '(() (if (read-world-var "track-car-destroyed")
                     (prinll "The car is no longer here.")
