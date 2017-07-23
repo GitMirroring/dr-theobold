@@ -813,12 +813,15 @@
                           bright lamps for lighting.")
               (if (not (read-world-var "track-car-destroyed")
                      (prinll "At the beginning of the track you see a large vehicle.") ) ) ) )
+         (room-command "look at turbine" "look at turbines" "look at turbine components"
+            '(() (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
+                          engine must be hidden in the vehicle.")))
          (room-command "look at car" "look at vehicle"
             '(() (if (read-world-var "track-car-destroyed")
                     (prinll "The car is no longer here.")
-                    (prinll "This car is yellow and has a similar shape and form to a lamborghini, \
-                             except it is larger. Also, you see the ends of a pair of turbines \
-                             jutting a little from the rear surface of the vehicle.") ) ) )
+                    (prinll "This sleek machine is yellow and has a similar shape and form to a lamborghini, \
+                             except it is larger. Also, you see air intakes and turbine components at \
+                             the sides and rear of the vehicle." ) ) ) ) )
       (room "aviary"
          (room-long-description "You are inside a large chamber. Cylinder shaped walls, covered in a \
                                  steel lattice, stretch upwards toward a high ceiling. This space appears \
