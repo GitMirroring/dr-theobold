@@ -544,6 +544,10 @@
             (prinll "After studying the book again, you start to truly grasp the material.") ) )
       (3 (prinll "You contemplate the material and are struck by many fascinating ideas.")) ) )
 
+(de drive-car ()
+   ## TODO
+ )
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -808,7 +812,7 @@
             '(() (prinll "To your lasting wonder, you find yourself in an enormous underground \
                           cavern, which is somewhat narrow in width, but seems to stretch for at \
                           least a mile to the east. Whether this cavern is natural or constructed, \
-                          you are not certain, but the found seems to have been leveled more or \
+                          you are not certain, but the ground seems to have been leveled more or \
                           less into a crude road, and you see shafts for ventilation, and many \
                           bright lamps for lighting.")
               (if (not (read-world-var "track-car-destroyed")
@@ -824,6 +828,11 @@
                     (prinll "This sleek machine is yellow and has a similar shape and form to a lamborghini, \
                              except it is larger. Also, you see air intakes and turbine components at \
                              the sides and rear of the vehicle." ) ) ) ) )
+      (room "car"
+         (room-long-description "The inside of the vehicle is comfortable, but missing interior panels \
+                                 reveal a lot of wiring and circuitry.")
+         (room-command "drive" "drive car" "drive vehicle" "start engine" "start vehicle" "start car"
+            drive-car ) )
       (room "aviary"
          (room-long-description "You are inside a large chamber. Cylinder shaped walls, covered in a \
                                  steel lattice, stretch upwards toward a high ceiling. This space appears \
