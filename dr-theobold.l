@@ -88,12 +88,24 @@
                     (aa-search-val Room "room-exits") )
                  Room ) ) )
 
+(de add-room-exit (Direction RoomID Fn)
+   (let (OldRooms (aa-search-val "room" World)
+         OldRoom (get-room RoomID)
+         OldExits (aa-search-val "room-exits" OldRoom)
+         NewExits (aa-insert Direction Fn OldExits)
+         NewRoom (aa-insert "room-exits" NewExits OldRoom)
+         NewRooms (aa-insert RoomID NewRoom OldRooms)
+         NewWorld (aa-insert "rooms" NewRooms World) )
+      (setq World NewWorld) ) )
+
 (de delete-room-exit (RoomID Direction)
-   (let (OldRoom (get-room RoomID)
+   (let (OldRooms (aa-search-val "room" World)
+         OldRoom (get-room RoomID)
          OldExits (aa-search-val "room-exits" OldRoom)
          NewExits (aa-delete Direction OldExits)
          NewRoom (aa-insert "room-exits" NewExits OldRoom)
-         NewWorld (aa-insert "rooms" RoomID NewRoom) )
+         NewRooms (aa-insert RoomID NewRoom OldRooms)
+         NewWorld (aa-insert "rooms" NewRooms World) )
       (setq World NewWorld) ) )
 
 (de get-room (RoomID)
@@ -576,6 +588,9 @@
                                           door out and exit the vehicle.")
                                  (set-world-var "track-car-destroyed" T)
                                  (delete-room-exit "track" "in")
+                                 (add-room-exit "east" "track"
+                                    '(() (prinll "You take a long walk down the track.")
+                                      (enter-room "hidden-track-room")))
                                  (enter-room "track-hidden-room") ) ) ) )
 
 (de start-game ()
