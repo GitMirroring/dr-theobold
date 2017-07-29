@@ -88,6 +88,14 @@
                     (aa-search-val Room "room-exits") )
                  Room ) ) )
 
+(de delete-room-exit (RoomID Direction)
+   (let (OldRoom (get-room RoomID)
+         OldExits (aa-search-val "room-exits" OldRoom)
+         NewExits (aa-delete Direction OldExits)
+         NewRoom (aa-insert "room-exits" NewExits OldRoom)
+         NewWorld (aa-insert "rooms" RoomID NewRoom) )
+      (setq World NewWorld) ) )
+
 (de get-room (RoomID)
    (aa-search-val (rooms) RoomID) )
 
@@ -552,19 +560,23 @@
                             (prinll "You feel a deep vibration and hear a loud humming noise. As soon as you \
                                      put the car in gear, it lurches forward and goes rocketing down the \
                                      track.")
-                            (prinll "As you apply acceleration you quickly reach 200mph but must immediately \
-                                     begin braking to avoid hitting the wall at the end of the road. Your \
-                                     heart pumping with the thrill, you turn the vehicle around and race back \
-                                     to the beginning of the track."))
+                            (prinll "As you apply acceleration you approach 200mph but must begin braking to \
+                                     avoid hitting the wall at the end of the road. Your heart pumping with \
+                                     the thrill, you turn the vehicle around and race back to the beginning \
+                                     of the track."))
          (= fuel 'theobold-7) (prog
                                  (prinll "You feel a deep vibration and hear a loud humming noise. As soon as you \
                                           put the car in gear, it lurches forward and goes rocketing down the \
                                           track.")
                                  (prinll "As you apply acceleration, you quickly reach 200mph, and then 250mph. In \
                                           your exciting, you notice the end of the track much too late, and madly \
-                                          pump the brakes.")
-                                 # TODO
-                                 ) ) ) )
+                                          slam the brakes.")
+                                 (prinll "Before you are able to come to a complete stop, you ram into the wall, \
+                                          and an airbag deploys. After a few minutes of recovery, you push your \
+                                          door out and exit the vehicle.")
+                                 (set-world-var "track-car-destroyed" T)
+                                 (delete-room-exit "track" "in")
+                                 (enter-room "track-hidden-room") ) ) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
