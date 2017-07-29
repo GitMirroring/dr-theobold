@@ -545,8 +545,26 @@
       (3 (prinll "You contemplate the material and are struck by many fascinating ideas.")) ) )
 
 (de drive-car ()
-   ## TODO
- )
+   (let fuel (read-world-var "car-fuel")
+      (cond
+         ((not fuel) (prinll "The engine will not start."))
+         (= fuel 'jet-a) (prog
+                            (prinll "You feel a deep vibration and hear a loud humming noise. As soon as you \
+                                     put the car in gear, it lurches forward and goes rocketing down the \
+                                     track.")
+                            (prinll "As you apply acceleration you quickly reach 200mph but must immediately \
+                                     begin braking to avoid hitting the wall at the end of the road. Your \
+                                     heart pumping with the thrill, you turn the vehicle around and race back \
+                                     to the beginning of the track."))
+         (= fuel 'theobold-7) (prog
+                                 (prinll "You feel a deep vibration and hear a loud humming noise. As soon as you \
+                                          put the car in gear, it lurches forward and goes rocketing down the \
+                                          track.")
+                                 (prinll "As you apply acceleration, you quickly reach 200mph, and then 250mph. In \
+                                          your exciting, you notice the end of the track much too late, and madly \
+                                          pump the brakes.")
+                                 # TODO
+                                 ) ) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
