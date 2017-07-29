@@ -15,6 +15,15 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+;; (load "cl-lib")
+
+;; Example offby1 gave me
+;; (cl-block nil
+;;   (while t
+;;     (message (current-time-string))
+;;     (sit-for 1)
+;;     (cl-return)))
+
 (defun idiv ()
   "Helpful for dividing picolisp strings over multiple lines. Position
 point just after the first quotation mark and call this function."
