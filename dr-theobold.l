@@ -850,7 +850,7 @@
          (room-exit "down" '(() (enter-room "stairs-2")))
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
       (room "stairs-2"
-         (room-long-description "This room is empty, but there is an exit to the east")
+         (room-long-description "This room is empty, but there is an exit to the east.")
          (room-exit "east" '(() (enter-room "track"))) )
       (room "track"
          (room-long-description
@@ -860,8 +860,8 @@
                           where rock appears to have been blasted away, The ground has been \
                           leveled and packed into a smooth road, and you see shafts for \
                           ventilation, and many bright lamps for lighting.")
-              (if (not (read-world-var "track-car-destroyed")
-                     (prinll "At the beginning of the track you see a large vehicle.") ) ) ) )
+              (unless (read-world-var "track-car-destroyed")
+                     (prinll "At the beginning of the track you see a large vehicle.") ) ) )
          (room-command "look at turbine" "look at turbines" "look at turbine components"
             '(() (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
                           engine must be hidden in the vehicle.")))
@@ -874,8 +874,9 @@
                              except it is larger. Also, you see air intakes and turbine components at \
                              the sides and rear of the vehicle." ) ) ) ) )
       (room "car"
-         (room-long-description "The inside of the vehicle is comfortable, but missing interior panels \
-                                 reveal a lot of wiring and circuitry.")
+         (room-long-description "The inside of the vehicle is comfortable, but some missing interior \
+                                 panels reveal a lot of wiring and circuitry.")
+         (room-exit "out" '(() (enter-room "track")))
          (room-command "drive" "drive car" "drive vehicle" "start engine" "start vehicle" "start car"
             drive-car ) )
       (room "aviary"
