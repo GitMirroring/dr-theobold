@@ -15,27 +15,27 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-;; (load "cl-lib")
-
-;; Example offby1 gave me
-;; (cl-block nil
-;;   (while t
-;;     (message (current-time-string))
-;;     (sit-for 1)
-;;     (cl-return)))
+(require 'cl-lib)
 
 (defun idiv ()
   "Helpful for dividing picolisp strings over multiple lines. Position
 point just after the first quotation mark and call this function."
   (interactive
-   (let ((orig-col (current-column)))
-     (forward-char 72)
-     (while (not (char-equal (char-after) ?\s))
-       (backward-char))
-     (forward-char)
-     (insert-char ?\\)
-     (insert-char ?\n)
-     (insert-char ?\s orig-col))))
+   (cl-block nil
+     (while t
+       (let ((orig-col (current-column)))
+         (dotimes (i 72)
+           (forward-char)
+           (when (or
+                  (= (char-after) ?\")
+                  (= (char-after) ?\n))
+             (cl-return)))
+         (while (not (char-equal (char-after) ?\s))
+           (backward-char))
+         (forward-char)
+         (insert-char ?\\)
+         (insert-char ?\n)
+         (insert-char ?\s orig-col))))))
 
 (defun undiv ()
   "Puts a string back together that was split with idiv. Position point
@@ -48,3 +48,12 @@ just after the first quotation mark and call this function."
             (char-equal (char-after (+ (point) 1)) ?\n))
            (delete-char (+ 2 orig-col))
        (forward-char))))))
+
+;; (defun cleanup ()
+;;   (interactive
+;;    (let ((orig-point (point)))
+;;      (undiv)
+;;      (goto-char orig-point)
+;;      (idiv))))
+     
+     
