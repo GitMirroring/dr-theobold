@@ -854,12 +854,12 @@
          (room-exit "east" '(() (enter-room "track"))) )
       (room "track"
          (room-long-description
-            '(() (prinll "To your lasting wonder, you find yourself in an enormous underground \
-                          cavern, which is somewhat narrow in width, but seems to stretch for at \
-                          least a mile to the east. Whether this cavern is natural or constructed, \
-                          you are not certain, but the ground seems to have been leveled more or \
-                          less into a crude road, and you see shafts for ventilation, and many \
-                          bright lamps for lighting.")
+            '(() (prinll "You find yourself in an enormous underground cavern, which is somewhat \
+                          narrow in width, but seems to stretch for at least a mile to the east. \
+                          The cavern appears to be mostly natural, but there are a few places \
+                          where rock appears to have been blasted away, The ground has been \
+                          leveled and packed into a smooth road, and you see shafts for \
+                          ventilation, and many bright lamps for lighting.")
               (if (not (read-world-var "track-car-destroyed")
                      (prinll "At the beginning of the track you see a large vehicle.") ) ) ) )
          (room-command "look at turbine" "look at turbines" "look at turbine components"
