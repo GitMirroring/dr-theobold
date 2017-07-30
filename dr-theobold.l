@@ -869,7 +869,15 @@
          (room-command "put tires on car" "put new tires on car" "take tires" "take tire"
             '(() (prinll "This does not seem to be necessary.")) )
          (room-command "look at fuel tank" "look at tank"
-            '(() (prinll "It is large and has a hose attached. You also see a large dial.")))
+            '(() (prinll "It is large and has a hose attached. You also see a large handle.")) )
+         (room-command "look at handle" "look at large handle"
+            '(() (prinll "you can move the handle left or right. The left side is labeled 'Jet A' \
+                          while the right side is labeled 'Theobold 7'.")
+              (let fuel (read-world-var "fuel-setting")
+              (cond
+                 ((not fuel) (prinll "The handle is in the middle."))
+                 ((= fuel 'jet) (prinll "The handle is set to the left."))
+                 ((= fuel 'theo) (prinll "The handle is set to the right.")) ) ) ) )
          (room-command "look at turbine" "look at turbines" "look at turbine components"
             '(() (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
                           engine must be hidden in the vehicle.")))
