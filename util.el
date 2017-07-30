@@ -20,7 +20,7 @@
 (defun idiv ()
   "Helpful for dividing picolisp strings over multiple lines. Position
 point just after the first quotation mark and call this function."
-  (interactive
+  (interactive)
    (cl-block nil
      (while t
        (let ((orig-col (current-column)))
@@ -35,25 +35,27 @@ point just after the first quotation mark and call this function."
          (forward-char)
          (insert-char ?\\)
          (insert-char ?\n)
-         (insert-char ?\s orig-col))))))
+         (insert-char ?\s orig-col)))))
 
 (defun undiv ()
   "Puts a string back together that was split with idiv. Position point
 just after the first quotation mark and call this function."
-  (interactive
+  (interactive)
    (let ((orig-col (current-column)))
      (while (not (char-equal (char-after) ?\"))
        (if (and
             (char-equal (char-after) ?\\)
             (char-equal (char-after (+ (point) 1)) ?\n))
            (delete-char (+ 2 orig-col))
-       (forward-char))))))
+       (forward-char)))))
 
-;; (defun cleanup ()
-;;   (interactive
-;;    (let ((orig-point (point)))
-;;      (undiv)
-;;      (goto-char orig-point)
-;;      (idiv))))
-     
+(defun cleanup ()
+  "Helpful for dividing picolisp strings over multiple
+lines. Position point just after the first quotation mark and
+call this function."
+  (interactive)
+   (let ((orig-point (point)))
+     (undiv)
+     (goto-char orig-point)
+     (idiv)))
      
