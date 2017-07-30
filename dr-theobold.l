@@ -861,7 +861,15 @@
                           leveled and packed into a smooth road, and you see shafts for \
                           ventilation, and many bright lamps for lighting.")
               (unless (read-world-var "track-car-destroyed")
-                     (prinll "At the beginning of the track you see a large vehicle.") ) ) )
+                     (prinll "At the beginning of the track you see a large vehicle. There is also a \
+                              large fuel tank, as well as racks of tires, and other mechanical \
+                              equipment you would normally expect to find in a car garage.") ) ) )
+         (room-command "look at tires" "look at rack" "look at rack of tires"
+            '(() (prinll "These appear to be high-grade racing tires")) )
+         (room-command "put tires on car" "put new tires on car" "take tires" "take tire"
+            '(() (prinll "This does not seem to be necessary.")) )
+         (room-command "look at fuel tank" "look at tank"
+            '(() (prinll "It is large and has a hose attached. You also see a large dial.")))
          (room-command "look at turbine" "look at turbines" "look at turbine components"
             '(() (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
                           engine must be hidden in the vehicle.")))
