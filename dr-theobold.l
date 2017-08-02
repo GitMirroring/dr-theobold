@@ -98,6 +98,7 @@
          NewWorld (aa-insert "rooms" NewRooms World) )
       (setq World NewWorld) ) )
 
+# SEGFAULTS
 (de delete-room-exit (RoomID Direction)
    (let (OldRooms (aa-search-val "room" World)
          OldRoom (get-room RoomID)
@@ -851,6 +852,7 @@
          (room-exit "north" '(() (enter-room "mirror-hall-4"))) )
       (room "stairs-2"
          (room-long-description "This room is empty, but there is an exit to the east.")
+         (room-exit "up" '(() (enter-room "stairs-1")))
          (room-exit "east" '(() (enter-room "track"))) )
       (room "track"
          (room-long-description
@@ -880,13 +882,13 @@
                  ((not fuel) (prinll "The handle is in the middle."))
                  ((= fuel 'jet) (prinll "The handle is set to the left."))
                  ((= fuel 'theo) (prinll "The handle is set to the right.")) ) ) ) )
-         (room-command "move handle" "turn handle"
+         (room-command "move handle" "turn handle" "push handle"
             '(() (prinll "What direction?")) )
-         (room-command "move handle left" "turn handle left"
+         (room-command "move handle left" "turn handle left" "push handle left"
             "move handle to the left" "turn handle to the left"
             '(() (set-world-var "fuel-setting" 'jet)
               (prinll "You move the handle on the fuel tank to the left position.") ) )
-         (room-command "move handle right" "turn handle right"
+         (room-command "move handle right" "turn handle right" "push handle right"
             "move handle to the right" "turn handle to the right"
             '(() (set-world-var "fuel-setting" 'theo)
               (prinll "You move the handle on the fuel tank to the right position.") ) )
@@ -928,12 +930,35 @@
                           engine must be hidden in the vehicle.")))
          (room-exit "in" '(() (prinll "You climb in the vehicle.")
                            (enter-room "car") ) )
+         (room-exit "west" '(() (enter-room "stairs-2")))
          (room-command "look at car" "look at vehicle"
             '(() (if (read-world-var "track-car-destroyed")
                     (prinll "The car is no longer here.")
                     (prinll "This sleek machine is yellow and has a similar shape and form to a lamborghini, \
                              except it is larger. Also, you see air intakes and turbine components at \
                              the sides and rear of the vehicle." ) ) ) ) )
+      (room "hidden-track-room"
+         (room-long-description "You are in a vehicle bay filled with machinery. What you thought earlier \
+                            to be a wall, was actually a sliding door of some kind, though now it is \
+                            torn apart and wrecked. You see the remains of the car, salvageable \
+                            perhaps, but clearly not in driving condition. An assort of other \
+                            machinery fills up the space in the bay.")
+         (room-exit "west"
+            '(() (prinll "You take a long walk across the track.")
+              (enter-room "track") ) )
+         (room-command "look at machinery"
+            '(() (prinll "You see various forms of excavating and construction equipment, and some \
+                          other fancy equipment you do not recognize. There seems to be some kind \
+                          of lift system leading into the ceiling, but you are not sure how it \
+                          operates.")))
+         (room-command "use machinery" "drive machinery" "use equipment" "drive equipment"
+            '(() (prinll "You would rather not, as you don't have any clear purpose in mind.")) )
+         (room-command "search machinery" "search equipment"
+            '(() (if (inventory-contains? "cable")
+                    (prinll "You find nothing of interest.")
+                    (prog
+                       (prinll "You find a cable with curiously shaped ends.")
+                       (add-to-inventory "cable") ) ) ) ) )
       (room "car"
          (room-long-description "The inside of the vehicle is comfortable, but some missing interior \
                                  panels reveal a lot of wiring and circuitry.")
