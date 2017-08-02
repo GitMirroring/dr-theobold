@@ -568,30 +568,30 @@
    (let fuel (read-world-var "car-fuel")
       (cond
          ((not fuel) (prinll "The engine will not start."))
-         (= fuel 'jet-a) (prog
+         ((= fuel 'jet) (prog
+                           (prinll "You feel a deep vibration and hear a loud humming noise. As soon as you \
+                                    put the car in gear, it lurches forward and goes rocketing down the \
+                                    track.")
+                           (prinll "As you apply acceleration you approach 200mph but must begin braking to \
+                                    avoid hitting the wall at the end of the road. Your heart pumping with \
+                                    the thrill, you turn the vehicle around and race back to the beginning \
+                                    of the track." ) ))
+         ((= fuel 'theo) (prog
                             (prinll "You feel a deep vibration and hear a loud humming noise. As soon as you \
                                      put the car in gear, it lurches forward and goes rocketing down the \
                                      track.")
-                            (prinll "As you apply acceleration you approach 200mph but must begin braking to \
-                                     avoid hitting the wall at the end of the road. Your heart pumping with \
-                                     the thrill, you turn the vehicle around and race back to the beginning \
-                                     of the track."))
-         (= fuel 'theobold-7) (prog
-                                 (prinll "You feel a deep vibration and hear a loud humming noise. As soon as you \
-                                          put the car in gear, it lurches forward and goes rocketing down the \
-                                          track.")
-                                 (prinll "As you apply acceleration, you quickly reach 200mph, and then 250mph. In \
-                                          your exciting, you notice the end of the track much too late, and madly \
-                                          slam the brakes.")
-                                 (prinll "Before you are able to come to a complete stop, you ram into the wall, \
-                                          and an airbag deploys. After a few minutes of recovery, you push your \
-                                          door out and exit the vehicle.")
-                                 (set-world-var "track-car-destroyed" T)
-                                 (delete-room-exit "track" "in")
-                                 (add-room-exit "east" "track"
-                                    '(() (prinll "You take a long walk down the track.")
-                                      (enter-room "hidden-track-room")))
-                                 (enter-room "track-hidden-room") ) ) ) )
+                            (prinll "As you apply acceleration, you quickly reach 200mph, and then 250mph. In \
+                                     your excitement, you notice the end of the track much too late, and madly \
+                                     slam the brakes.")
+                            (prinll "Before you are able to come to a complete stop, you ram into the wall, \
+                                     and an airbag deploys. After a few minutes of recovery, you push your \
+                                     door out and exit the vehicle.")
+                            (set-world-var "track-car-destroyed" T)
+                            (delete-room-exit "track" "in")
+                            (add-room-exit "east" "track"
+                               '(() (prinll "You take a long walk down the track.")
+                                 (enter-room "hidden-track-room") ) )
+                            (enter-room "track-hidden-room") ) ) ) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
@@ -857,7 +857,7 @@
             '(() (prinll "You find yourself in an enormous underground cavern, which is somewhat \
                           narrow in width, but seems to stretch for at least a mile to the east. \
                           The cavern appears to be mostly natural, but there are a few places \
-                          where rock appears to have been blasted away, The ground has been \
+                          where rock appears to have been blasted away. The ground has been \
                           leveled and packed into a smooth road, and you see shafts for \
                           ventilation, and many bright lamps for lighting.")
               (unless (read-world-var "track-car-destroyed")
@@ -865,19 +865,64 @@
                               large fuel tank, as well as racks of tires, and other mechanical \
                               equipment you would normally expect to find in a car garage.") ) ) )
          (room-command "look at tires" "look at rack" "look at rack of tires"
-            '(() (prinll "These appear to be high-grade racing tires")) )
+            '(() (prinll "These appear to be high-grade racing tires.")) )
          (room-command "put tires on car" "put new tires on car" "take tires" "take tire"
-            '(() (prinll "This does not seem to be necessary.")) )
+            '(() (prinll "The current tires seem to be in good shape.")) )
+         (room-command "look at hose"
+            '(() (prinll "It looks the hose you normally see at a filling station.")))
          (room-command "look at fuel tank" "look at tank"
             '(() (prinll "It is large and has a hose attached. You also see a large handle.")) )
          (room-command "look at handle" "look at large handle"
-            '(() (prinll "you can move the handle left or right. The left side is labeled 'Jet A' \
+            '(() (prinll "You can move the handle left or right. The left side is labeled 'Jet A' \
                           while the right side is labeled 'Theobold 7'.")
               (let fuel (read-world-var "fuel-setting")
               (cond
                  ((not fuel) (prinll "The handle is in the middle."))
                  ((= fuel 'jet) (prinll "The handle is set to the left."))
                  ((= fuel 'theo) (prinll "The handle is set to the right.")) ) ) ) )
+         (room-command "move handle" "turn handle"
+            '(() (prinll "What direction?")) )
+         (room-command "move handle left" "turn handle left"
+            "move handle to the left" "turn handle to the left"
+            '(() (set-world-var "fuel-setting" 'jet)
+              (prinll "You move the handle on the fuel tank to the left position.") ) )
+         (room-command "move handle right" "turn handle right"
+            "move handle to the right" "turn handle to the right"
+            '(() (set-world-var "fuel-setting" 'theo)
+              (prinll "You move the handle on the fuel tank to the right position.") ) )
+         (room-command
+            "use fuel"
+            "put fuel in vehicle"
+            "put fuel in car"
+            "use fuel pump"
+            "use hose"
+            "use hose on car"
+            "use fuel hose"
+            "use fuel hose on car"
+            "use hose on vehicle"
+            "use fueld hose on vehicle"
+            "fuel car"
+            "fuel up car"
+            "fuel vehicle"
+            "fuel up vehicle"
+            "top off vehicle"
+            "top off car"
+            "refuel car"
+            "refuel vehicle"
+            "pump fuel"
+            "pump fuel into car"
+            "pump fuel into vehicle"
+            '(() (if (read-world-var "track-car-destroyed")
+                    (prinll "The car is no longer here.")
+                    (let fuel (read-world-var "fuel-setting")
+                       (cond
+                       ((= fuel 'jet)
+                        (set-world-var "car-fuel" 'jet)
+                        (prinll "You pump some fuel into the car.") )
+                       ((= fuel 'theo)
+                        (set-world-var "car-fuel" 'theo)
+                        (prinll "You pump some fuel into the car.") )
+                       (T (prinll "Nothing comes out of the hose when you squeeze the trigger.")) ) ) ) ) )
          (room-command "look at turbine" "look at turbines" "look at turbine components"
             '(() (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
                           engine must be hidden in the vehicle.")))
@@ -894,7 +939,7 @@
                                  panels reveal a lot of wiring and circuitry.")
          (room-exit "out" '(() (enter-room "track")))
          (room-command "drive" "drive car" "drive vehicle" "start engine" "start vehicle" "start car"
-            drive-car ) )
+            drive-car ))
       (room "aviary"
          (room-long-description "You are inside a large chamber. Cylinder shaped walls, covered in a \
                                  steel lattice, stretch upwards toward a high ceiling. This space appears \
