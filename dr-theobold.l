@@ -89,9 +89,9 @@
                  Room ) ) )
 
 (de add-room-exit (Direction RoomID Fn)
-   (let (OldRooms (aa-search-val "room" World)
+   (let (OldRooms (aa-search-val World "rooms")
          OldRoom (get-room RoomID)
-         OldExits (aa-search-val "room-exits" OldRoom)
+         OldExits (aa-search-val OldRoom "room-exits")
          NewExits (aa-insert Direction Fn OldExits)
          NewRoom (aa-insert "room-exits" NewExits OldRoom)
          NewRooms (aa-insert RoomID NewRoom OldRooms)
@@ -100,9 +100,9 @@
 
 # SEGFAULTS
 (de delete-room-exit (RoomID Direction)
-   (let (OldRooms (aa-search-val "room" World)
+   (let (OldRooms (aa-search-val World "rooms")
          OldRoom (get-room RoomID)
-         OldExits (aa-search-val "room-exits" OldRoom)
+         OldExits (aa-search-val OldRoom "room-exits")
          NewExits (aa-delete Direction OldExits)
          NewRoom (aa-insert "room-exits" NewExits OldRoom)
          NewRooms (aa-insert RoomID NewRoom OldRooms)
@@ -592,7 +592,7 @@
                             (add-room-exit "east" "track"
                                '(() (prinll "You take a long walk down the track.")
                                  (enter-room "hidden-track-room") ) )
-                            (enter-room "track-hidden-room") ) ) ) ) )
+                            (enter-room "hidden-track-room") ) ) ) ) )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
@@ -958,7 +958,8 @@
                     (prinll "You find nothing of interest.")
                     (prog
                        (prinll "You find a cable with curiously shaped ends.")
-                       (add-to-inventory "cable") ) ) ) ) )
+                       (add-to-inventory "cable")
+                       (prinll "A cable has been added to your inventory.") ) ) ) ) )
       (room "car"
          (room-long-description "The inside of the vehicle is comfortable, but some missing interior \
                                  panels reveal a lot of wiring and circuitry.")
