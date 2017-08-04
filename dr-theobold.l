@@ -634,7 +634,25 @@
                                  An old-fashioned radio leans against the wall. You also see an small \
                                  elevator. There are doors on the west, east, and north walls.")
          (room-exit "west" '(() (enter-room "atrium")))
-         (room-exit "north" '(() (prinll "The door is locked")))
+         (room-exit "north"
+            '(() (if (not (read-world-var "bedroom-door-unlocked"))
+                    (prinll "The door seems to be locked.")
+                    (prog
+                       (set-world-var "bedroom-door-unlocked" NIL)
+                       (enter-room "bedroom") ) ) ) )
+         (room-command "use card on reader" "use card on card reader"
+            "use card in reader" "use card in card reader"
+            "insert card in reader" "insert card in card reader"
+            "put card in reader" "put card in card reader"
+            "insert card into reader" "insert card into card reader"
+            "put card into reader" "put card into card reader"
+            '(() (if (not (inventory-contains? "card"))
+                    (prinll "You do not have a card.")
+                    (prog
+                       (set-world-var "bedroom-door-unlocked" T)
+                       (prinll "You hear a loud click.") ) ) ) )
+         (room-command "look at door" "search door"
+            '(() (prinll "Just to the side of the door is a small card reader.")) )
          (room-exit "east" '(() (enter-room "kitchen")))
          (room-exit "down" '(() (if (read-world-var "elevator-unlocked")
                                    (enter-room "programming-room")
@@ -650,6 +668,15 @@
             (room-command '("say" "friend") elevator-release)
             (room-command '("say" "\"friend\"") elevator-release) )
          (room-command '("use" "old-fashioned" "radio") '(() (use-old-radio))) )
+      (room "bedroom"
+         (room-long-description
+            "This appears to be the doctor's bedroom. The bed is unmade, and some \
+             books and clothing are scattered here and there.")
+         (room-command "search bed"
+            '(() (prinll "Mysteriously, you find a sock hidden under the pillow. You decide to \
+                          leave it be.")))
+         (room-exit "south"
+            '(() (enter-room "living-room")) ) )
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
