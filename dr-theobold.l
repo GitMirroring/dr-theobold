@@ -704,6 +704,20 @@
          (room-command "look at bible"
             '(() (prinll "It is open for reading.")) )
          (room-command "read bible" 'read-bible)
+         (room-command "play organ"
+            '(() (if (not (read-world-var "organ-powered"))
+                    (prinll "You press the keys but there is no sound.")
+                    (prog
+                       (prinll "Having, fortunately, some background in the musical arts, you are \
+                                familiar with the organ and begin to play the composition already set on \
+                                it: Bach's 'Jesu, Joy of Man's Desiring'.")
+                       (prinll "After the first verse, you begin to hear sounds reverberating from \
+                                somewhere in the walls — an accompaniment to your playing! You hear \
+                                other instruments, and even voices! Some electronic trick of the Doctor \
+                                Theobold...?")
+                       (prinll "Whether real or imagined, you cannot tell, but at the climax of your \
+                                playing, the rooms grows brighter and more colorful. In that moment, you \
+                                notice one of the wall panels seem to be slightly out position.") ) ) ) )
          (room-exit "east"
             '(() (enter-room "bedroom")) ) )
       (room "kitchen"
