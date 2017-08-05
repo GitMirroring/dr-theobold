@@ -671,12 +671,21 @@
       (room "bedroom"
          (room-long-description
             "This appears to be the doctor's bedroom. The bed is unmade, and some \
-             books and clothing are scattered here and there.")
+             books and items of clothing are scattered here and there.")
          (room-command "search bed"
             '(() (prinll "Mysteriously, you find a sock hidden under the pillow. You decide to \
                           leave it be.")))
+         (room-exit "west"
+            '(() (enter-room "chapel")) )
          (room-exit "south"
             '(() (enter-room "living-room")) ) )
+      (room "chapel"
+         (room-long-description "You are in what looks to be a small chapel. It is peaceful here. There \
+                                 is only a single bench, and you see a Bible on a reading stand. Hues of \
+                                 blue and green and red and purple glow from stained glass in the east \
+                                 wall. An organ occupies one corner.")
+         (room-exit "east"
+            '(() (enter-room "bedroom")) ) )
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
