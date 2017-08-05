@@ -594,6 +594,23 @@
                                  (enter-room "hidden-track-room") ) )
                             (enter-room "hidden-track-room") ) ) ) ) )
 
+(de read-bible ()
+   (prinll "You turn to a random page and find an underlined verse.")
+   (case (rand 1 7)
+      (1 (prinll "\"It is the glory of God to conceal a thing, but the glory of kings is to \
+                    search out a matter.\""))
+      (2 (prinll "\"In him was life, and the life was the light of men.\""))
+      (3 (prinll "\"All we like sheep have gone astray. Everyone has turned to his own way; \
+                    and Yahweh has laid on him the iniquity of us all.\""))
+      (4 (prinll "\"Beloved, let us love one another, for love is of God; and everyone who \
+                    loves has been born of God, and knows God.\""))
+      (5 (prinll "\"In the beginning, God created the heavens and the earth.\""))
+      (6 (prinll "\"Why do you spend money for that which is not bread? and your labor for \
+                    that which does not satisfy?\""))
+      (7 (prinll "\"Remember also your Creator in the days of your youth, before the evil \
+                    days come, and the years draw near, when you will say, \"I have no
+                    pleasure in them\".\""))))
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -684,6 +701,9 @@
                                  is only a single bench, and you see a Bible on a reading stand. Hues of \
                                  blue and green and red and purple glow from stained glass in the east \
                                  wall. An organ occupies one corner.")
+         (room-command "look at bible"
+            '(() (prinll "It is open for reading.")) )
+         (room-command "read bible" 'read-bible)
          (room-exit "east"
             '(() (enter-room "bedroom")) ) )
       (room "kitchen"
