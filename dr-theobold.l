@@ -717,9 +717,22 @@
                                 Theobold...?")
                        (prinll "Whether real or imagined, you cannot tell, but at the climax of your \
                                 playing, the rooms grows brighter and more colorful. In that moment, you \
-                                notice one of the wall panels seem to be slightly out position.") ) ) ) )
+                                notice one of the wall panels seem to be slightly out of position.")
+                       (set-world-var "chapel-panel-unlocked" T) ) ) ) )
+         (room-command "look at panel" "search panel"
+            '(() (if (not (read-world-var "chapel-panel-unlocked"))
+                    (prinll "What panel?")
+                    (prinll "It looks as though the panel could slide open.") ) ) )
+         (room-command "slide panel" "slide open panel"
+            '(() (if (not (read-world-var "chapel-panel-unlocked"))
+                    (prinll "What panel?")
+                    (prog
+                       (prinll "The panel slides open, allowing you enter a stairway leading up.")
+                       (enter-room "tower-door") ) ) ) )
          (room-exit "east"
             '(() (enter-room "bedroom")) ) )
+      (room "tower-door"
+         '(() (prinll "You are at the top of the stairway, in front of a closed door.")) )
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
