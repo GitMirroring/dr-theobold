@@ -1200,10 +1200,16 @@
          (let (look-at-girl
                '(() (prinll "She is young — 19 or 20 years old, you would guess — and small in \
                              figure. She is beautiful with dark brown hair. Her eyes are hazel with \
-                             flecks of green.")))
+                             flecks of green. You notice she is holding a small book.")))
             (room-command "look at girl" look-at-girl)
             (room-command "look at woman" look-at-girl)
-            (room-command "look at lady" look-at-girl))
+            (room-command "look at lady" look-at-girl) )
+         (room-command "look at book" "look at small book" "look at journal"
+            '(() (prinll "It looks like a journal. Her fingers partially cover a name inscribed in \
+                          gold lettering. The first word is 'Elaine'.")))
+         (room-command "read book" "read small book" "read journal"
+            "take book" "take small book" "take journal"
+            '(() (prinll "The image of the book flickers a little as your fingers pass through it.")) )
          (let (talk-to-girl
                '(() (if (read-world-var "talked-to-girl")
                        (prinll "You try to ask the girl some questions. She looks at you but does not \
