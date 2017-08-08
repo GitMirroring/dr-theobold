@@ -704,6 +704,17 @@
          (room-command "look at bible"
             '(() (prinll "It is open for reading.")) )
          (room-command "read bible" 'read-bible)
+         (room-command "use cable on organ" "use cable on electric organ"
+            '(() (if (not (inventory-contains? "cable"))
+                    (prinll "What cable?")
+                    (prog
+                       (prinll "You use the cable to connect the organ to a power port in the wall.")
+                       (set-world-var "organ-powered" T)
+                       (remove-from-inventory "cable") ) ) ) )
+         (room-command "look at organ"
+            '(() (if (read-world-var "organ-powered")
+                    (prinll "It is an electric organ.")
+                    (prinll "It is an electric organ, but it seems to be missing its power cable.") ) ) )
          (room-command "play organ"
             '(() (if (not (read-world-var "organ-powered"))
                     (prinll "You press the keys but there is no sound.")
@@ -713,7 +724,7 @@
                                 it: Bach's 'Jesu, Joy of Man's Desiring'.")
                        (prinll "After the first verse, you begin to hear sounds reverberating from \
                                 somewhere in the walls — an accompaniment to your playing! You hear \
-                                other instruments, and even voices! Some electronic trick of the Doctor \
+                                other instruments, and even voices! Some electronic trick of Doctor \
                                 Theobold...?")
                        (prinll "Whether real or imagined, you cannot tell, but at the climax of your \
                                 playing, the rooms grows brighter and more colorful. In that moment, you \
@@ -723,7 +734,7 @@
             '(() (if (not (read-world-var "chapel-panel-unlocked"))
                     (prinll "What panel?")
                     (prinll "It looks as though the panel could slide open.") ) ) )
-         (room-command "slide panel" "slide open panel"
+         (room-command "slide panel" "slide open panel" "slide wall panel" "slide open wall panel"
             '(() (if (not (read-world-var "chapel-panel-unlocked"))
                     (prinll "What panel?")
                     (prog
@@ -732,7 +743,9 @@
          (room-exit "east"
             '(() (enter-room "bedroom")) ) )
       (room "tower-door"
-         '(() (prinll "You are at the top of the stairway, in front of a closed door.")) )
+         (room-long-description "You are at the top of the stairway, in front of a closed door.")
+         (room-exit "down"
+            '(() (enter-room "chapel")) ) )
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
