@@ -611,6 +611,23 @@
                     days come, and the years draw near, when you will say, \"I have no
                     pleasure in them\".\""))))
 
+(de enter-tower ()
+   (prinll "You step into a room that appears to be a minature observatory. You see \
+            a telescope and a glass ceiling, the starry night glittering above. Star \
+            charts line the walls.")
+   (prinll "In the center of the room is a large desk, and between it and you, a big \
+            chair, turned away from you. You hear a deep but wispy voice from behind \
+            the chair.")
+   (prinll "'Please, come in. My apologies it took you so long to get here, and if \
+            it was a rather confusing route. I could never quite decide, you \
+            understand, if I wanted this whole place to be a secret or not. In the \
+            end, I suppose I didn't really want to trust anyone else.'")
+   (prinll "You hear a quiet chuckle.")
+   (prinll "You feel a strong urge to turn the chair around, and to see Dr. \
+            Theobold. But at the same time, you feel a certain hesitation, as though \
+            you are afraid of learning something you already know.")
+   (enter-room-quietly "tower") )
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -744,8 +761,20 @@
             '(() (enter-room "bedroom")) ) )
       (room "tower-door"
          (room-long-description "You are at the top of the stairway, in front of a closed door.")
+         (room-exit "in"
+            '(() (if (read-world-var "tower-door-unlocked")
+                    (enter-tower)
+                    (prinll "The door seems to be locked.") ) ) )
+         (room-command "look at door" "search door"
+            '(() (prinll "There seems to be a small microphone built into the wall next to the \
+                          door handle.")) )
+         (room-command "speak elaine" "say elaine" "speak \"elain\"" "say \"elain\""
+            '(() (prinll "You hear a loud click")
+              (set-world-var "tower-door-unlocked" T) ) )
          (room-exit "down"
             '(() (enter-room "chapel")) ) )
+      ## (room "tower"
+      ##    (room-long-description
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
