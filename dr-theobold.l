@@ -330,8 +330,8 @@
 
 (de use-crypto-tablet ()
    (prinll "The tablet displays a cryptogram:")
-   (prinll "Enter a letter, a space, and then the letter you wish to \
-            substitute for it. If you wish to take a break, enter \"done\".")
+   (prinll "Enter a letter, a space, and then the letter you wish to substitute for \
+            it. If you wish to take a break, enter \"done\".")
    (let (EncMessage
          "GPB J YZVPNB OXANUT YE RNDEUB IJABEO, GPB OGBPNAA, GPB TEUUX:\n\
           TEV IDGY LGP YDN OGP BE YDGY LEONA GTYNV YDN HJPF?\n\
@@ -354,8 +354,8 @@
                      EncMessage
                      (read-world-var "crypto-tablet-substitutions") ) ) )
             (when (= RenderedMessage DecMessage)
-               (prinll "The puzzle is complete! Your new code is...")
-               (prinll "BLUE-GREEN-BLUE")
+               (prinll "Puzzle complete. Thank you for playing.")
+               (prinll "To relax, be sure to try out the radio in the next room.")
                (break) ) )
          (prin "> ")
          (flush)
@@ -680,7 +680,16 @@
                                  and another door into a living room.")
          (room-exit "south" '(() (enter-room "threshold")))
          (room-exit "east" '(() (enter-room "living-room")))
-         (room-command '("use" "tablet") '(() (use-crypto-tablet)))
+         (room-command "look at tablet" "look at computer tablet"
+            '(() (prinll "It is a small computer tablet with a puzzle game loaded.")) )
+         (room-command "use tablet" "use computer tablet" '(() (use-crypto-tablet)))
+         (room-command "look at table" '(() (prinll "There is a computer tablet on the table.")))
+         (room-command "look at walls" "look at carvings"
+            '(() (prinll "They are neat and beautiful geometric patterns.")) )
+         (room-command "look at chairs" "look at couches" "look at chair" "look at couch"
+            '(() (prinll "Comfortable but otherwise uninteresting furniture.")) )
+         (room-command "sit on chair" "sit on couch"
+            '(() (prinll "You relax for a few minutes.")) )
          (room-command '("use" "computer" "tablet") '(() (use-crypto-tablet))) )
       (room "living-room"
          (room-long-description "You are in a cozy living room with a fuzzy carpet and plush furniture. \
