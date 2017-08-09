@@ -623,21 +623,22 @@
             understand, if I wanted this whole place to be a secret or not. In the \
             end, I suppose I didn't really want to trust anyone else.'")
    (prinll "You hear a quiet chuckle.")
-   (prinll "You feel a strong urge to turn the chair around, and to see Dr. \
-            Theobold. But at the same time, you feel a certain hesitation, as though \
-            you are afraid of learning something you already know.")
+   (prinll "You feel a strong urge to turn the chair around, and to see the speaker. \
+            But at the same time, you feel a certain hesitation, as though you are \
+            afraid of learning something you already know.")
    (enter-room-quietly "tower") )
 
 (de turn-chair ()
-   (prinll "You turn the chair slowly, and a handsome, but elderly face, stares back \
-            at you. The face is so familiar...")
+   (prinll "You turn the chair slowly. A handsome, but elderly face, stares back at \
+            you. The face is so familiar...")
    (prinll "'Yes,' he says, 'I am Dr. Theobold. And I believe we have met.' He \
             smiles.")
-   (prinll "Suddenly, you feel a pounding headache. You close your eyes, and hold \
+   (prinll "Suddenly, you feel a pounding headache. You close your eyes and hold \
             your head, waiting for the pain to subside. You become dizzy, and you \
-            feel a mist surrounding you.")
-   # TODO
- )
+            feel the world vanishing like a mist.")
+   (prinll "You awake, as if from a long dream, and find yourself in your familiar \
+            office at the university.")
+   (enter-room "university-office") )
 
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
@@ -779,8 +780,8 @@
          (room-command "look at door" "search door"
             '(() (prinll "There seems to be a small microphone built into the wall next to the \
                           door handle.")) )
-         (room-command "speak elaine" "say elaine" "speak \"elain\"" "say \"elain\""
-            '(() (prinll "You hear a loud click")
+         (room-command "speak elaine" "say elaine" "speak \"elaine\"" "say \"elaine\""
+            '(() (prinll "You hear a loud click.")
               (set-world-var "tower-door-unlocked" T) ) )
          (room-exit "down"
             '(() (enter-room "chapel")) ) )
@@ -792,6 +793,9 @@
          (room-exit "out"
             '(() (prinll "You are unable to leave — surely this place must be the climax of your \
                           adventure.")))
+         (room-command "look above" "look at sky" "look at glass" "look through glass"
+            '(() (prinll "You see a beautiful night sky, with crisp, brilliant stars, and the glow \
+                          of the milky way galaxy.")))
          (room-command "use telescope" "look in telescope"
             '(() (prinll "It is pointed at the moon.")) )
          (room-command "look at table"
@@ -802,7 +806,30 @@
          (room-command "look at theobold" "look at dr. theobold" "look at doctor"
             '(() (prinll "You know it must be him behind the chair.")) )
          (room-command "turn chair" "rotate chair" "turn chair around"
-            (turn-chair) ) )
+            turn-chair ) )
+      (room "university-office"
+         (room-long-description "You are sitting a your office desk. The walls are covered in \
+                                 bookshelves.")
+         (room-exit "out"
+            '(() (prinll "You don't want to leave yet. There is still something you are trying to \
+                          remember, something about your dream.")))
+         (room-command "look at books" "look at bookshelves" "look at shelves"
+            '(() (prinll "You see books on many subjects, such as mathematics, astronomy, physics, \
+                          history, and theology.")))
+         (room-command "read book" "read books"
+            '(() (prinll "You do not feel like reading right at the moment. Something is bothering \
+                          you.")))
+         (room-command "look at papers"
+            '(() (prinll "An assortment of academic papers and homework assignments.")) )
+         (room-command "look at desk"
+            '(() (prinll "You see many papers piled on the desk, as well as a name plate.")) )
+         (room-command "look at name plate" "look at plate" "read name plate" "read plate"
+            '(() (prinll "The name plate reads:")
+              (prinll "DR. JOHN THEOBOLD")
+              (prinll "Game over.")
+              (while T
+                 (wait 1000) ) ) ) )
+
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
