@@ -628,6 +628,17 @@
             you are afraid of learning something you already know.")
    (enter-room-quietly "tower") )
 
+(de turn-chair ()
+   (prinll "You turn the chair slowly, and a handsome, but elderly face, stares back \
+            at you. The face is so familiar...")
+   (prinll "'Yes,' he says, 'I am Dr. Theobold. And I believe we have met.' He \
+            smiles.")
+   (prinll "Suddenly, you feel a pounding headache. You close your eyes, and hold \
+            your head, waiting for the pain to subside. You become dizzy, and you \
+            feel a mist surrounding you.")
+   # TODO
+ )
+
 (de start-game ()
    (prinll "\n" "Dr. Theobold: A Text Adventure Game" "\n"
       "Copyright (C) 2017 Christopher Howard" "\n"
@@ -773,8 +784,25 @@
               (set-world-var "tower-door-unlocked" T) ) )
          (room-exit "down"
             '(() (enter-room "chapel")) ) )
-      ## (room "tower"
-      ##    (room-long-description
+      (room "tower"
+         (room-long-description
+            "You are in a minature observatory with a telescope and a glass window. \
+             Star charts line the walls. Someone is sitting at a large table, in a \
+             chair facing away from you.")
+         (room-exit "out"
+            '(() (prinll "You are unable to leave — surely this place must be the climax of your \
+                          adventure.")))
+         (room-command "use telescope" "look in telescope"
+            '(() (prinll "It is pointed at the moon.")) )
+         (room-command "look at table"
+            '(() (prinll "The table is covered in papers and calculators and tablets.")) )
+         (room-command "look at charts" "look at wall" "look at wall charts" "look at star charts"
+            '(() (prinll "You see various posters including diagrams of star formations, tables of \
+                          numbers, maps of planetary movement, and other astronomical data.")))
+         (room-command "look at theobold" "look at dr. theobold" "look at doctor"
+            '(() (prinll "You know it must be him behind the chair.")) )
+         (room-command "turn chair" "rotate chair" "turn chair around"
+            (turn-chair) ) )
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
