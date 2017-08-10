@@ -884,6 +884,11 @@
              messy. Remnants of frozen dinner packaging decorate the \
              counter tops. You see a refrigerator, and also a bulky \
              microwave with several tubes connected to it." )
+         (room-command "look at packaging" "look at dinner packaging"
+            "look at frozen dinner packaging"
+            '(() (prinll "You find a variety of frozen dinner brands and flavors.")) )
+         (room-command "look at refrigerator"
+            '(() (prinll "The refrigerator is plain and unadorned.")) )
          (room-command '("look" "at" "microwave")
             '(() (prog
                     (prinll "You see a label:")
