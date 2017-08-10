@@ -711,7 +711,19 @@
       (room "living-room"
          (room-long-description "You are in a cozy living room with a fuzzy carpet and plush furniture. \
                                  An old-fashioned radio leans against the wall. You also see an small \
-                                 elevator. There are doors on the west, east, and north walls.")
+                                 elevator. You see doors to the west, east, and north.")
+         (room-command "look at elevator"
+            '(() (prinll "It looks like one of the small, classy hotel elevators from an old \
+                          movie, but with buttons instead of an operator.")) )
+         (room-command "sit in recliner" "sit on couch" "lay on couch"
+            '(() (prinll "You feel so relaxed you almost fall to sleep.")) )
+         (room-command "look at carpet"
+            '(() (prinll "The carpet is well worn, but thick and soft.")) )
+         (room-command "look at furniture"
+            '(() (prinll "There is a very comfortable looking couch, and several recliners.")) )
+         (room-command "search couch"
+            '(() (prinll "You find some pocket change, a pen, and a few pieces of lint. None of \
+                          which you particularly need at the moment.")))
          (room-exit "west" '(() (enter-room "atrium")))
          (room-exit "north"
             '(() (if (not (read-world-var "bedroom-door-unlocked"))
@@ -737,6 +749,9 @@
                                    (enter-room "programming-room")
                                    (prinll "The elevator does not appear to be functional.") ) ) )
          (room-command '("use" "radio") '(() (use-old-radio)))
+         (room-command "look at radio" "look at old radio" "look at old-fashioned radio"
+            '(() (prinll "It is big and bulky, but obviously quality material, and in good \
+                          condition.")) )
          (room-command '("use" "old" "radio") '(() (use-old-radio)))
          (let (elevator-release '(() (prog
                                         (prinll "You hear a buzzing noise \
