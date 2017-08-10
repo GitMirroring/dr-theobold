@@ -17,8 +17,10 @@
 (load "tree.l")
 
 (de prinll @ (prog
-                (apply 'prinl (rest))
-                (prinl)))
+                (apply
+                   '((L) (prinl (wrap 72 (chop L))))
+                   (rest) )
+                (prinl) ) )
 
 (de world ARGLST
    (setq World (aa-insert "rooms" NIL NIL))
@@ -119,7 +121,7 @@
                (aa-search-val
                   (get-room RoomID) "room-exits" ) ) ) )
       (when Exit-Str
-         (prinll "Exits: " Exit-Str))))
+         (prinll (glue "" (list "Exits: " Exit-Str))) ) ) )
 
 (de look-at-room (RoomID)
    (let D (aa-search-val (get-room RoomID) "long-description")
