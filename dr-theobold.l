@@ -1648,18 +1648,21 @@
                   "Your submarine is in a bottle shaped cave mostly filled with water. The top \
                    narrows some more and you see a bubble of air, large enough that you can open \
                    the hatch into it. A sturdy ladder hangs down out of a hole in the ceiling." ))
+            (room-command "look at ladder" "look at sturdy ladder"
+               '(() (prinll "It looks strong enough to hold your weight.")) )
+            (room-command "look at hole" "look at hold in the ceiling"
+               '(() (prinll "It is certainly large enough for you to fit through.")) )
             (room-exit "south" '(() (enter-room "water-passage-5")))
             (room-exit "up" '(() (enter-room "garden-sanctuary"))) ) )
       (room "garden-sanctuary"
          (room-long-description
-            "This small, but tall, domed room, which has been somehow carven out of \
-             the rock, contains a little garden. The floor is soft dirt, very \
-             comfortable. The circle of the wall is lined with flowers and other \
-             colorful plants. In the center grows a beautiful pomegranate tree. \
-             Somehow, natural light shines through some shafts in the ceiling. The \
-             air is very moist and warm, though it is not obvious to you how this is \
-             being contrived. You feel as though you could rest here for many hours. \
-             A sturdy ladder stretches down a hole in the floor.")
+            "This small, but tall, domed room, contains a little garden. The floor is \
+             soft dirt, very comfortable. The circle of the wall is lined with \
+             flowers and other colorful plants. In the center grows a beautiful \
+             pomegranate tree. Somehow, natural light shines through some shafts in \
+             the ceiling. The air is very moist and warm, though it is not obvious to \
+             you how this is being contrived. You feel as though you could rest here \
+             for many hours. A sturdy ladder stretches down a hole in the floor.")
          (let FloorCommand
             '(() (if (inventory-contains? "equations")
                     (prinll "You find nothing of interest.")
@@ -1680,6 +1683,12 @@
                           drives over to a well-hidden water spigot, fills up a watering can, \
                           drives back, and proceeds to pour water down your legs. After you are \
                           thoroughly soaked, it returns to sleep mode.") ) )
+         (room-command "look at garden"
+            '(() (prinll "It is colorful and fresh.")) )
+         (room-command
+            "look at shaft" "look at shafts"
+            "look at light" "look at natural light"
+            '(() (prinll "The light looks and feels like real sunlight.")) )
          (let TreeCommand
             '(() (prinll "The tree is filled with pomegranate fruit."))
             (room-command '("look" "at" "tree") TreeCommand)
@@ -1688,5 +1697,16 @@
             '(() (prinll "You enjoy a tasty, juicy fruit snack."))
             (room-command '("eat" "fruit") FruitCommand)
             (room-command '("eat" "pomegranate") FruitCommand) )
+         (room-command "look at ladder" "look at sturdy ladder"
+            '(() (prinll "It looks strong enough to hold your weight.")) )
+         (room-command "look at hole" "look at hold in the ceiling"
+            '(() (prinll "It is certainly large enough for you to fit through.")) )
+         (room-command "rest" "sleep"
+            '(() (prinll "You take a short nap, feeling refreshed.")) )
+         (room-command "search garden"
+            '(() (prinll "You look through through the flowers and plants but do not find anything \
+                          else of interest.")))
+         (room-command "look at ground" "look at floor"
+            '(() (prinll "The dirt looks soft and fertile.")) )
          (room-exit "down" '(() (enter-room "ladder-cavern"))) )
  ) )
