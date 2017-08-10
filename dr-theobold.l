@@ -1517,8 +1517,11 @@
          (room-exit "west" '(() (enter-room "programming-room"))) )
       (room "water-entry"
          (room-long-description "You are in a cavern with a tile floor and a small but deep pool of water \
-                                 at one end. Metal pipes cover the walls. A small submarine, the right \
+                                 at one end. Metal pipes cover the walls. A minature submarine, the right \
                                  size for one person, is docked near the edge of the water.")
+         (room-command "look at pipes" "look at metal pipes"
+            '(() (prinll "They look like water pipes. Perhaps for controlling the water level \
+                          somehow?")))
          (room-command '("look" "at" "submarine")
             '(() (prinll "On the frame of the submarine, you see a lever, which can be either \
                           pushed or pulled, and a handle which rotates.") ))
@@ -1556,11 +1559,8 @@
       (let prefix-sub-description
          '((Str)
            (pack ""
-              (list "You are inside a single person submarine. You are able to steer the \
-                     craft in any available direction. An advanced set of mechanical \
-                     appendages allows you to manipulate objects outside the boat, or even \
-                     suck small objects into the cabin. Lights on the vessel brighten the \
-                     surrounding water." "\n\n" Str ) ) )
+              (list "You are inside the minature submarine. Lights on the vessel brighten the \
+                     surrounding water. " Str ) ) )
          (room "water-passage-1"
             (room-long-description
                (prefix-sub-description
@@ -1585,6 +1585,11 @@
                   "The cavern bottoms out here into a pit of thick mud. Through the \
                    viewports, you can see an opening above, as well off toward the west \
                    and toward the east." ) )
+            (room-command "look at mud" "look at gooey mud"
+               '(() (if (read-world-var "sub-unstuck")
+                 (prinll "It looks grayish-brown in the dim light.")
+                 (prinll "You are definitely in the mud, but not very deep. If you could rock \
+                             the submarine just right, you might be able to pull free." ) ) ))
             (room-exit "up"
                '(() (if (read-world-var "sub-unstuck")
                        (enter-room "water-passage-2")
@@ -1617,6 +1622,8 @@
                (prefix-sub-description
                   "Outside the viewports you see you are in a water filled cavern which ends at \
                    a rock wall." ) )
+            (room-command "look at wall" "look at rock wall"
+               '(() (prinll "Quite solid.")))
             (room-exit "west" '(() (enter-room "mud-trap"))) )
          (room "water-passage-5"
             (room-long-description
@@ -1631,6 +1638,8 @@
                   "Outside the viewports you see you are in a water filled cavern that continues \
                    to the north and to the east. The tunnel to the north looks narrow and low but \
                    should be large enough for the submarine." ))
+            (room-command "look at tunnel"
+               '(() (prinll "The submarine should be able to fit through.")))
             (room-exit "north" '(() (enter-room "ladder-cavern")))
             (room-exit "east" '(() (enter-room "water-passage-4"))) )
          (room "ladder-cavern"
@@ -1640,7 +1649,7 @@
                    narrows some more and you see a bubble of air, large enough that you can open \
                    the hatch into it. A sturdy ladder hangs down out of a hole in the ceiling." ))
             (room-exit "south" '(() (enter-room "water-passage-5")))
-            (room-exit "up" '(() (enter-room "garden-sanctuary")))))
+            (room-exit "up" '(() (enter-room "garden-sanctuary"))) ) )
       (room "garden-sanctuary"
          (room-long-description
             "This small, but tall, domed room, which has been somehow carven out of \
