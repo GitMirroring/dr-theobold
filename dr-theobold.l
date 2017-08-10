@@ -952,21 +952,38 @@
          (room-long-description "In the center of this room is a rotating chair, nested in an assortment \
                                  of keyboards and control panels, and surrounded above by a half dozen \
                                  huge flatscreen computer monitors.")
-         (let force-field-block '(() (prinll "As you try to move closer, you hear a humming noise and feel yourself \
-                                              pushed away by some kind of invisible force.") )
-            (room-command '("use" "chair") force-field-block)
-            (room-command '("sit" "in" "chair") force-field-block)
-            (room-command '("use" "keyboard") force-field-block)
-            (room-command '("use" "keyboards") force-field-block)
-            (room-command '("use" "control" "panel") force-field-block)
-            (room-command '("use" "control" "panels") force-field-block)
-            (room-command '("use" "panel") force-field-block)
-            (room-command '("use" "panels") force-field-block)
-            (room-command '("use" "monitor") force-field-block)
-            (room-command '("use" "monitors") force-field-block) )
+         (room-command '("sit" "in" "chair")
+            '(() (prinll "You feel very cool in the middle of a setup like this.")) )
+         (room-command
+            "use keyboard"
+            "use keyboards"
+            "use control panel"
+            "use control panels"
+            "use monitor"
+            "use monitors"
+            "touch keyboard"
+            "touch keyboards"
+            "touch control panel"
+            "touch control panels"
+            "touch monitor"
+            "touch monitors"
+            "type on keyboard"
+            "type on keyboards"
+            '(() (prinll "You think it best not to touch anything, as you are not sure what you \
+                          are doing." ) ) )
          (room-command "look at monitor" "look at monitors"
             '(() (prinll "The monitors are filled with mysterious computer codes embedded in \
                           nested parentheses.")))
+         (room-command "look at chair" "look at rotating chair"
+            '(() (prinll "This snazzy chair provides great lumbar support and rotates easily in \
+                          any direction. Includes a drink holder!" )))
+         (room-command "look at keyboard" "look at keyboards"
+            '(() (prinll "These keyboards are similar to the usual ones, but the 'CTRL' character \
+                          is in the wrong place, and there are a bunch of weird keys added, like \
+                          the 'META' key.")))
+         (room-command "look at control panel" "look at control panels"
+            "look at panel" "look at panels"
+            '(() (prinll "You see an assortment of statistical and graphical displays.")) )
          (room-exit "up" '(() (enter-room "living-room")))
          (room-exit "east" '(() (enter-room "laser-room")))
          (room-exit "west" '(() (enter-room "water-entry")))
