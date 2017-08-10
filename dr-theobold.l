@@ -153,8 +153,8 @@
             commands depending on the type of object involved. Keep commands simple \
             and avoid using articles such as 'a' and 'the'.")
    (prinll "For convenience, the commands 'n', 's', 'w', and 'e' translate to 'go \
-            north', 'go south', etc. Also, 'in', 'out', 'up', and 'down', translate \
-            to 'go in', etc."))
+            north', 'go south', etc. Also, 'i', 'o', 'u', and 'd', translate \
+            to 'go in', 'go out', 'go up', and 'go down'."))
 
 (de print-warranty ()
    (prinll
@@ -219,10 +219,10 @@
             ((= Cmd '("w")) (setq Cmd '("go" "west")))
             ((= Cmd '("s")) (setq Cmd '("go" "south")))
             ((= Cmd '("e")) (setq Cmd '("go" "east")))
-            ((= Cmd '("in")) (setq Cmd '("go" "in")))
-            ((= Cmd '("out")) (setq Cmd '("go" "out")))
-            ((= Cmd '("up")) (setq Cmd '("go" "up")))
-            ((= Cmd '("down")) (setq Cmd '("go" "down"))) )
+            ((= Cmd '("i")) (setq Cmd '("go" "in")))
+            ((= Cmd '("o")) (setq Cmd '("go" "out")))
+            ((= Cmd '("u")) (setq Cmd '("go" "up")))
+            ((= Cmd '("d")) (setq Cmd '("go" "down"))) )
          
          (when (= Cmd '("help"))
             (prog (print-help) (continue)))
