@@ -1423,17 +1423,32 @@
          (room-long-description "You see you are in a small, stuffy room. The lighting is dim and \
                                  flickers continually. There is very little free space as there are \
                                  several austere bunks attached to the walls, and various other items \
-                                 scattered about. You notice some Soviet symbols and Russian characters \
-                                 on the wall, floor, and ceiling panels. A ladder ascends into a chamber \
-                                 above. One wall has a hatch. A disc-shaped portal hovers in the air on \
-                                 one side of the room, shimmering occasionally.")
+                                 scattered about. You notice curious symbols on the wall and ceiling \
+                                 panels. A ladder ascends into a chamber above. One wall has a hatch. A \
+                                 disc-shaped portal hovers in the air on one side of the room, shimmering \
+                                 occasionally.")
+         (room-command "look at bunks" "look at austere bunks"
+            '(() (prinll "Sleeping beds, apparently.")) )
+         (room-command "look at floor"
+            '(() (prinll "It is very cluttered.")) )
+         (room-command "look at bin"
+            '(() (prinll "It contains an assortment of mechanical parts.")) )
+         (room-command "look at hatch"
+            '(() (prinll "It just looks like an access hatch.")) )
+         (room-command
+            "look at portal" "look at disc-shaped portal"
+            "look through portal" "look through disc-shaped portal"
+            '(() (prinll "Through it, you can see a brightly lit control panel, with a throbbing \
+                          green reflection.")))
+         (room-command "look at ladder"
+            '(() (prinll "It looks like a rather thin ladder, but you are feeling rather light.")) )
          (room-command '("search" "floor")
             '(() (prinll "You find some exercise machines, pieces of clothing, and packages of \
                           freeze-dried food. There is also a bin containing mechanical parts.")))
-         (let desc-wall
-            '(() (prinll "Labeling on the panels includes Soviet symbols and Russian characters."))
-            (room-command '("look" "at" "wall") desc-wall)
-            (room-command '("look" "at" "ceiling") desc-wall) )
+         (room-command "look at light" "look at lighting"
+            '(() (prinll "The lighting flickers as though on a weak source of power.")) )
+         (room-command "look at wall" "look at ceiling" "look at symbols"
+            '(() (prinll "Labeling on the panels includes Soviet symbols and Russian characters.")) )
          (let search-bin
             '(() (prinll "Most of the parts are common and of little interest... bolts, latches, \
                           wire, and such like. One item does catch your attention: a curious \
@@ -1455,6 +1470,19 @@
          (room-long-description "This small chamber is encased in a thick glass or glass-like material, \
                                  allowing for a breathtaking view of the surrounding landscape. A ladder \
                                  leads back down to the lower level.")
+         (room-exit "down" '(() (enter-room "moon-living-room")))
+         (room-command "look at glass"
+            '(() (prinll "The glass, if that is what it is, seems very strong.")) )
+         (room-command "look at earth" "look at globe"
+            '(() (prinll "It is the home of mankind.")) )
+         (room-command "look at stars" "look at sky"
+            '(() (prinll "Without an atmosphere, the view is breathtaking. The heavenly bodies \
+                          seem innumerable.")) )
+         (room-command "look at construction materials" "look at materials"
+            '(() (prinl "There are a few crates and metal beams and other industrial components.")) )
+         (room-command "look at vehicle" "look at small vehicle"
+            '(() (prinl "You see a small buggy, and an unattached trailer. There are wheel tracks \
+                         stretching and curving in many directions.")))
          (let look-at-landscape
             '(() (prog
                     (prinll "For a great distance, you can see a gray, sandy landscape. Its surface \
@@ -1468,6 +1496,7 @@
             (room-command '("look" "at" "landscape") look-at-landscape)
             (room-command '("look" "at" "view") look-at-landscape)
             (room-command '("look" "at" "surrounding" "landscape") look-at-landscape)
+            (room-command '("look" "through" "glass") look-at-landscape)
             (room-command '("look" "out" "glass") look-at-landscape)
             (room-command '("view" "landscape") look-at-landscape)
             (room-command '("look" "outside") look-at-landscape) ) )
