@@ -432,7 +432,7 @@
       (if (and (num? INP) (>= INP 0) (<= INP 100))
          (prog
             (set-world-var "sphere-frequency" INP)
-            (prinll "You adjust the dial to a value of " INP ".") )
+            (prinll (glue "" (list "You adjust the dial to a value of " INP "."))) )
          (prinll "It is not possible to set that value on the dial.") ) ) )
 
 (de use-laser ()
@@ -1485,28 +1485,34 @@
                                            to operate."))
             (room-command '("look" "at" "gun") describe-laser)
             (room-command '("look" "at" "laser") describe-laser) )
+         (room-command "look at dial"
+            '(() (prinll "The dial has settings between 0 and 100.")))
          (let describe-sphere
             '(()
               (let (SF (read-world-var "sphere-frequency")
                     D "It is a glass sphere partially filled with some kind of strange \
                        metal dust. Attached to the outside of the sphere are several electronic \
-                       devices connected to cabling and wire coils. You see a dial with settings \
-                       between 0 and 100." )
+                       devices connected to cabling and wire coils. You see a dial underneath.")
                  (cond
                     ((read-world-var "sphere-broken")
                      (prinll "Bits of the sphere and associated electronics are strewn about the floor.") )
                     ((or (not SF) (= SF 0))
-                     (prinll D "\n\n" "The dust rests motionless on the bottom of the sphere.") )
+                     (prinll D)
+                     (prinll "The dust rests motionless on the bottom of the sphere.") )
                     ((or (< SF 40) (>= SF 90))
-                     (prinll D "\n\n" "The dust in the sphere is vibrating.") )
+                     (prinll D)
+                     (prinll "The dust in the sphere is vibrating.") )
                     ((or (< SF 60) (>= SF 80))
-                     (prinll D "\n\n" "The dust in the sphere is flying about chaotically, filling the entire \
-                                       sphere."))
+                     (prinll D)
+                     (prinll "The dust in the sphere is flying about chaotically, filling the entire \
+                              sphere."))
                     ((or (<> SF 72))
-                     (prinll D "\n\n" "The dust swirls about fluidly, and has contracted to its own smaller \
-                                       spherical shape in the center of the glass."))
-                    (T (prinll D "\n\n" "The dust has concentrated itself into a single point which hovers in the \
-                                         center of the glass.")) ) ) )
+                     (prinll D)
+                     (prinll "The dust swirls about fluidly, and has contracted to its own smaller \
+                              spherical shape in the center of the glass.") )
+                    (T (prinll D)
+                       (prinll "The dust has concentrated itself into a single point which hovers in the \
+                                center of the glass." ) ) ) ))
             (room-command '("use" "dial") set-sphere-dial)
             (room-command '("set" "dial") set-sphere-dial)
             (room-command '("use" "gun") use-laser)
@@ -1514,6 +1520,8 @@
             (room-command '("look" "at" "sphere") describe-sphere)
             (room-command '("look" "at" "glass" "sphere") describe-sphere)
             (room-command '("look" "at" "glass") describe-sphere) )
+         (room-command "look at wall"
+            '(() (prinll "You see some scorch marks.")) )
          (room-exit "west" '(() (enter-room "programming-room"))) )
       (room "water-entry"
          (room-long-description "You are in a cavern with a tile floor and a small but deep pool of water \
