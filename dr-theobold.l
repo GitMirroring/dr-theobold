@@ -1070,7 +1070,7 @@
             (room-exit "north" '(() (enter-room "weapons-room")))
             (room-command "look at mirror" look-at-mirror)
             (room-command "break mirror" break-mirror)
-            (room-command "look in mirror"
+            (room-command "look in mirror" "look through mirror"
                '(() (prinll "A handsome fellow looks back at you.")
                  (enter-room-quietly "mirror-hall-2") ) ) )
          (room "mirror-hall-2"
@@ -1079,7 +1079,7 @@
             (room-exit "south" '(() (enter-room "mirror-hall-3")))
             (room-command "look at mirror" look-at-mirror)
             (room-command "break mirror" break-mirror)
-            (room-command "look in mirror"
+            (room-command "look in mirror" "look through mirror"
                '(() (prinll "A handsome fellow looks back at you.")
                  (enter-room-quietly "mirror-hall-1") ) ) )
          (room "mirror-hall-3"
@@ -1254,8 +1254,8 @@
                              (remove-from-inventory "screws")
                              (set-world-var "bird-complete" T)
                              (prinll "Suddenly, the robot comes to life and springs out of your hands. It \
-                                      whirls up through the air in larger circles for a while, and finally \
-                                      perches on a small ledge near the ceiling." ) ) ) ) ) ) )
+                                      whirls up through the air for a while, moving in larger and larger \
+                                      circles, and finally perches on a small ledge near the ceiling." ) ) ) ) ) ) )
          (room-command "search drawers" "search drawers for screws"
             '(() (if (or (read-world-var "bird-complete")
                         (not (read-world-var "bird-gear-installed")) )
@@ -1283,7 +1283,7 @@
                        (prinll "The robot appears to be mostly complete except for a missing wing, which \
                                 you find detached on the workbench. There is an empty spot in the \
                                 robot's housing.")))))
-         (room-command "look at bird cage"
+         (room-command "look at bird cage" "look at cage"
             '(() (prinll "A sophisticated bird cage houses two pidgeons. Various mechanical devices \
                           provide food and liquids, while removing waste automatically.")))
          (room-command "look at bird" "look at birds"
@@ -1327,7 +1327,9 @@
                           intention of going anywhere, and does not seem to be interested in you. \
                           Its beady mechanical eyes reveal little.")))
          (room-command "look at ledge"
-            '(() (prinll "There seems to be something left on the ledge, near the robot.")) )
+            '(() (if (inventory-contains? "card")
+                    (prinll "The robot bird is perched on the ledge.")
+                    (prinll "There seems to be something left on the ledge, near the robot.") ) ) )
          (room-exit "down"
             '(() (prinll "You climb carefully back down the lattice.")
               (enter-room "aviary") ) ) )
