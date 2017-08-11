@@ -524,7 +524,7 @@
                                 and only required about a week of training, and therefore could quickly \
                                 turn any peasant into an effective ranged soldier. Unfortunately \
                                 crossbows were much slower to reload than longbows, owing to the \
-                                difficulty of \"cocking\", or pulling back, the bowstring.")
+                                difficulty of 'cocking', or pulling back, the bowstring.")
                  ("mace" . "This mace is essentially a wooden rod with a heavy weight at the top. \
                             The weight is flanged, or ridged, so as to more effectively concentrate \
                             the swinging force. Maces were quite popular weapons as they were cheap \
@@ -545,17 +545,17 @@
 
 (de use-drink-machine ()
    (prinll "The machine is apparently programmed to mix you a random fruit juice drink.")
-   (prinll "This time it dispenses "
+   (prinll (glue "" (list "This time it dispenses "
       (case (rand 1 5)
          (1 "an apple juice base with a touch of raspberry and cranberry. You could \
-             imagine yourself drinking this regularly.")
+             see yourself drinking this regularly.")
          (2 "mango juice with a little lime and orange juice added. You wish you were \
              on a tropical beach!")
          (3 "a mix of blueberry and blackberry. Not bad, though you find the \
              blueberry taste a bit overpowering.")
          (4 "lemonade, but with a minty taste to it. An interesting idea.")
          (5 "some kind of strawberry drink with some other fruits. Very tasty, though \
-             you can't quite tell what the other flavors are.") ) ) )
+             you can't quite tell what the other flavors are.") ) ) )))
 
 (de read-physics-book ()
    (case (read-world-var "physics-understanding")
@@ -1013,6 +1013,8 @@
          (let desc-table '(() (prinll "There is a book on the table."))
             (room-command '("look" "at" "table") desc-table)
             (room-command '("search" "table") desc-table) )
+         (room-command "look at chair"
+            '(() (prinll "A simple and unadorned chair.")) )
          (room-command '("look" "at" "book")
             '(() (prinll "It is short book about medieval weaponry.")) )
          (room-command '("read" "book")
@@ -1030,12 +1032,17 @@
          (room-exit "north" '(() (enter-room "programming-room")))
          (room-exit "south" '(() (enter-room "mirror-hall-1"))) )
       (room "lounge"
-         (room-long-description "You are in a private lounge. There are several comfortable \
-                                 couches and chairs, books scattered about, and a drink machine of some \
-                                 kind.")
+         (room-long-description "You are in a private lounge. There are several comfortable couches and \
+                                 chairs, books scattered about, and a drink machine of some kind.")
          (let desc-drink-machine '(() (prinll "The machine dispenses fruit juice!"))
             (room-command '("look" "at" "drink" "machine") desc-drink-machine)
             (room-command '("look" "at" "machine") desc-drink-machine) )
+         (room-command
+            "look at chair" "look at chairs"
+            "look at couch" "look at couches"
+            '(() (prinll "Obviously meant for relaxation.")) )
+         (room-command "sit in chair" "sit in couch"
+            '(() (prinll "Very comfortable. You could spend a lot of time here.")) )
          (room-command '("use" "drink" "machine") use-drink-machine)
          (room-command '("use" "machine") use-drink-machine)
          (room-command '("drink" "juice") use-drink-machine)
