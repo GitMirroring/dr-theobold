@@ -603,7 +603,7 @@
 
 (de read-bible ()
    (prinll "You turn to a random page and find an underlined verse.")
-   (case (rand 1 7)
+   (case (rand 1 11)
       (1 (prinll "\"It is the glory of God to conceal a thing, but the glory of kings is to \
                     search out a matter.\""))
       (2 (prinll "\"In him was life, and the life was the light of men.\""))
@@ -615,8 +615,18 @@
       (6 (prinll "\"Why do you spend money for that which is not bread? and your labor for \
                     that which does not satisfy?\""))
       (7 (prinll "\"Remember also your Creator in the days of your youth, before the evil \
-                    days come, and the years draw near, when you will say, \"I have no
-                    pleasure in them\".\""))))
+                    days come, and the years draw near, when you will say, \"I have no \
+                    pleasure in them\".\"" ))
+      (8 (prinll "\"I have seen all the works that are done under the sun; and behold, all \
+                    is vanity and a chasing after wind.\""))
+      (9 (prinll "\"I heard a loud voice out of heaven saying, 'Behold, God’s dwelling is \
+                    with people, and he will dwell with them, and they will be his people, \
+                    and God himself will be with them as their God.'\""))
+      (10 (prinll "\"The Word became flesh, and lived among us. We saw his glory, such glory \
+                     as of the one and only Son of the Father, full of grace and truth.\""))
+      (11 (prinll "\"The wicked are like the troubled sea; for it can’t rest, and its waters \
+                     cast up mire and dirt. 'There is no peace', says my God, 'for the \
+                     wicked.'\""))))
 
 (de enter-tower ()
    (prinll "You step into a room that appears to be a minature observatory. You see \
@@ -774,7 +784,7 @@
          (room-command "search books"
             '(() (prinll "You find several volumes of Tolkien's Lord of the Rings series. They are \
                           well worn.")))
-         (room-command "read book" "read books"
+         (room-command "read book" "read books" "read lord of the rings" "read tolkien"
             '(() (prinll "You spent a few minutes catching up on the adventures of Frodo Baggins \
                           and Gandalf the Grey.")))
          (room-command "search bed"
@@ -789,6 +799,8 @@
                                  is only a single bench, and you see a Bible on a reading stand. Hues of \
                                  blue and green and red and purple glow from stained glass in the east \
                                  wall. An organ occupies one corner.")
+         (room-command "look at glass" "look at stained glass"
+            '(() (prinll "The mixture of glowing colors is pleasant.")) )
          (room-command "look at bible"
             '(() (prinll "It is open for reading.")) )
          (room-command "read bible" 'read-bible)
@@ -800,24 +812,29 @@
                        (set-world-var "organ-powered" T)
                        (remove-from-inventory "cable") ) ) ) )
          (room-command "look at organ"
+            '(() (prinll "It is an electric organ.") ))
+         (room-command "turn on organ" "switch on organ" "power on organ"
             '(() (if (read-world-var "organ-powered")
-                    (prinll "It is an electric organ.")
-                    (prinll "It is an electric organ, but it seems to be missing its power cable.") ) ) )
+                    (prinll "It is already powered on.")
+                    (prinll "You flip switches, but there is no response.") ) ) )
          (room-command "play organ"
             '(() (if (not (read-world-var "organ-powered"))
                     (prinll "You press the keys but there is no sound.")
-                    (prog
-                       (prinll "Having, fortunately, some background in the musical arts, you are \
-                                familiar with the organ and begin to play the composition already set on \
-                                it: Bach's 'Jesu, Joy of Man's Desiring'.")
-                       (prinll "After the first verse, you begin to hear sounds reverberating from \
-                                somewhere in the walls — an accompaniment to your playing! You hear \
-                                other instruments, and even voices! Some electronic trick of Doctor \
-                                Theobold...?")
-                       (prinll "Whether real or imagined, you cannot tell, but at the climax of your \
-                                playing, the rooms grows brighter and more colorful. In that moment, you \
-                                notice one of the wall panels seem to be slightly out of position.")
-                       (set-world-var "chapel-panel-unlocked" T) ) ) ) )
+                    (if (read-world-var "organ-played")
+                       (prinll "You play a few more pieces on the organ.")
+                       (prog
+                          (prinll "Having, fortunately, some background in the musical arts, you are \
+                                   familiar with the organ and begin to play the composition already set on \
+                                   it: Bach's 'Jesu, Joy of Man's Desiring'.")
+                          (prinll "After the first verse, you begin to hear sounds reverberating from \
+                                   somewhere in the walls — an accompaniment to your playing! You hear \
+                                   other instruments, and even voices! Some electronic trick of Doctor \
+                                   Theobold...?")
+                          (prinll "Whether real or imagined, you cannot tell, but at the climax of your \
+                                   playing, the rooms grows brighter and more colorful. In that moment, you \
+                                   notice one of the wall panels seem to be slightly out of position.")
+                          (set-world-var "chapel-panel-unlocked" T)
+                          (set-world-var "organ-played" T) ) ) ) ) )
          (room-command "look at panel" "search panel"
             '(() (if (not (read-world-var "chapel-panel-unlocked"))
                     (prinll "What panel?")
