@@ -1124,7 +1124,10 @@
                               large fuel tank, as well as racks of tires, and other mechanical \
                               equipment."))))
          (room-command "look at air intakes" "look at intakes"
-            '(() (prinll "The engine must require a great deal of oxygen.")) )
+            "look at air intake" "look at intakes"
+            '(() (if (read-world-var "track-car-destroyed")
+                    (prinll "The car is no longer here.")
+                    (prinll "The engine must require a great deal of oxygen.") ) ) )
          (room-command "look at road"
             '(() (prinll "This looks like high quality work. But how was it constructed?")) )
          (room-command "look at shafts" "look at shafts for ventilation"
@@ -1135,12 +1138,12 @@
          (room-command "look at tires" "look at rack" "look at rack of tires"
             '(() (prinll "These are high-grade racing tires.")) )
          (room-command "look at equipment" "look at mechanical equipment"
-            '(() (prinll "You find air compressers, welding apparatus, lift systems, and an \
+            '(() (prinll "You find air compressers, welding apparatus, jacks, and an \
                           assortment of other common tools and automobile parts.")))
          (room-command "put tires on car" "put new tires on car" "take tires" "take tire"
             '(() (prinll "The current tires seem to be in good shape.")) )
          (room-command "look at hose"
-            '(() (prinll "It looks the hose you normally see at a filling station.")))
+            '(() (prinll "It looks like the hose you normally see at a filling station.")))
          (room-command "look at fuel tank" "look at tank"
             '(() (prinll "It is large and has a hose attached. You also see a large handle.")) )
          (room-command "look at handle" "look at large handle"
@@ -1195,8 +1198,10 @@
                         (prinll "You pump some fuel into the car.") )
                        (T (prinll "Nothing comes out of the hose when you squeeze the trigger.")) ) ) ) ) )
          (room-command "look at turbine" "look at turbines" "look at turbine components"
-            '(() (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
-                          engine must be hidden in the vehicle.")))
+            '(() (if (read-world-var "track-car-destroyed")
+                    (prinll "The car is no longer here.")
+                    (prinll "The turbine is the third stage of a gas turbine engine. The rest of the \
+                             engine must be hidden in the vehicle." ) ) ))
          (room-exit "in" '(() (prinll "You climb in the vehicle.")
                            (enter-room "car") ) )
          (room-exit "west" '(() (enter-room "stairs-2")))
@@ -1208,33 +1213,49 @@
                              the sides and rear of the vehicle." ) ) ) ) )
       (room "hidden-track-room"
          (room-long-description "You are in a vehicle bay filled with machinery. What you thought earlier \
-                            to be a wall, was actually a sliding door of some kind, though now it is \
-                            torn apart and wrecked. You see the remains of the car, salvageable \
-                            perhaps, but clearly not in driving condition. An assort of other \
-                            machinery fills up the space in the bay.")
+                                 to be a wall, was actually a sliding door of some kind, though now it is \
+                                 torn apart and wrecked. You see the remains of the car, salvageable \
+                                 perhaps, but clearly not in driving condition. An assortment of other \
+                                 machinery fills up the space in the bay.")
+         (room-command "look at bay" "search bay"
+            '(() (prinll "Aside from a lot of large and small machinery, you find a large lift or \
+                          elevator system, evidently designed to bring materials and equipment in \
+                          from the surface.")))
+         (room-command "look at lift"
+            '(() (prinll "It is an impressive design.")) )
+         (room-command "use lift"
+            '(() (prinll "You do not wish to escape to the surface at this time.")) )
+         (room-command "look at car" "look at vehicle"
+            '(() (prinll "The bulk of the car seems to be intact, but there is some nasty damage \
+                          along the front end. One of the front wheels is bent out at an awkward \
+                          angle.")))
+         (room-command "look at door" "look at sliding door"
+            '(() (prinll "It is a torn and twisted mess of metal.")) )
          (room-exit "west"
             '(() (prinll "You take a long walk across the track.")
               (enter-room "track") ) )
-         (room-command "look at machinery"
+         (room-command "look at machinery" "look at equipment"
             '(() (prinll "You see various forms of excavating and construction equipment, and some \
-                          other fancy equipment you do not recognize. There seems to be some kind \
-                          of lift system leading into the ceiling, but you are not sure how it \
-                          operates.")))
+                          other fancy equipment you do not recognize.")))
          (room-command "use machinery" "drive machinery" "use equipment" "drive equipment"
             '(() (prinll "You would rather not, as you don't have any clear purpose in mind.")) )
          (room-command "search machinery" "search equipment"
             '(() (if (inventory-contains? "cable")
-                    (prinll "You find nothing of interest.")
+                    (prinll "The machinery is interesting, but you find nothing else you can take \
+                             with you.")
                     (prog
-                       (prinll "You find a cable with curiously shaped ends.")
+                       (prinll "You find a power cable.")
                        (add-to-inventory "cable")
                        (prinll "A cable has been added to your inventory.") ) ) ) ) )
       (room "car"
          (room-long-description "The inside of the vehicle is comfortable, but some missing interior \
                                  panels reveal a lot of wiring and circuitry.")
+         (room-command "look at wiring" "look at circuitry"
+            '(() (prinll "It looks as though someone was in the process of installing some \
+                          additional sensor and control consoles.")))
          (room-exit "out" '(() (enter-room "track")))
          (room-command "drive" "drive car" "drive vehicle" "start engine" "start vehicle" "start car"
-            drive-car ))
+            drive-car ) )
       (room "aviary"
          (room-long-description "You are inside a large chamber. Cylinder shaped walls, covered in a \
                                  steel lattice, stretch upwards toward a high ceiling. This space appears \
