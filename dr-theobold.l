@@ -427,7 +427,7 @@
       (prinll "With an effort, the submarine pulls itself free of the mud.") ) )
 
 (de set-sphere-dial ()
-   (prin "Input a value between 0 and 100: ")
+   (prinll "Input a value between 0 and 100:")
    (let INP (read)
       (if (and (num? INP) (>= INP 0) (<= INP 100))
          (prog

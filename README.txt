@@ -27,14 +27,7 @@ you would enter `put water in bottle' and not `put the water in the
 bottle'.
 
 Use the `help' command to see a list of available commands. The list
-might not cover every possible command that can be used.
-
-For convenience, the commands `n', `w', `e', `s' are aliases for `go
-north', etc. The aliases `in', `out', `up', and `down' are also
-convenient.
-
-The game begins outside the front door of Dr. Theobold's house. The
-door is locked, so you must figure out how to get in.
+does not cover every possible command that can be used.
 
 DEPENDENCIES
 
