@@ -711,7 +711,8 @@
       (room "living-room"
          (room-long-description "You are in a cozy living room with a fuzzy carpet and plush furniture. \
                                  An old-fashioned radio leans against the wall. You also see an small \
-                                 elevator. You see doors to the west, east, and north.")
+                                 elevator. You see exits to the west and the east, and as well as a door \
+                                 on the north wall.")
          (room-command "look at elevator"
             '(() (prinll "It looks like one of the small, classy hotel elevators from an old \
                           movie, but with buttons instead of an operator.")) )
@@ -766,6 +767,16 @@
          (room-long-description
             "This appears to be the doctor's bedroom. The bed is unmade, and some \
              books and items of clothing are scattered here and there.")
+         (room-command "look at bed"
+            '(() (prinll "An uninteresting full size bed.")) )
+         (room-command "look at books"
+            '(() (prinll "A few interesting tomes scattered here and there.")) )
+         (room-command "search books"
+            '(() (prinll "You find several volumes of Tolkien's Lord of the Rings series. They are \
+                          well worn.")))
+         (room-command "read book" "read books"
+            '(() (prinll "You spent a few minutes catching up on the adventures of Frodo Baggins \
+                          and Gandalf the Grey.")))
          (room-command "search bed"
             '(() (prinll "Mysteriously, you find a sock hidden under the pillow. You decide to \
                           leave it be.")))
