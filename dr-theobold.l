@@ -1346,6 +1346,24 @@
                              semi-transparent plates and small, black pyramids set at varying \
                              angles. Near the entrance, a small pad juts out of the wall, laying flat \
                              and round like a drink coaster. The pad glows orange."))))
+         (room-command "look at plates" "look at pyramids"
+            "look at plate" "look at pyramid"
+            "look at semi-transparent plates"
+            "look at black pyramids"
+            '(() (prinll "They are quite interesting, but you really don't know what it is they \
+                          do." ) ) )
+         (room-command "look at pad" "look at small pad"
+            '(() (if (read-world-var "hologram-active")
+                    (prinll "A sparkling crystal sits on the pad.")
+                    (prinll "The pad glows orange.") ) ) )
+         (room-command "look at trees" "look at tree"
+            "look at large trees" "look at large tree"
+            '(() (prinll "The trees sway a little with the wind, but you see no squirrels or \
+                          birds.")) )
+         (room-command "look at footpath" "look at footpaths"
+            '(() (prinll "Dirt paths wind there way around trees and bushes and benches")) )
+         (room-command "look at bench" "look at benches"
+            '(() (prinll "A young woman is sitting on one of the benches.")) )
          (let (put-crystal
                '(() (if (not (inventory-contains? "crystal"))
                        (prinll "You do not have a crystal.")
@@ -1355,8 +1373,7 @@
                           (prinll "The pad flickers, and the crystal begins to sparkle energetically. \
                                    Streams of light and color pulsate throughout the room, until they \
                                    coalesce and the room vanishes, and you find yourself in the middle \
-                                   of a city park, or seemingly so. Occasional flickers in shape and hue \
-                                   suggest that this is some kind of illusion." ) ) ) ) )
+                                   of a city park." ) ) ) ) )
             (room-command "use crystal on pad" put-crystal)
             (room-command "put crystal on pad" put-crystal)
             (room-command "place crystal on pad" put-crystal) )
@@ -1381,9 +1398,17 @@
                           (prinll "You begin to speak, but she interrupts you. \"How long will you cling to \
                                    this memory, John?\"")
                           (set-world-var "talked-to-girl" T) ) ) ) )
-            (room-command "talk to girl" talk-to-girl)
-            (room-command "talk to lady" talk-to-girl)
-            (room-command "talk to woman" talk-to-girl) )
+            (room-command
+               "talk to girl" "talk to lady" "talk to woman"
+               "speak to girl" "speak to lady" "speak to woman"
+               talk-to-girl ) )
+         (room-command "look at eyes" "look at her eyes"
+            '(() (prinll "They are beautiful.")) )
+         (room-command "look at hair" "look at her hair"
+            '(() (prinll "Her dark hair is one of her more distracting features.")) )
+         (room-command "look at leaf" "look at leaves"
+            '(() (prinll "A leaf occasionally stirs, or tumbles a few inches across the ground. \
+                          However, you do not feel any wind.")) )
          (let (touch-girl
                '(() (prinll "You attempt to touch her, but your hand moves through her, as through a \
                              ghost.")))
