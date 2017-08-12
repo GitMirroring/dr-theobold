@@ -1117,14 +1117,26 @@
                           narrow in width, but seems to stretch for at least a mile to the east. \
                           The cavern appears to be mostly natural, but there are a few places \
                           where rock appears to have been blasted away. The ground has been \
-                          leveled and packed into a smooth road, and you see shafts for \
+                          leveled and paved into a smooth road, and you see shafts for \
                           ventilation, and many bright lamps for lighting.")
               (unless (read-world-var "track-car-destroyed")
                      (prinll "At the beginning of the track you see a large vehicle. There is also a \
                               large fuel tank, as well as racks of tires, and other mechanical \
-                              equipment you would normally expect to find in a car garage.") ) ) )
+                              equipment."))))
+         (room-command "look at air intakes" "look at intakes"
+            '(() (prinll "The engine must require a great deal of oxygen.")) )
+         (room-command "look at road"
+            '(() (prinll "This looks like high quality work. But how was it constructed?")) )
+         (room-command "look at shafts" "look at shafts for ventilation"
+            '(() (prinll "You see shafts in the roof and wall, presumably leading to the surface \
+                          and a source of fresh air.")) )
+         (room-command "look at lamps" "look at light"
+            '(() (prinll "They must use a great deal of electricity.")) )
          (room-command "look at tires" "look at rack" "look at rack of tires"
-            '(() (prinll "These appear to be high-grade racing tires.")) )
+            '(() (prinll "These are high-grade racing tires.")) )
+         (room-command "look at equipment" "look at mechanical equipment"
+            '(() (prinll "You find air compressers, welding apparatus, lift systems, and an \
+                          assortment of other common tools and automobile parts.")))
          (room-command "put tires on car" "put new tires on car" "take tires" "take tire"
             '(() (prinll "The current tires seem to be in good shape.")) )
          (room-command "look at hose"
