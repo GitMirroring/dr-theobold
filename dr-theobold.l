@@ -629,6 +629,7 @@
                      wicked.'\""))))
 
 (de enter-tower ()
+   # TODO: pauses between paragraphs
    (prinll "You step into a room that appears to be a minature observatory. You see \
             a telescope and a glass ceiling, the starry night glittering above. Star \
             charts line the walls.")
@@ -636,9 +637,10 @@
             chair, turned away from you. You hear a deep but wispy voice from behind \
             the chair.")
    (prinll "'Please, come in. My apologies it took you so long to get here, and if \
-            it was a rather confusing route. I could never quite decide, you \
-            understand, if I wanted this whole place to be a secret or not. In the \
-            end, I suppose I didn't really want to trust anyone else.'")
+            it was a rather confusing route. I supposes the locks and secret rooms \
+            and such was a bunch of nonsense. I just wanted to give you a bit of a \
+            challenge. I wasn't quite sure if the world was ready for ALL of my \
+            inventions. So, that meant you were the only one I could really trust.'")
    (prinll "You hear a quiet chuckle.")
    (prinll "You feel a strong urge to turn the chair around, and to see the speaker. \
             But at the same time, you feel a certain hesitation, as though you are \
@@ -646,15 +648,15 @@
    (enter-room-quietly "tower") )
 
 (de turn-chair ()
-   (prinll "You turn the chair slowly. A handsome, but elderly face, stares back at \
-            you. The face is so familiar...")
+   (prinll "You turn the chair slowly. A handsome but age-worn face stares back at \
+            you. You have seen that face many times...")
    (prinll "'Yes,' he says, 'I am Dr. Theobold. And I believe we have met.' He \
             smiles.")
-   (prinll "Suddenly, you feel a pounding headache. You close your eyes and hold \
-            your head, waiting for the pain to subside. You become dizzy, and you \
-            feel the world vanishing like a mist.")
-   (prinll "You awake, as if from a long dream, and find yourself in your familiar \
-            office at the university.")
+   (prinll "Your head begins to hurt. You close your eyes and hold your head, \
+            waiting for the pain to subside. You become dizzy, and you feel the \
+            world around you vanishing like a mist.")
+   (prinll "Suddenly you awake, as if from a long dream, and find yourself in your \
+            familiar office at the university.")
    (enter-room "university-office") )
 
 (de start-game ()
@@ -853,6 +855,11 @@
             '(() (if (read-world-var "tower-door-unlocked")
                     (enter-tower)
                     (prinll "The door seems to be locked.") ) ) )
+         (room-command "break door"
+            '(() (prinll "You contemplate a flying karate kick, but it seems more likely that you \
+                          would break before the door did.")))
+         (room-command "look at microphone"
+            '(() (prinll "Voice activated entry, perhaps?")) )
          (room-command "look at door" "search door"
             '(() (prinll "There seems to be a small microphone built into the wall next to the \
                           door handle.")) )
@@ -872,13 +879,20 @@
          (room-command "look above" "look at sky" "look at glass" "look through glass"
             '(() (prinll "You see a beautiful night sky, with crisp, brilliant stars, and the glow \
                           of the milky way galaxy.")))
-         (room-command "use telescope" "look in telescope"
+         (room-command "use telescope" "look in telescope" "look through telescope"
             '(() (prinll "It is pointed at the moon.")) )
+         (room-command "look at telescope"
+            '(() (prinll "It is somewhat bulky, and clearly a precision instrument.")) )
          (room-command "look at table"
             '(() (prinll "The table is covered in papers and calculators and tablets.")) )
-         (room-command "look at charts" "look at wall" "look at wall charts" "look at star charts"
-            '(() (prinll "You see various posters including diagrams of star formations, tables of \
-                          numbers, maps of planetary movement, and other astronomical data.")))
+         (room-command
+            "look at charts" "look at wall" "look at walls"
+            "look at wall charts" "look at star charts"
+            '(() (prinll "You see various posters, including diagrams of star formations, tables \
+                          of numbers, maps of planetary movement, and other astronomical data." ) ) )
+         (room-command "look at chair"
+            '(() (prinll "The chair is turned away from you, so that you cannot see who was \
+                          speaking to you.")) )
          (room-command "look at theobold" "look at dr. theobold" "look at doctor"
             '(() (prinll "You know it must be him behind the chair.")) )
          (room-command "turn chair" "rotate chair" "turn chair around"
