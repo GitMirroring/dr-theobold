@@ -1775,19 +1775,12 @@
             (room-long-description
                (prefix-sub-description
                   "Outside the viewports you see you are in a water filled cavern that continues \
-                   to the north and to the east." ))
-            (room-exit "north" '(() (enter-room "ladder-cavern")))
-            (room-exit "east" '(() (enter-room "water-passage-4"))) )
-         (room "water-passage-5"
-            (room-long-description
-               (prefix-sub-description
-                  "Outside the viewports you see you are in a water filled cavern that continues \
                    to the north and to the east. The tunnel to the north looks narrow and low but \
                    should be large enough for the submarine." ))
             (room-command "look at tunnel"
                '(() (prinll "The submarine should be able to fit through.")))
             (room-exit "north" '(() (enter-room "ladder-cavern")))
-            (room-exit "east" '(() (enter-room "water-passage-4"))) )
+            (room-exit "east" '(() (enter-room "water-passage-3"))) )
          (room "ladder-cavern"
             (room-long-description
                (prefix-sub-description
