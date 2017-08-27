@@ -680,8 +680,7 @@
                                  of one Dr. Theobold. The entrance is barred by a steel door. There is a \
                                  five digit numeric keypad on the door. A rubber mat lines the threshold.")
          (room-command "search mat" "search under mat" "look under mat"
-            '(() (prinll "You found a small note. It is a picture of the greek letter Pi, a famous \
-                          mathematical symbol." ) ) )
+            '(() (prinll "You found a small note. It is a picture of a cherry pie." ) ) )
          (room-command "break door"
             '(() (prinll "You would just hurt yourself trying to break that door down.")) )
          (room-command "look at keypad"
