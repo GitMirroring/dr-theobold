@@ -1187,25 +1187,31 @@
          (room-command "look at hose"
             '(() (prinll "It looks like the hose you normally see at a filling station.")))
          (room-command "look at fuel tank" "look at tank"
-            '(() (prinll "It is large and has a hose attached. You also see a large handle.")) )
-         (room-command "look at handle" "look at large handle"
-            '(() (prinll "You can move the handle left or right. The left side is labeled 'Jet A' \
+            '(() (prinll "It is large and has a hose attached. You also see a large switch.")) )
+         (room-command "look at switch" "look at large switch"
+            '(() (prinll "You can move the switch left or right. The left side is labeled 'Jet A' \
                           while the right side is labeled 'Theobold 7'.")
               (let fuel (read-world-var "fuel-setting")
               (cond
-                 ((not fuel) (prinll "The handle is in the middle."))
-                 ((= fuel 'jet) (prinll "The handle is set to the left."))
-                 ((= fuel 'theo) (prinll "The handle is set to the right.")) ) ) ) )
-         (room-command "move handle" "turn handle" "push handle"
+                 ((not fuel) (prinll "The switch is in the middle."))
+                 ((= fuel 'jet) (prinll "The switch is set to the left."))
+                 ((= fuel 'theo) (prinll "The switch is set to the right.")) ) ) ) )
+         (room-command "move switch" "turn switch" "push switch" "press switch"
             '(() (prinll "What direction?")) )
-         (room-command "move handle left" "turn handle left" "push handle left"
-            "move handle to the left" "turn handle to the left"
+         (room-command
+            "move switch left" "turn switch left"
+            "push switch left" "press switch left"
+            "move switch to the left" "turn switch to the left"
+            "move switch to left" "turn switch to left"
             '(() (set-world-var "fuel-setting" 'jet)
-              (prinll "You move the handle on the fuel tank to the left position.") ) )
-         (room-command "move handle right" "turn handle right" "push handle right"
-            "move handle to the right" "turn handle to the right"
+              (prinll "You move the switch on the fuel tank to the left position.") ) )
+         (room-command
+            "move switch right" "turn switch right"
+            "push switch right" "press switch right"
+            "move switch to the right" "turn switch to the right"
+            "move switch to right" "turn switch to right"
             '(() (set-world-var "fuel-setting" 'theo)
-              (prinll "You move the handle on the fuel tank to the right position.") ) )
+              (prinll "You move the switch on the fuel tank to the right position.") ) )
          (room-command
             "use fuel"
             "put fuel in vehicle"
