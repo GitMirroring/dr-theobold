@@ -677,8 +677,9 @@
       (location "threshold")
       (room "threshold"
          (room-long-description "You are standing at the entrance to a building, reputed to be the home \
-                                 of one Dr. Theobold. The entrance is barred by a steel door. There is a \
-                                 five digit numeric keypad on the door. A rubber mat lines the threshold.")
+                                 of one Dr. Theobold. The entrance is barred by a solid oak door. There \
+                                 is a five digit numeric keypad on the door. A rubber mat lines the \
+                                 threshold.")
          (room-command "search mat" "search under mat" "look under mat"
             '(() (prinll "You found a small note. It is a picture of the greek letter Pi, a famous \
                           mathematical symbol." ) ) )
@@ -693,8 +694,8 @@
                           or two above the rest of the building.")) )
          (room-command "look at threshold"
             '(() (prinll "You see a rubber mat.")) )
-         (room-command "look at door" "look at steel door"
-            '(() (prinll "It looks very strong.")) )
+         (room-command "look at door" "look at oak door"
+            '(() (prinll "It is expertly carved and looks very strong.")) )
          (room-command "look at mat"
             '(() (prinll "It is an uninteresting rubber mat. It seems a little too easy to imagine \
                           there are a set of keys under it.")))
