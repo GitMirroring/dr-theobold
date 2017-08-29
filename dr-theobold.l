@@ -154,7 +154,10 @@
             and avoid using articles such as 'a' and 'the'.")
    (prinll "For convenience, the commands 'n', 's', 'w', and 'e' translate to 'go \
             north', 'go south', etc. Also, 'i', 'o', 'u', and 'd', translate \
-            to 'go in', 'go out', 'go up', and 'go down'."))
+            to 'go in', 'go out', 'go up', and 'go down'.")
+   (prinll "It is not necessary to explicitly use an 'open door' command before \
+            going through one. However, some doors are locked and it is necessary to \
+            find some way to unlock them."))
 
 (de print-warranty ()
    (prinll
@@ -677,12 +680,13 @@
       (location "threshold")
       (room "threshold"
          (room-long-description "You are standing at the entrance to a building, reputed to be the home \
-                                 of one Dr. Theobold. The entrance is barred by a solid oak door. There \
-                                 is a five digit numeric keypad on the door. A rubber mat lines the \
-                                 threshold.")
+                                 of one Dr. Theobold. The entrance is barred by a solid oak door. A \
+                                 rubber mat lines the threshold.")
          (room-command "search mat" "search under mat" "look under mat"
             '(() (prinll "You found a small note. It is a picture of the greek letter Pi, a famous \
                           mathematical symbol." ) ) )
+         (room-command "knock on door"
+            '(() (prinll "No one answers.")) )
          (room-command "break door"
             '(() (prinll "You would just hurt yourself trying to break that door down.")) )
          (room-command "look at keypad"
@@ -694,15 +698,17 @@
                           or two above the rest of the building.")) )
          (room-command "look at threshold"
             '(() (prinll "You see a rubber mat.")) )
-         (room-command "look at door" "look at oak door"
-            '(() (prinll "It is expertly carved and looks very strong.")) )
+         (room-command
+            "look at door" "look at oak door" "search door" 
+            '(() (prinll "You hesitate... But if half the rumors are true, it is worth the risk. \
+                          You'll never find out any other way.")
+              (prinll "Instead of a traditional lock, the door has a five digit numeric keypad.") ) )
          (room-command "look at mat"
-            '(() (prinll "It is an uninteresting rubber mat. It seems a little too easy to imagine \
-                          there are a set of keys under it.")))
+            '(() (prinll "It is an uninteresting rubber mat.")))
          (room-command "use keypad" 'use-threshold-keypad)
          (room-exit "north" '(() (if (read-world-var "threshold-door-unlocked")
                                     (enter-room "atrium")
-                                    (prinll "The door is locked") ) ) ) )
+                                    (prinll "The door is locked.") ) ) ) )
       (room "atrium"
          (room-long-description "You are in a large atrium. The walls are covered in ornate carvings. The \
                                  room is mostly open and empty except a few chairs and couches in the \
