@@ -17,10 +17,15 @@
 (load "tree.l")
 
 (de prinll @ (prog
-                (apply
-                   '((L) (prinl (wrap 72 (chop L))))
-                   (rest) )
-                (prinl) ) )
+                (let WW (read-world-var "wrap-width")
+                   (apply
+                      '((L)
+                        (prinl
+                           (wrap
+                              (if (not WW) 72 WW)
+                              (chop L) ) ) )
+                      (rest) )
+                   (prinl) ) ) )
 
 (de world ARGLST
    (setq World (aa-insert "rooms" NIL NIL))
@@ -187,12 +192,20 @@
             (prinll "Your are carrying the following items:")
             (prinll (glue "\n" inventory-lst)) ) ) ) )
 
+(de set-wrap-width ()
+   (prinll "To change the wrap width of the text, input a value between 30 and 100:")
+   (let INP (read)
+      (if (and (num? INP) (>= INP 30) (<= INP 100))
+         (prog
+            (set-world-var "wrap-width" INP) )
+         (prinll "Invalid value.") ) ) )
+
 (de handle-unhandled-cmd (Cmd)
    (cond
       ((= (head 2 Cmd) '("look" "at"))
        (prinll "You notice nothing of interest.") )
       ((= Cmd '("search"))
-       (prinll "You must search some thing, like \"search cabinet\".") )
+       (prinll "You must search some thing, like 'search cabinet'.") )
       ((= (car Cmd) "search")
        (prinll "You find nothing of interest.") )
       ((= (car Cmd) "put")
@@ -234,7 +247,10 @@
             (prog (print-warranty) (continue)))
          
          (when (= Cmd '("license"))
-            (prog (print-license) (continue)))
+            (prog (print-license) (continue)) )
+
+         (when (= Cmd '("width"))
+            (prog (set-wrap-width) (continue)) )
          
          (when (= Cmd '("look"))
             (prog (look-at-room (location)) (continue)) )
