@@ -27,14 +27,20 @@ you would enter `put water in bottle' and not `put the water in the
 bottle'.
 
 Use the `help' command to see a list of available commands. The list
-does not cover every possible command that can be used.
+does not include every possible command that can be used, but only the
+most common ones. When you find an object, try to think of natural
+commands that would be involved in interacting with it: for example,
+if you find a cup, try `drink from cup'.
 
 DEPENDENCIES
 
 This game requires the PicoLisp interpreter, which is available under
-the MIT/X11 License from <http://software-lab.de/down.html>.
-Development with PicoLisp version 16.12, which is available as a
-Debian package in the `Stretch' repository (Debian 9.*).
+the MIT/X11 License from <http://software-lab.de/down.html>.  The game
+was developed with PicoLisp version 16.12, which is available as a
+Debian package in the `Stretch' repository (Debian 9.*), or from
+<http://download.savannah.nongnu.org/releases/dr-theobold/>. As the
+game uses a very simple subset of PicoLisp functionality, it is likely
+that the game will also work well with newer releases of PicoLisp.
 
 STARTING THE GAME
 
@@ -48,6 +54,5 @@ command
 
  $ pil dr-theobold.l -start-game +
 
-to get access to features like command-line history and keyboard
+to get access to features such as command-line history and keyboard
 shortcuts.
-
