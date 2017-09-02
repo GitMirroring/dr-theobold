@@ -1052,12 +1052,14 @@
             (let Fgen
                '((@weapon)
                  (macro '(room-command '("take" @weapon) '(() (prinll "It is firmly attached to the wall.")))) )
-               (mapcar 'Fgen '("mace" "longsword" "pollaxe" "longbow" "crossbow")) ) )
+               (mapcar 'Fgen '("longsword" "pollaxe" "longbow" "crossbow")) ) )
+         (room-command "take mace" "pull mace"
+            '(() (prinll "The mace will not come off the wall, but you feel it shift a little in \
+                          place.")) )
          (let turn-mace
             '(() (prinll "The mace rotates several degrees. Immediately, a panel in the wall opens \
                           just long enough for you to jump in.")
               (enter-room "lounge") )
-            (room-command '("pull" "mace") turn-mace)
             (room-command '("turn" "mace") turn-mace)
             (room-command '("rotate" "mace") turn-mace) )
          (let desc-table '(() (prinll "There is a book on the table."))
