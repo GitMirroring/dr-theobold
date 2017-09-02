@@ -925,9 +925,25 @@
             '(() (prinll "The name plate reads:")
               (prinll "DR. JOHN THEOBOLD")
               (prinll "Game complete. Thank you for playing.")
-              (while T
-                 (wait 1000) ) ) ) )
-
+              (wait 10000)
+              (prinll "Credits:")
+              (wait 5000)
+              (prinll "Game developed by Christopher Howard of Fairbanks, Alaska in 2017.")
+              (wait 5000)
+              (prinll "Special thanks to Weston Howard <alaskalinuxuser>, who completed the \
+                       first beta testing pass.")
+              (wait 5000)
+              (prinll "And also to the PicoLisp mailing list for assistance to a newbie \
+                       PicoLisp programmer.")
+              (wait 5000)
+              (prinll "And also my wife Emily <3")
+              (wait 5000)
+              (prinll "And especially my Creator who gave me the ability to learn and to study \
+                       and to be creative.")
+              (wait 10000)
+              (prinll "Press enter or return to quit the game.")
+              (line T)
+              (bye))))
       (room "kitchen"
          (room-long-description
             "You find a kitchen that is sophisticated but slightly \
