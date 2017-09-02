@@ -152,8 +152,8 @@
 
 (de print-help ()
    (prinll "These are the commands you will need most often:")
-   (prinll "help, quit, save, load, go <exit>, look, look at <item>, search <item>, \
-            use <item>, put <item> in <item>, speak <word>.")
+   (prinll "help, quit, save, load, width, go <exit>, look, look at <item>, search \
+            <item>, use <item>, put <item> in <item>, speak <word>.")
    (prinll "These are not all of the commands available. You may need to guess other \
             commands depending on the type of object involved. Keep commands simple \
             and avoid using articles such as 'a' and 'the'.")
@@ -162,7 +162,9 @@
             to 'go in', 'go out', 'go up', and 'go down'.")
    (prinll "It is not necessary to explicitly use an 'open door' command before \
             going through one. However, some doors are locked and it is necessary to \
-            find some way to unlock them."))
+            find some way to unlock them.")
+   (prinll "The 'width' command is very useful if you need to adjust the text \
+            wrapping width for a narrow screen size."))
 
 (de print-warranty ()
    (prinll
