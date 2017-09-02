@@ -924,7 +924,7 @@
          (room-command "look at name plate" "look at plate" "read name plate" "read plate"
             '(() (prinll "The name plate reads:")
               (prinll "DR. JOHN THEOBOLD")
-              (prinll "Game over.")
+              (prinll "Game complete. Thank you for playing.")
               (while T
                  (wait 1000) ) ) ) )
 
