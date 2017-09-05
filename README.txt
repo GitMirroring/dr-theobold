@@ -44,15 +44,25 @@ that the game will also work well with newer releases of PicoLisp.
 
 STARTING THE GAME
 
-After installing the picolisp interpreter, enter the program directory
-and run the command
+The game can be run from the source code directory. After installing
+the picolisp interpreter, enter the source code directory and run the
+command
 
  $ pil dr-theobold.l -start-game
 
-Those comfortable with the PicoLisp interpreter may wish to run the
-command
+INSTALLATION (GNU/LINUX)
 
- $ pil dr-theobold.l -start-game +
+ Enter the source code directory and run the command
 
-to get access to features such as command-line history and keyboard
-shortcuts.
+ $ sudo make install
+
+ This will install the necessary files to $(PREFIX)/share/dr-theobold
+ and $(PREFIX)/bin, where $(PREFIX) is /usr/local by default. You can
+ change PREFIX by editing the Makefile script.
+
+Afterwords, you can simply run the command
+
+ $ dr-theobold
+
+to start the game, provided that $(PREFIX)/bin is in your executable
+path.
