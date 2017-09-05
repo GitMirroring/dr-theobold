@@ -787,11 +787,12 @@
          (room-exit "down" '(() (if (read-world-var "elevator-unlocked")
                                    (enter-room "programming-room")
                                    (prinll "The elevator does not appear to be functional.") ) ) )
-         (room-command '("use" "radio") '(() (use-old-radio)))
+         (room-command
+            "use radio" "use old radio" "listen to radio" "listen to old radio"
+            '(() (use-old-radio)) )
          (room-command "look at radio" "look at old radio" "look at old-fashioned radio"
             '(() (prinll "It is big and bulky, but obviously quality material, and in good \
                           condition.")) )
-         (room-command '("use" "old" "radio") '(() (use-old-radio)))
          (let (elevator-release '(() (prog
                                         (prinll "You hear a buzzing noise \
                                                  coming from the elevator.")
