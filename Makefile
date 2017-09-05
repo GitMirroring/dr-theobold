@@ -26,18 +26,18 @@ install:
 	sed -i s+tree.l+$(PREFIX)/share/dr-theobold/tree.l+ dr-theobold.l.tmp
 	mkdir -p $(PREFIX)/share/dr-theobold
 	cp tree.l $(PREFIX)/share/dr-theobold/tree.l
-	chmod 644 $(PREFIX)/bin/dr-theobold
+	chmod 644 $(PREFIX)/share/dr-theobold/tree.l
 	cp dr-theobold.l.tmp $(PREFIX)/share/dr-theobold/dr-theobold.l
-	chmod 644 $(PREFIX)/bin/dr-theobold
+	chmod 644 $(PREFIX)/share/dr-theobold/dr-theobold.l
 	mkdir -p $(PREFIX)/bin
 	cp dr-theobold $(PREFIX)/bin/dr-theobold
 	chmod 755 $(PREFIX)/bin/dr-theobold
 
 uninstall:
 	rm -rf $(PREFIX)/share/dr-theobold
-	rm $(PREFIX)/bin/dr-theobold
+	rm -f $(PREFIX)/bin/dr-theobold
 
 clean:
-	rm dr-theobold.l.tmp
-	rm dr-theobold
+	rm -f dr-theobold.l.tmp
+	rm -f dr-theobold
 
