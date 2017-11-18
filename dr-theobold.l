@@ -433,7 +433,7 @@
    (when (= (read-world-var "sub-unlock-sequence")
             '("pull" "rotate" "push" "rotate") )
       (set-world-var "submarine-unlocked" T)
-      (prinll "The hatch of the submarine suddenly becomes loose. You release that you \
+      (prinll "The hatch of the submarine suddenly becomes loose. You realize that you \
                understand how the locking mechanism works and can enter and exit the \
                submarine at will.") ) )
 
